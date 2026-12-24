@@ -51,7 +51,7 @@ Features that do not block line of sight
 ``'``   A broken door              ``6``    Entrance to Magic Shop
 ``<``   A staircase up             ``7``    Entrance to the Black Market
 ``>``   A staircase down           ``8``    Entrance to your Home
-``#``   A pool of lava
+``#``   A pool of lava             ``~``    Shallow water
 ===== =========================    =====  ================================== 
 
 Features that block line of sight

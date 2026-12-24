@@ -116,6 +116,11 @@ Hit all in line of sight ``H``
 Dungeon
 ========
 
+Create terrain ``R``
+  Prompts for a type of terrain by name (see lib/gamedata/terrain.txt), such as
+  water, lava, or closed door, and turns the floor near you into it.  Entering
+  web covers the floor near you with webs.
+
 Create a trap ``T``
   Prompts for the type of trap to create and places it on your square.
 
