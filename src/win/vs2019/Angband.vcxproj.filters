@@ -363,6 +363,12 @@
     <ClCompile Include="src\mon-predicate.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\mon-pursue.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mon-sense.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="src\mon-spell.c">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -1065,6 +1071,12 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\mon-predicate.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mon-pursue.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mon-sense.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\mon-spell.h">

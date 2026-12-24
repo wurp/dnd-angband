@@ -47,6 +47,7 @@ bool mon_take_hit(struct monster *mon, struct player *p, int dam, bool *fear,
 void kill_arena_monster(struct monster *mon);
 void monster_take_terrain_damage(struct monster *mon);
 bool monster_taking_terrain_damage(struct chunk *c, struct monster *mon);
+bool monster_hates_grid(const struct monster *mon, struct loc grid);
 struct monster *get_commanded_monster(void);
 struct object *get_random_monster_object(struct monster *mon);
 void steal_monster_item(struct monster *mon, int midx);

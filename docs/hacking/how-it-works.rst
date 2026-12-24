@@ -352,6 +352,15 @@ all monsters. It is efficient but means that monsters that can't open or bash
 down doors, or otherwise deal with obstacles, will find it impossible to flow
 around them and find a different way to the player.
 
+A monster only knows where the player is while it can see, hear or (if it can
+pass through rock) feel them; ``mon-sense.c`` decides that. Scent only gives it
+a trail. Each turn it notes what it perceived and which way the player was
+heading. Once it perceives nothing, ``mon-pursue.c`` works through the stages
+in ``pursuit_plan[]`` using that memory alone: go to where the player was last
+perceived, carry on along the player's heading, then search the area until its
+patience runs out. New ways of hunting, such as tracking, can be added as
+further stages.
+
 Stats
 -----
 

@@ -489,6 +489,31 @@ struct monster_learned_player {
 };
 
 /**
+ * How far a monster has got in hunting a player it can no longer perceive;
+ * the stages are worked through in order (see mon-pursue.c)
+ */
+enum pursuit_stage {
+	PURSUIT_NONE = 0,	/**< Not hunting */
+	PURSUIT_CHASE,		/**< Going to the player's last known position */
+	PURSUIT_FOLLOW,		/**< Carrying on the way the player was going */
+	PURSUIT_SEARCH,		/**< Looking around the area */
+	PURSUIT_MAX
+};
+
+/**
+ * What a monster remembers of the player's whereabouts
+ */
+struct monster_memory {
+	struct loc grid;	/**< Where the player was last perceived */
+	struct loc heading;	/**< Which way the player was going, if known */
+	struct loc goal;	/**< Where the monster is going to look next */
+	bool located;		/**< Was that the player, or just a trail? */
+	uint8_t stage;		/**< Current stage of pursuit */
+	uint8_t steps;		/**< Steps taken along the heading */
+	uint8_t patience;	/**< Turns left before giving up */
+};
+
+/**
  * Monster information, for a specific monster.
  *
  * Note: fy, fx constrain dungeon size to 256x256
@@ -525,6 +550,8 @@ struct monster {
 						/**< Known player state */
 
 	struct target target;			/**< Monster target */
+
+	struct monster_memory memory;		/**< Memory of the player */
 
 	struct monster_group_info group_info[GROUP_MAX];
 						/**< Monster group details */
