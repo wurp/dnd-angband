@@ -200,17 +200,20 @@ ANGFILES0 = \
 	mon-blows.o \
 	mon-desc.o \
 	mon-group.o \
+	mon-grudge.o \
 	mon-init.o \
 	mon-list.o \
 	mon-lore.o \
 	mon-make.o \
 	mon-move.o \
 	mon-msg.o \
+	mon-path.o \
 	mon-predicate.o \
 	mon-pursue.o \
 	mon-sense.o \
 	mon-spell.o \
 	mon-summon.o \
+	mon-tactics.o \
 	mon-timed.o \
 	mon-util.o \
 	obj-chest.o \

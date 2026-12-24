@@ -205,17 +205,20 @@ add_library(OurCoreLib OBJECT
         src/mon-blows.c
         src/mon-desc.c
         src/mon-group.c
+        src/mon-grudge.c
         src/mon-init.c
         src/mon-list.c
         src/mon-lore.c
         src/mon-make.c
         src/mon-move.c
         src/mon-msg.c
+        src/mon-path.c
         src/mon-predicate.c
         src/mon-pursue.c
         src/mon-sense.c
         src/mon-spell.c
         src/mon-summon.c
+        src/mon-tactics.c
         src/mon-timed.c
         src/mon-util.c
         src/obj-chest.c
@@ -875,6 +878,8 @@ set(ANGBAND_TEST_CASE_SOURCES
     monster/desc.c
     monster/monster.c
     monster/pursue.c
+    monster/tactics.c
+    monster/grudge.c
     object/alloc.c
     object/attack.c
     object/info.c

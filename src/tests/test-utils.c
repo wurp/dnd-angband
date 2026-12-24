@@ -8,10 +8,13 @@
 
 #include "h-basic.h"
 #include "cave.h"
+#include "game-world.h"
 #include "config.h"
 #include "init.h"
 #include "mon-make.h"
+#include "mon-move.h"
 #include "mon-util.h"
+#include "player-util.h"
 #include "test-utils.h"
 #include "unit-test.h"
 #include "z-util.h"
@@ -115,4 +118,66 @@ struct monster *t_add_monster(struct chunk *c, struct loc g, const char *race) {
 	struct monster *m = square_monster(c, g);
 	assert(m);
 	return m;
+}
+
+void t_clear_level(void) {
+	int i, y, x;
+
+	for (i = cave_monster_max(cave) - 1; i >= 1; i--) {
+		if (cave_monster(cave, i)->race) delete_monster_idx(cave, i);
+	}
+	compact_monsters(cave, 0);
+	for (y = 1; y < cave->height - 1; y++) {
+		for (x = 1; x < cave->width - 1; x++) {
+			square_set_feat(cave, loc(x, y), FEAT_GRANITE);
+		}
+	}
+}
+
+void t_carve(struct loc from, struct loc to) {
+	struct loc grid;
+
+	for (grid.y = from.y; grid.y <= to.y; grid.y++) {
+		for (grid.x = from.x; grid.x <= to.x; grid.x++) {
+			square_set_feat(cave, grid, FEAT_FLOOR);
+		}
+	}
+}
+
+void t_move_player(struct loc grid) {
+	int i, y, x;
+
+	if (square_isplayer(cave, player->grid)) {
+		square_set_mon(cave, player->grid, 0);
+	}
+	player_place(cave, player, grid);
+	for (y = 0; y < cave->height; y++) {
+		for (x = 0; x < cave->width; x++) {
+			cave->scent.grids[y][x] = 0;
+		}
+	}
+	make_noise(player, NULL, NULL);
+	update_view(cave, player);
+	for (i = 1; i < cave_monster_max(cave); i++) {
+		struct monster *mon = cave_monster(cave, i);
+		if (mon->race) update_mon(mon, cave, true);
+	}
+}
+
+struct monster *t_add_awake_monster(struct loc grid, const char *race) {
+	struct monster *mon = t_add_monster(cave, grid, race);
+
+	mon->m_timed[MON_TMD_SLEEP] = 0;
+	mon->mspeed = 110;
+	return mon;
+}
+
+void t_monsters_act(void) {
+	int i;
+
+	for (i = 1; i < cave_monster_max(cave); i++) {
+		cave_monster(cave, i)->energy = z_info->move_energy;
+	}
+	process_monsters(0);
+	reset_monsters();
 }

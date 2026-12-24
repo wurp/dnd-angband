@@ -103,6 +103,22 @@ bool monster_is_shape_unique(const struct monster *mon)
 }
 
 /**
+ * Get a monster's real race, whatever shape it is in
+ */
+struct monster_race *monster_true_race(const struct monster *mon)
+{
+	return mon->original_race ? mon->original_race : mon->race;
+}
+
+/**
+ * Monster has been driven off by the player, and hasn't forgotten it
+ */
+bool monster_bears_grudge(const struct monster *mon)
+{
+	return monster_true_race(mon)->grudge > 0;
+}
+
+/**
  * Monster is stupid
  */
 bool monster_is_stupid(const struct monster *mon)
@@ -291,6 +307,14 @@ bool monster_is_in_view(const struct monster *mon)
 bool monster_is_visible(const struct monster *mon)
 {
 	return mflag_has(mon->mflag, MFLAG_VISIBLE);
+}
+
+/**
+ * Monster has broken off a fight to recover from its wounds
+ */
+bool monster_is_retreating(const struct monster *mon)
+{
+	return mflag_has(mon->mflag, MFLAG_RETREATING);
 }
 
 /**
