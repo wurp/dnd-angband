@@ -23,6 +23,7 @@
 
 
 #include "angband.h"
+#include "borrowed-door.h"
 #include "cave.h"
 #include "game-input.h"
 #include "game-world.h"
@@ -832,8 +833,8 @@ static bool get_move(struct monster *mon, int *dir, bool *good)
 
 	bool done = false;
 
-	/* Charmed monsters aren't after the player */
-	if (monster_is_charmed(mon)) {
+	/* Some monsters aren't after the player */
+	if (monster_ignores_player(mon)) {
 		*good = false;
 		if (!monster_ally_step(mon, &grid)) return false;
 		*dir = get_move_choose_direction(grid);
@@ -1491,6 +1492,7 @@ static void monster_turn(struct monster *mon)
 	enum monster_stagger stagger;
 	bool tracking = false;
 	bool charmed = monster_is_charmed(mon);
+	bool ignores_player;
 	char m_name[80];
 
 	/* Get the monster name */
@@ -1538,7 +1540,8 @@ static void monster_turn(struct monster *mon)
 	if (monster_fight_enemy(mon)) return;
 
 	/* Deal with the player */
-	if (!charmed) {
+	ignores_player = monster_ignores_player(mon);
+	if (!ignores_player) {
 		/* Monsters with something better to do ignore the player */
 		if (monster_play_scene(mon)) return;
 
@@ -1588,9 +1591,12 @@ static void monster_turn(struct monster *mon)
 								   stagger == CONFUSED_STAGGER, &did_something))
 			continue;
 
-		/* Charmed monsters respect the player, and the player's magic */
-		if (charmed && (square_isplayer(cave, new) ||
-				square_iswarded(cave, new) || square_isdecoyed(cave, new))) {
+		/* Go around the player if not interested */
+		if (ignores_player && square_isplayer(cave, new)) continue;
+
+		/* Charmed monsters respect the player's magic */
+		if (charmed && (square_iswarded(cave, new) ||
+				square_isdecoyed(cave, new))) {
 			continue;
 		}
 
@@ -1655,7 +1661,8 @@ static void monster_turn(struct monster *mon)
 			if (charmed) continue;
 			did_something = monster_turn_try_push(mon, m_name, new);
 		} else {
-			/* Otherwise we can just move */
+			/* Otherwise we can just move, though a door may lead elsewhere */
+			new = door_pass_through(cave, new);
 			monster_swap(mon->grid, new);
 			did_something = true;
 		}
@@ -1832,6 +1839,10 @@ static bool process_monster_timed(struct monster *mon)
 
 	if (mon->m_timed[MON_TMD_CHANGED]) {
 		mon_dec_timed(mon, MON_TMD_CHANGED, 1, MON_TMD_FLG_NOTIFY);
+	}
+
+	if (mon->m_timed[MON_TMD_MISTAKEN]) {
+		mon_dec_timed(mon, MON_TMD_MISTAKEN, 1, MON_TMD_FLG_NOTIFY);
 	}
 
 	if (mon->m_timed[MON_TMD_FEAR]) {

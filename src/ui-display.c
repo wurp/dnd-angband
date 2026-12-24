@@ -1220,7 +1220,8 @@ static size_t prt_terrain(int row, int col)
 		}
 		if (!trap->timeout && (trf_has(trap->flags, TRF_TRAP)
 				|| trf_has(trap->flags, TRF_GLYPH)
-				|| trf_has(trap->flags, TRF_WEB))) {
+				|| trf_has(trap->flags, TRF_WEB)
+				|| trf_has(trap->flags, TRF_DOOR))) {
 			my_strcpy(buf, trap->kind->name, sizeof(buf));
 			attr = trap->kind->d_attr;
 			break;

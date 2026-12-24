@@ -149,7 +149,8 @@ void map_info(struct loc grid, struct grid_data *g)
 			 * a special graphic for this */
 			if (!trap->timeout && (trf_has(trap->flags, TRF_TRAP)
 					|| trf_has(trap->flags, TRF_GLYPH)
-					|| trf_has(trap->flags, TRF_WEB))) {
+					|| trf_has(trap->flags, TRF_WEB)
+					|| trf_has(trap->flags, TRF_DOOR))) {
 				g->trap = trap;
 				break;
 			}

@@ -163,6 +163,7 @@ ALLMAINFILES = \
 	$(SPOILMAINFILES)
 
 ANGFILES0 = \
+	borrowed-door.o \
 	cave.o \
 	cave-map.o \
 	cave-square.o \

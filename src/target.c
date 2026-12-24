@@ -93,6 +93,7 @@ void look_mon_desc(char *buf, size_t max, int m_idx)
 
 	/* Effect status */
 	if (monster_is_charmed(mon)) my_strcat(buf, ", charmed", max);
+	if (monster_is_mistaken(mon)) my_strcat(buf, ", mistaken for you", max);
 	if (mon->m_timed[MON_TMD_SLEEP]) my_strcat(buf, ", asleep", max);
 	if (mon->m_timed[MON_TMD_HOLD]) my_strcat(buf, ", held", max);
 	if (mon->m_timed[MON_TMD_DISEN]) my_strcat(buf, ", disenchanted", max);

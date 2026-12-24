@@ -17,12 +17,14 @@
  *    are included in all such copies.  Other copyrights may also apply.
  */
 
+#include "borrowed-door.h"
 #include "cave.h"
 #include "effect-handler.h"
 #include "game-input.h"
 #include "game-world.h"
 #include "generate.h"
 #include "init.h"
+#include "mon-ally.h"
 #include "mon-desc.h"
 #include "mon-lore.h"
 #include "mon-make.h"
@@ -3587,6 +3589,94 @@ bool effect_handler_COMMAND(effect_handler_context_t *context)
 	mon_inc_timed(mon, MON_TMD_COMMAND, MAX(amount, 0), 0);
 
 	return true;
+}
+
+/**
+ * Check if something stops the player from teleporting, and say so
+ */
+static bool player_teleport_forbidden(void)
+{
+	if (player_of_has(player, OF_NO_TELEPORT)) {
+		equip_learn_flag(player, OF_NO_TELEPORT);
+	} else if (!square_isno_teleport(cave, player->grid)) {
+		return false;
+	}
+	msg("Teleportation forbidden!");
+	return true;
+}
+
+/**
+ * Change places with a monster, and have others take it for the player for
+ * a number of turns given by the effect's value
+ */
+bool effect_handler_SWAP_SHADOWS(effect_handler_context_t *context)
+{
+	int turns = effect_calculate_value(context, false);
+	struct monster *mon = target_get_monster();
+
+	context->ident = true;
+
+	/* Need to choose a monster, not just point */
+	if (!mon) {
+		msg("No monster selected!");
+		return false;
+	}
+
+	/* There has to be somewhere to stand */
+	if (!square_ispassable(cave, mon->grid)
+			|| square_isdamaging(cave, mon->grid)) {
+		msg("You could not survive there!");
+		return false;
+	}
+	if (player_teleport_forbidden()) return true;
+
+	monster_wake(mon, false, 100);
+	monster_start_quarrel(mon);
+	sound(MSG_TELEPORT);
+	monster_swap(player->grid, mon->grid);
+	player_handle_post_move(player, true, false);
+	monster_mistake_for_player(mon, MAX(turns, 1));
+
+	/* Lots of updates after monster_swap */
+	handle_stuff(player);
+	return true;
+}
+
+/**
+ * Borrow the first door in the direction the player chooses
+ */
+bool effect_handler_BORROW_DOOR(effect_handler_context_t *context)
+{
+	struct loc path[512];
+	struct loc end = loc_offset(player->grid, ddx[context->dir],
+		ddy[context->dir]);
+	int i, n;
+
+	context->ident = true;
+
+	if (context->dir == DIR_TARGET && target_okay()) target_get(&end);
+	n = project_path(cave, path, z_info->max_range, player->grid, end,
+		PROJECT_THRU);
+
+	for (i = 0; i < n; i++) {
+		if (!square_isview(cave, path[i])
+				|| !square_isknown(cave, path[i])) continue;
+		switch (door_borrow(cave, path[i])) {
+			case BORROW_NO_DOOR: continue;
+			case BORROW_ALREADY:
+				msg("You have already borrowed that door.");
+				return false;
+			case BORROW_FIRST:
+				msg("The door is yours, but does not lead anywhere new yet.");
+				return true;
+			case BORROW_LINKED:
+				msg("The door now leads to the other you borrowed.");
+				return true;
+		}
+	}
+
+	msg("You see no door there.");
+	return false;
 }
 
 /**

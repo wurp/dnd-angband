@@ -224,6 +224,7 @@ xcopy $(MSBuildProjectDirectory)\lib\* $(OutDir)lib\ /DESY /exclude:$(MSBuildPro
     <ClCompile Include="src\borg\borg-update.c" />
     <ClCompile Include="src\borg\borg-util.c" />
     <ClCompile Include="src\borg\borg.c" />
+    <ClCompile Include="src\borrowed-door.c" />
     <ClCompile Include="src\buildid.c" />
     <ClCompile Include="src\cave-map.c" />
     <ClCompile Include="src\cave-square.c" />
@@ -454,6 +455,7 @@ xcopy $(MSBuildProjectDirectory)\lib\* $(OutDir)lib\ /DESY /exclude:$(MSBuildPro
     <ClInclude Include="src\borg\borg-update.h" />
     <ClInclude Include="src\borg\borg-util.h" />
     <ClInclude Include="src\borg\borg.h" />
+    <ClInclude Include="src\borrowed-door.h" />
     <ClInclude Include="src\buildid.h" />
     <ClInclude Include="src\cave.h" />
     <ClInclude Include="src\cmd-core.h" />

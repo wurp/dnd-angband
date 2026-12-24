@@ -1,11 +1,14 @@
 /**
  * \file mon-ally.c
- * \brief How charmed monsters behave, and how others treat them
+ * \brief How monsters come to fight one another
  *
  * Charmed monsters follow the player.  They never start a fight: they only join
  * in against monsters which quarrel with the player, that is those which have
  * attacked the player or been attacked by the player.  Other monsters fight
  * back, and attack charmed monsters which stand in their way.
+ *
+ * Monsters may also mistake one of their own for the player.  Then those which
+ * see it, unless they are smart, forget the player and go after it.
  *
  * This work is free software; you can redistribute it and/or modify it
  * under the terms of either:
@@ -27,7 +30,9 @@
 #include "mon-lore.h"
 #include "mon-path.h"
 #include "mon-predicate.h"
+#include "mon-scene.h"
 #include "mon-spell.h"
+#include "mon-timed.h"
 #include "mon-util.h"
 #include "player-timed.h"
 #include "project.h"
@@ -55,6 +60,16 @@ void monster_start_quarrel(struct monster *mon)
 }
 
 /**
+ * Check if a monster takes another for the player
+ */
+static bool monster_is_fooled_by(const struct monster *mon,
+		const struct monster *other)
+{
+	return monster_is_mistaken(other) && !monster_is_charmed(mon) &&
+		!rf_has(mon->race->flags, RF_SMART);
+}
+
+/**
  * Check if a monster will attack another which is in its way
  */
 bool monster_is_enemy(const struct monster *mon, const struct monster *other)
@@ -62,7 +77,8 @@ bool monster_is_enemy(const struct monster *mon, const struct monster *other)
 	if (monster_is_charmed(mon)) {
 		return !monster_is_charmed(other) && monster_quarrels(other);
 	}
-	return monster_is_charmed(other);
+	return monster_is_charmed(other) || monster_is_fooled_by(mon, other) ||
+		(monster_is_mistaken(mon) && other->target.midx == mon->midx);
 }
 
 /**
@@ -99,12 +115,31 @@ static bool victim_wants_to_fight(const struct monster *mon,
 }
 
 /**
+ * Check if a monster should go after another, thinking it's the player
+ */
+static bool fooled_wants_to_fight(const struct monster *mon,
+		const struct monster *enemy)
+{
+	return monster_is_fooled_by(mon, enemy) && los(cave, mon->grid, enemy->grid);
+}
+
+/**
+ * Check if a monster which isn't charmed should fight another
+ */
+static bool wild_wants_to_fight(const struct monster *mon,
+		const struct monster *enemy)
+{
+	return victim_wants_to_fight(mon, enemy) ||
+		fooled_wants_to_fight(mon, enemy);
+}
+
+/**
  * Find the nearest monster which a monster wants to fight, or NULL if none
  */
 static struct monster *monster_choose_enemy(const struct monster *mon)
 {
 	bool (*wants_to_fight)(const struct monster *, const struct monster *) =
-		monster_is_charmed(mon) ? ally_wants_to_fight : victim_wants_to_fight;
+		monster_is_charmed(mon) ? ally_wants_to_fight : wild_wants_to_fight;
 	struct monster *best = NULL;
 	int i;
 
@@ -125,13 +160,54 @@ static struct monster *monster_choose_enemy(const struct monster *mon)
 }
 
 /**
+ * Check if a monster has no interest in fighting the player for now
+ */
+bool monster_ignores_player(const struct monster *mon)
+{
+	const struct monster *enemy;
+
+	if (monster_is_charmed(mon)) return true;
+	enemy = monster_choose_enemy(mon);
+	return enemy && fooled_wants_to_fight(mon, enemy);
+}
+
+/**
+ * Have the monsters which can see a monster take it for the player
+ */
+void monster_mistake_for_player(struct monster *mon, int turns)
+{
+	int i;
+
+	mon_inc_timed(mon, MON_TMD_MISTAKEN, turns, MON_TMD_FLG_NOTIFY);
+
+	/* Nobody goes on feasting with the player there */
+	for (i = 1; i < cave_monster_max(cave); i++) {
+		struct monster *other = cave_monster(cave, i);
+
+		if (other->race && los(cave, other->grid, mon->grid)) {
+			monster_leave_scene(other);
+		}
+	}
+}
+
+/**
  * ------------------------------------------------------------------------
  * Fighting
  * ------------------------------------------------------------------------ */
 /**
- * Give the player a share of the experience if an ally's enemy has died
+ * Check if the player is to thank for one monster attacking another
  */
-static void ally_claim_kill(const struct monster *enemy,
+static bool player_caused_fight(const struct monster *mon,
+		const struct monster *enemy)
+{
+	return monster_is_charmed(mon) || monster_is_mistaken(mon) ||
+		monster_is_mistaken(enemy);
+}
+
+/**
+ * Give the player a share of the experience if a monster's enemy has died
+ */
+static void player_claim_kill(const struct monster *enemy,
 		const struct monster_race *race)
 {
 	/* Dead monsters are wiped */
@@ -144,16 +220,17 @@ static void ally_claim_kill(const struct monster *enemy,
 void monster_strike_enemy(struct monster *mon, struct monster *enemy)
 {
 	const struct monster_race *race = monster_true_race(enemy);
+	bool caused = player_caused_fight(mon, enemy);
 
 	monster_attack_monster(mon, enemy);
-	if (monster_is_charmed(mon)) ally_claim_kill(enemy, race);
+	if (caused) player_claim_kill(enemy, race);
 }
 
 /**
- * Have a charmed monster try to shoot or cast at its enemy.  It only uses
+ * Have a monster try to shoot or cast at its enemy.  It only uses
  * bolts, so as not to catch the player in a blast.
  */
-static bool ally_shoot(struct monster *mon, struct monster *enemy)
+static bool monster_shoot_enemy(struct monster *mon, struct monster *enemy)
 {
 	const struct monster_race *race = monster_true_race(enemy);
 	int dist = distance(mon->grid, enemy->grid);
@@ -181,7 +258,7 @@ static bool ally_shoot(struct monster *mon, struct monster *enemy)
 	if (seen) {
 		lore_learn_spell(get_lore(mon->race), player, mon->race, spell, true);
 	}
-	ally_claim_kill(enemy, race);
+	player_claim_kill(enemy, race);
 	return true;
 }
 
@@ -195,10 +272,13 @@ bool monster_fight_enemy(struct monster *mon)
 {
 	struct monster *enemy = monster_choose_enemy(mon);
 
-	if (monster_is_charmed(mon)) {
-		/* This is also what spells are aimed at, so it must be valid */
-		mon->target.midx = enemy ? enemy->midx : 0;
-		if (enemy && ally_shoot(mon, enemy)) return true;
+	bool eager = monster_ignores_player(mon);
+
+	/* This is also what spells are aimed at, so it must be valid */
+	mon->target.midx = enemy && eager ? enemy->midx : 0;
+
+	if (eager) {
+		if (enemy && monster_shoot_enemy(mon, enemy)) return true;
 	} else if (enemy && mon->cdis <= 1 && one_in_(2)) {
 		/* The player is within reach, and just as annoying */
 		return false;
@@ -216,8 +296,8 @@ bool monster_fight_enemy(struct monster *mon)
  * Moving
  * ------------------------------------------------------------------------ */
 /**
- * Choose a step for a charmed monster: towards its enemy, or else towards the
- * player.
+ * Choose a step for a monster which ignores the player: towards its enemy, or
+ * else, if it's charmed, following the player.
  *
  * \param mon is the monster, which has already had the chance to attack
  * \param step is set to the offset of the adjacent grid to move to on success

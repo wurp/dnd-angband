@@ -342,6 +342,14 @@ bool monster_is_charmed(const struct monster *mon)
 }
 
 /**
+ * Other monsters take this one for the player
+ */
+bool monster_is_mistaken(const struct monster *mon)
+{
+	return mon->m_timed[MON_TMD_MISTAKEN] > 0;
+}
+
+/**
  * Monster has attacked the player, or been attacked by the player
  */
 bool monster_quarrels(const struct monster *mon)
