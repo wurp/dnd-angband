@@ -519,6 +519,9 @@
     <ClCompile Include="src\target.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\terrain-react.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="src\trap.c">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -1221,6 +1224,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\target.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\terrain-react.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\trap.h">

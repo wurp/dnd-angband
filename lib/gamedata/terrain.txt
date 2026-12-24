@@ -362,4 +362,5 @@ flags:WATERY
 look-prefix:some
 look-in-preposition:in
 desc:Cold, ankle-deep water.  Anything can wade through it, and items can lie in
-desc: it, but it is no place for a trap and it washes away your scent.
+desc: it, but it is no place for a trap and it washes away your scent.  Lightning
+desc: that strikes it shocks everyone standing nearby in the same water.
