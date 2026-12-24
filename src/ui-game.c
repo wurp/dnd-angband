@@ -289,6 +289,7 @@ struct cmd_info cmd_debug_summon[] =
 	{ "Summon specific", { 'n' }, CMD_WIZ_SUMMON_NAMED, NULL, player_can_debug_prereq, 0, NULL, NULL, NULL, 0 },
 	{ "Summon random", { 's' }, CMD_WIZ_SUMMON_RANDOM, NULL, player_can_debug_prereq, 0, NULL, NULL, NULL, 0 },
 	{ "Stage a clash", { 'K' }, CMD_WIZ_STAGE_CLASH, NULL, player_can_debug_prereq, 0, NULL, NULL, NULL, 0 },
+	{ "Stage an objective", { 'O' }, CMD_WIZ_STAGE_OBJECTIVE, NULL, player_can_debug_prereq, 0, NULL, NULL, NULL, 0 },
 	{ "Stage a scene", { 'N' }, CMD_WIZ_STAGE_SCENE, NULL, player_can_debug_prereq, 0, NULL, NULL, NULL, 0 },
 };
 

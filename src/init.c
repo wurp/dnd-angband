@@ -4507,6 +4507,7 @@ extern struct init_module generate_module;
 extern struct init_module region_module;
 extern struct init_module scene_module;
 extern struct init_module faction_module;
+extern struct init_module objective_module;
 extern struct init_module rune_module;
 extern struct init_module obj_make_module;
 extern struct init_module ignore_module;
@@ -4526,6 +4527,7 @@ static struct init_module *modules[] = {
 	&region_module, /* Needs level profiles from generate_module. */
 	&scene_module,
 	&faction_module,
+	&objective_module,
 	&rune_module,
 	&obj_make_module,
 	&ignore_module,

@@ -21,6 +21,7 @@
 
 #include "z-type.h"
 #include "z-bitflag.h"
+#include "objective.h"
 
 struct player;
 struct monster;
@@ -211,6 +212,8 @@ struct chunk {
 	struct monster_group **monster_groups;
 
 	struct connector *join;
+
+	struct objective objective;
 };
 
 /*** Feature Indexes (see "lib/gamedata/terrain.txt") ***/

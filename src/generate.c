@@ -35,6 +35,7 @@
 #include "game-world.h"
 #include "gen-clash.h"
 #include "gen-region.h"
+#include "gen-objective.h"
 #include "gen-scene.h"
 #include "generate.h"
 #include "init.h"
@@ -1203,8 +1204,11 @@ static struct chunk *cave_generate(struct player *p, int height, int width)
 
 		region_strew_terrain(dun->region, chunk);
 		if (!dun->quest) {
-			scene_populate_level(chunk, p->grid);
-			clash_populate_level(chunk, p->grid);
+			/* One thing at a time */
+			if (!objective_populate_level(chunk, p->grid)) {
+				scene_populate_level(chunk, p->grid);
+				clash_populate_level(chunk, p->grid);
+			}
 		}
 
 		/* Ensure quest monsters */
@@ -1438,6 +1442,9 @@ void prepare_next_level(struct player *p)
 
 		/* There's no going back for a body */
 		jar_abandon_host(p);
+
+		/* Objectives are only for as long as the player stays */
+		if (!p->upkeep->arena_level) objective_leave_level(p);
 
 		/* Charmed monsters stay with the player */
 		followers_gather(p);

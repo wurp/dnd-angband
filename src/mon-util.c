@@ -1008,8 +1008,9 @@ void monster_death(struct monster *mon, struct player *p, bool stats)
 	/* Update monster list window */
 	p->upkeep->redraw |= PR_MONLIST;
 
-	/* Check if we finished a quest */
+	/* Check if we finished a quest or objective */
 	quest_check(p, mon);
+	if (!stats) objective_note_death(mon);
 }
 
 /**

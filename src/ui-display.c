@@ -1338,12 +1338,27 @@ static size_t prt_borrowed_body(int row, int col)
 }
 
 /**
+ * Print what there is to do on the level, if anything
+ */
+static size_t prt_objective(int row, int col)
+{
+	const char *text = objective_status(cave);
+	char buf[30];
+
+	if (!text) return 0;
+	strnfmt(buf, sizeof(buf), "%s ", text);
+	c_put_str(cave->objective.help > 0 ? COLOUR_ORANGE : COLOUR_YELLOW, buf,
+		row, col);
+	return strlen(buf);
+}
+
+/**
  * Descriptive typedef for status handlers
  */
 typedef size_t status_f(int row, int col);
 
 static status_f *status_handlers[] =
-{ prt_borrowed_body, prt_level_feeling, prt_region, prt_light, prt_moves, prt_unignore, prt_recall,
+{ prt_borrowed_body, prt_level_feeling, prt_region, prt_objective, prt_light, prt_moves, prt_unignore, prt_recall,
   prt_descent, prt_state, prt_study, prt_tmd, prt_dtrap, prt_terrain };
 
 

@@ -24,6 +24,7 @@ void monster_forget_player(struct monster *mon);
 bool monster_remembers_player(const struct monster *mon);
 bool monster_has_lead(const struct monster *mon);
 void monster_resume_hunt(struct monster *mon);
+void monster_send_hunting(struct monster *mon, struct loc grid);
 bool monster_pursue_memory(struct monster *mon, struct loc *step);
 
 #endif /* !MONSTER_PURSUE_H */

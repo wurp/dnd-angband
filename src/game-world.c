@@ -518,6 +518,9 @@ void process_world(struct chunk *c)
 			z_info->max_sight + 5, true, player->depth);
 	}
 
+	/* Keep up with what there is to do here */
+	objective_process_turn(player);
+
 	/*** Damage (or healing) over Time ***/
 
 	/* Take damage from poison */
@@ -1005,6 +1008,7 @@ void on_new_level(void)
 	/* Announce (or repeat) the feeling */
 	if (player->depth)
 		display_feeling(false);
+	objective_announce(cave);
 
 	/* Check the surroundings */
 	search(player);

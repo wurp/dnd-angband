@@ -44,6 +44,7 @@
  */
 struct monster_race_message {
 	struct monster_race *race;	/* The race of the monster */
+	char name[80];			/* Its own name, or empty if it has none */
 	int flags;			/* Flags */
 	int msg_code;			/* The coded message */
 	int count;			/* How many monsters triggered this message */
@@ -213,6 +214,16 @@ static void store_monster(struct monster *mon, int msg_code)
 }
 
 /**
+ * Get a monster's own name, or an empty string if it has none
+ */
+static const char *given_name(const struct monster *mon)
+{
+	const char *name = monster_given_name(mon);
+
+	return name ? name : "";
+}
+
+/**
  * Try to stack a message on top of existing ones
  *
  * \returns true if successful, false if failed
@@ -225,6 +236,7 @@ static bool stack_message(struct monster *mon, int msg_code, int flags,
 	for (i = 0; i < size_mon_msg; i++) {
 		/* We found the race and the message code */
 		if (mon_msg[i].race == mon->race &&
+					streq(mon_msg[i].name, given_name(mon)) &&
 					mon_msg[i].flags == flags &&
 					mon_msg[i].msg_code == msg_code) {
 			mon_msg[i].count++;
@@ -288,6 +300,8 @@ bool add_monster_message(struct monster *mon, int msg_code, bool delay)
 			!stack_message(mon, msg_code, flags, 0) &&
 			size_mon_msg < MAX_STORED_MON_MSG) {
 		mon_msg[size_mon_msg].race = mon->race;
+		my_strcpy(mon_msg[size_mon_msg].name, given_name(mon),
+			sizeof(mon_msg[size_mon_msg].name));
 		mon_msg[size_mon_msg].flags = flags;
 		mon_msg[size_mon_msg].msg_code = msg_code;
 		mon_msg[size_mon_msg].count = 1;
@@ -323,6 +337,8 @@ bool add_monster_message_show_damage(struct monster *mon, int msg_code,
 			!stack_message(mon, msg_code, flags, damage) &&
 			size_mon_msg < MAX_STORED_MON_MSG) {
 		mon_msg[size_mon_msg].race = mon->race;
+		my_strcpy(mon_msg[size_mon_msg].name, given_name(mon),
+			sizeof(mon_msg[size_mon_msg].name));
 		mon_msg[size_mon_msg].flags = flags;
 		mon_msg[size_mon_msg].msg_code = msg_code;
 		mon_msg[size_mon_msg].count = 1;
@@ -341,10 +357,12 @@ bool add_monster_message_show_damage(struct monster *mon, int msg_code,
 }
 
 /**
- * Create the subject of the sentence for monster messages
+ * Create the subject of the sentence for monster messages; name is the monster's
+ * own name, or empty if it has none
  */
 static void get_subject(char *buf, size_t buflen,
 		struct monster_race *race,
+		const char *name,
 		int count,
 		bool invisible,
 		bool offscreen)
@@ -357,7 +375,9 @@ static void get_subject(char *buf, size_t buflen,
 		}
 	} else {
 		/* Uniques, multiple monsters, or just one */
-		if (rf_has(race->flags, RF_UNIQUE)) {
+		if (name[0]) {
+			my_strcpy(buf, name, buflen);
+		} else if (rf_has(race->flags, RF_UNIQUE)) {
 			my_strcpy(buf, race->name, buflen);
 		} else if (count == 1) {
 			strnfmt(buf, buflen, "The %s", race->name);
@@ -505,6 +525,7 @@ static void show_message(struct monster_race_message *msg)
 		/* Get 'it ' or '3 monsters (offscreen) ' or '15000 snakes ' etc */
 		get_subject(subject, sizeof(subject),
 				msg->race,
+				msg->name,
 				msg->count,
 				msg->flags & MON_MSG_FLAG_INVISIBLE,
 				msg->flags & MON_MSG_FLAG_OFFSCREEN);

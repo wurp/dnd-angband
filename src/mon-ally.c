@@ -84,6 +84,9 @@ static bool monster_is_fooled_by(const struct monster *mon,
  */
 bool monster_is_enemy(const struct monster *mon, const struct monster *other)
 {
+	/* Captives aren't going anywhere */
+	if (monster_is_bound(mon) || monster_is_bound(other)) return false;
+
 	if (monster_is_charmed(mon)) {
 		return !monster_is_charmed(other) && monster_quarrels(other);
 	}

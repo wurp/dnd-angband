@@ -186,6 +186,17 @@ void monster_resume_hunt(struct monster *mon)
 }
 
 /**
+ * Send a monster to look for the player at a grid, as if it had been told that
+ * the player was there
+ */
+void monster_send_hunting(struct monster *mon, struct loc grid)
+{
+	monster_wake(mon, false, 100);
+	monster_forget_player(mon);
+	monster_remember_player(mon, grid, true);
+}
+
+/**
  * Update a monster's memory with what it perceives, or let the memory fade if
  * it perceives nothing.  Call once for each turn the monster takes.
  *

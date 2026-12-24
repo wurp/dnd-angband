@@ -1118,6 +1118,8 @@ void move_player(int dir, bool disarm)
 
 			/* Camouflaged monster wakes up and becomes aware */
 			monster_wake(mon, false, 100);
+		} else if (monster_is_bound(mon)) {
+			objective_free_captive(mon);
 		} else if (monster_is_charmed(mon)) {
 			move_player_past_ally(mon);
 		} else {
@@ -1830,6 +1832,7 @@ void display_feeling(bool obj_only)
 void do_cmd_feeling(void)
 {
 	display_feeling(false);
+	objective_announce(cave);
 }
 
 /**

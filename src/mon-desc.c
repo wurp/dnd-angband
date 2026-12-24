@@ -177,9 +177,12 @@ void monster_desc(char *desc, size_t max, const struct monster *mon, int mode)
 			my_strcpy(desc, "itself", max);
 	} else {
 		const char *comma_pos;
+		const char *given = monster_given_name(mon);
 
 		/* Unique, indefinite or definite */
-		if (monster_is_shape_unique(mon)) {
+		if (given) {
+			my_strcpy(desc, given, max);
+		} else if (monster_is_shape_unique(mon)) {
 			/* Start with the name (thus nominative and objective) */
 			/*
 			 * Strip off descriptive phrase if a possessive will be

@@ -196,6 +196,7 @@ add_library(OurCoreLib OBJECT
         src/gen-region.c
         src/gen-clash.c
         src/gen-site.c
+        src/gen-objective.c
         src/gen-scene.c
         src/gen-room.c
         src/gen-util.c
@@ -250,6 +251,7 @@ add_library(OurCoreLib OBJECT
         src/obj-stash.c
         src/obj-tval.c
         src/obj-util.c
+        src/objective.c
         src/option.c
         src/parser.c
         src/player-attack.c
@@ -896,6 +898,7 @@ set(ANGBAND_TEST_CASE_SOURCES
     monster/grudge.c
     monster/charm.c
     monster/feud.c
+    monster/objective.c
     monster/scene.c
     object/alloc.c
     object/attack.c
@@ -938,6 +941,7 @@ set(ANGBAND_TEST_CASE_SOURCES
     parse/realm.c
     parse/region.c
     parse/faction.c
+    parse/objective.c
     parse/scene.c
     parse/shape.c
     parse/slay.c

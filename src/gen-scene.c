@@ -102,7 +102,7 @@ static bool scene_race_okay(struct monster_race *race)
  * \param depth is the level to choose for
  * \return the race, or NULL if there is nothing suitable
  */
-static struct monster_race *scene_pick_race(const struct scene *scene,
+struct monster_race *scene_pick_race(const struct scene *scene,
 		const struct monster_base *base, int depth)
 {
 	struct monster_race *race;
@@ -168,7 +168,7 @@ static bool scene_place_monster(struct chunk *c, const struct scene *scene,
  * \param guests is the number of guests
  * \param centre is the centre of the scene
  */
-static void scene_stage(struct chunk *c, const struct scene *scene,
+void scene_stage(struct chunk *c, const struct scene *scene,
 		struct monster_race *race, int depth, int guests,
 		struct loc centre)
 {
@@ -216,7 +216,7 @@ static void scene_stage(struct chunk *c, const struct scene *scene,
 /**
  * Get how many free grids a scene needs.
  */
-static int scene_grids_needed(const struct scene *scene, int guests)
+int scene_grids_needed(const struct scene *scene, int guests)
 {
 	return SCENE_GRIDS_EACH * (guests + scene->sentries);
 }
@@ -256,9 +256,11 @@ static const struct scene *scene_pick(int depth)
 	int total = 0;
 
 	for (scene = scenes; scene; scene = scene->next) {
-		int chance = 1000 / scene->rarity;
+		int chance;
 
+		if (!scene->rarity) continue;
 		if (depth < scene->min_depth || depth > scene->max_depth) continue;
+		chance = 1000 / scene->rarity;
 		total += chance;
 		if (randint0(total) < chance) choice = scene;
 	}
@@ -331,7 +333,7 @@ static enum parser_error parse_scene_rarity(struct parser *p)
 	int rarity = parser_getint(p, "rarity");
 
 	if (!scene) return PARSE_ERROR_MISSING_RECORD_HEADER;
-	if (rarity < 1 || rarity > 1000) return PARSE_ERROR_INVALID_VALUE;
+	if (rarity < 0 || rarity > 1000) return PARSE_ERROR_INVALID_VALUE;
 	scene->rarity = rarity;
 	return PARSE_ERROR_NONE;
 }

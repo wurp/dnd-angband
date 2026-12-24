@@ -524,6 +524,125 @@ spell-freq:4
 spells:BLINK | HEAL
 desc:It's Saint Nick, out delivering presents to the town urchins.
 
+### Captives ###
+
+# These are only found where an objective (see objective.txt) puts them; a rarity
+# of 0 keeps them from turning up anywhere else.
+
+name:woodland hunter
+base:person
+color:g
+speed:110
+hit-points:45
+hearing:20
+armor-class:20
+sleepiness:0
+depth:3
+rarity:0
+experience:0
+blow:HIT:HURT:1d8
+blow:HIT:HURT:1d8
+flags:FEMALE
+flags:OPEN_DOOR
+desc:A hunter from the eaves of Mirkwood, who followed the wrong trail.
+
+name:Gondorian scout
+base:person
+color:W
+speed:110
+hit-points:80
+hearing:20
+armor-class:35
+sleepiness:0
+depth:10
+rarity:0
+experience:0
+blow:HIT:HURT:1d10
+blow:HIT:HURT:1d10
+flags:MALE
+flags:OPEN_DOOR
+innate-freq:6
+spell-power:10
+spells:ARROW
+desc:A scout of Gondor, a long way from home.
+
+name:dwarven miner
+base:person
+color:u
+speed:110
+hit-points:130
+hearing:20
+armor-class:55
+sleepiness:0
+depth:18
+rarity:0
+experience:0
+blow:HIT:HURT:2d8
+blow:HIT:HURT:2d8
+flags:MALE
+flags:OPEN_DOOR
+desc:A dwarf of the Iron Hills, taken while looking for old workings.
+
+name:elven minstrel
+base:person
+color:G
+speed:120
+hit-points:160
+hearing:20
+armor-class:55
+sleepiness:0
+depth:28
+rarity:0
+experience:0
+blow:HIT:HURT:3d6
+blow:HIT:HURT:3d6
+flags:FEMALE
+flags:OPEN_DOOR
+innate-freq:5
+spell-power:20
+spells:ARROW
+desc:An elf of Lorien, whose captors wanted to hear her sing.
+
+name:Dunadan ranger
+base:person
+color:U
+speed:120
+hit-points:260
+hearing:20
+armor-class:70
+sleepiness:0
+depth:38
+rarity:0
+experience:0
+blow:HIT:HURT:4d8
+blow:HIT:HURT:4d8
+flags:MALE
+flags:OPEN_DOOR
+innate-freq:4
+spell-power:30
+spells:ARROW
+desc:One of the Dunedain, who has been hunting the Enemy for years.
+
+name:Noldorin lore-master
+base:person
+color:B
+speed:120
+hit-points:350
+hearing:20
+armor-class:80
+sleepiness:0
+depth:46
+rarity:0
+experience:0
+blow:HIT:HURT:5d8
+blow:HIT:HURT:5d8
+flags:FEMALE
+flags:OPEN_DOOR
+spell-freq:4
+spell-power:40
+spells:BO_COLD
+desc:A scholar of the Noldor, who came to read what is written on the deepest walls.
+
 ### Dungeon level 1 ###
 
 name:grey mold

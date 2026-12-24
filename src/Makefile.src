@@ -192,6 +192,7 @@ ANGFILES0 = \
 	gen-region.o \
 	gen-clash.o \
 	gen-site.o \
+	gen-objective.o \
 	gen-scene.o \
 	gen-room.o \
 	gen-util.o \
@@ -245,6 +246,7 @@ ANGFILES0 = \
 	obj-stash.o \
 	obj-tval.o \
 	obj-util.o \
+	objective.o \
 	option.o \
 	parser.o \
 	player-attack.o \

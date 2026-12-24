@@ -101,7 +101,7 @@ static int test_bad0(void *state) {
 
 	eq(parser_parse(p, "depth:0:7"), PARSE_ERROR_INVALID_VALUE);
 	eq(parser_parse(p, "depth:7:5"), PARSE_ERROR_INVALID_VALUE);
-	eq(parser_parse(p, "rarity:0"), PARSE_ERROR_INVALID_VALUE);
+	eq(parser_parse(p, "rarity:-1"), PARSE_ERROR_INVALID_VALUE);
 	eq(parser_parse(p, "monsters:no such"),
 		PARSE_ERROR_INVALID_MONSTER_BASE);
 	eq(parser_parse(p, "guests:0:2"), PARSE_ERROR_INVALID_VALUE);

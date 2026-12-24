@@ -23,6 +23,7 @@
 #include "game-input.h"
 #include "gen-region.h"
 #include "gen-clash.h"
+#include "gen-objective.h"
 #include "gen-scene.h"
 #include "generate.h"
 #include "init.h"
@@ -1644,6 +1645,52 @@ void do_cmd_wiz_stage_scene(struct command *cmd)
 	}
 	wiz_describe_way(scene->name, centre);
 	player->upkeep->update |= (PU_UPDATE_VIEW | PU_MONSTERS);
+}
+
+
+/**
+ * Set an objective near the player (CMD_WIZ_STAGE_OBJECTIVE), in place of any
+ * there is.  Can take its name, from objective.txt, from the argument, "name",
+ * of type string in cmd.
+ *
+ * \param cmd is the command to process.
+ */
+void do_cmd_wiz_stage_objective(struct command *cmd)
+{
+	const struct objective_type *type;
+	struct loc centre;
+	const char *name;
+
+	if (cmd_get_arg_string(cmd, "name", &name) != CMD_OK) {
+		char prompt[80] = "Objective (";
+		char s[80] = "rescue";
+
+		for (type = objective_types; type; type = type->next) {
+			my_strcat(prompt, type->name, sizeof(prompt));
+			my_strcat(prompt, type->next ? ", " : ")? ", sizeof(prompt));
+		}
+		if (!get_string(prompt, s, sizeof(s))) return;
+		cmd_set_arg_string(cmd, "name", s);
+		if (cmd_get_arg_string(cmd, "name", &name) != CMD_OK) return;
+	}
+
+	type = lookup_objective_type(name);
+	if (!type) {
+		msg("There is no such objective.");
+		return;
+	}
+	if (player->depth == 0) {
+		msg("The townspeople would never stand for it.");
+		return;
+	}
+	if (!objective_stage_near(cave, type, player->grid, &centre)) {
+		msg("There is no room for that here, or nobody to take part.  Try another level.");
+		return;
+	}
+	objective_announce(cave);
+	wiz_describe_way("target", centre);
+	player->upkeep->update |= (PU_UPDATE_VIEW | PU_MONSTERS);
+	player->upkeep->redraw |= PR_STATUS;
 }
 
 
