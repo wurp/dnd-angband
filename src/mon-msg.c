@@ -89,6 +89,26 @@ static const struct {
 	#undef MON_MSG
 };
 
+/** Are monsters fighting without the player needing to hear all about it? */
+static bool messages_hushed = false;
+
+/**
+ * Hold back messages about what monsters do and suffer, other than deaths, or
+ * go back to showing them
+ */
+void hush_monster_messages(bool hush)
+{
+	messages_hushed = hush;
+}
+
+/**
+ * Check if messages about what monsters do and suffer should be held back
+ */
+bool monster_messages_hushed(void)
+{
+	return messages_hushed;
+}
+
 /**
  * Help message_pain() and message_pain_show_damage():  get the appropiate
  * message code for the amount of damage.
@@ -255,6 +275,12 @@ bool add_monster_message(struct monster *mon, int msg_code, bool delay)
 
 	assert(msg_code >= 0);
 	assert(msg_code < MON_MSG_MAX);
+
+	/* Deaths in sight are always worth knowing about */
+	if (messages_hushed && (msg_repository[msg_code].type != MSG_KILL ||
+			(flags & MON_MSG_FLAG_INVISIBLE))) {
+		return false;
+	}
 
 	/* Try to stack the message on top of older messages if it isn't redunant */
 	/* If not possible, check we have storage space for more messages and add */

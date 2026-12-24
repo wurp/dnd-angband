@@ -32,6 +32,7 @@ TESTPROGS += parse/a-info \
 	parse/readstore \
 	parse/realm \
 	parse/region \
+	parse/faction \
 	parse/scene \
 	parse/shape \
 	parse/slay \

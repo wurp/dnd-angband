@@ -109,6 +109,14 @@ Stage a scene ``N``
   it as near to you as there is room for, though not right beside you.  It says
   which way to go.  Enter ? for a list.  This works at any depth but the town.
 
+Stage a clash ``K``
+  Sets monsters from factions at feud (see lib/gamedata/faction.txt) against
+  each other near you, and says which way to go.  Prompts for who:  "orcs fight
+  trolls" for a battle, "wolves hunt kobolds" for a hunt, one name to have it
+  pick the other, or nothing at all.  Enter ? for a list.  If the level is too
+  shallow for them, it uses the shallowest there are.  This works at any depth
+  but the town.
+
 Zap monsters ``z``
   Prompts for a distance, up to the maximum sight range, and deletes all
   monsters within that distance.

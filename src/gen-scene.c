@@ -22,6 +22,7 @@
 #include "cave.h"
 #include "datafile.h"
 #include "gen-scene.h"
+#include "gen-site.h"
 #include "generate.h"
 #include "init.h"
 #include "mon-group.h"
@@ -32,9 +33,6 @@
 
 /** One level in this many has a scene, if any suit it */
 #define SCENE_LEVEL_CHANCE	3
-
-/** How far from the centre a scene spreads */
-#define SCENE_RADIUS		4
 
 /** How far firelight carries */
 #define SCENE_LIGHT_RADIUS	2
@@ -53,9 +51,6 @@
 
 /** How many scenes to consider for a level, in case nobody can take part */
 #define SCENE_TRIES		5
-
-/** Most grids within SCENE_RADIUS */
-#define SCENE_MAX_GRIDS		((2 * SCENE_RADIUS + 1) * (2 * SCENE_RADIUS + 1))
 
 struct scene *scenes;
 
@@ -91,11 +86,7 @@ static bool scene_race_okay(struct monster_race *race)
 	const struct scene_monsters *m;
 
 	if (casting_base && race->base != casting_base) return false;
-	if (rf_has(race->flags, RF_UNIQUE)) return false;
-	if (rf_has(race->flags, RF_NEVER_MOVE)) return false;
-	if (rf_has(race->flags, RF_MULTIPLY)) return false;
-	if (rf_has(race->flags, RF_INVISIBLE)) return false;
-	if (rf_has(race->flags, RF_UNAWARE)) return false;
+	if (!race_gathers(race)) return false;
 
 	for (m = casting_scene->monsters; m; m = m->next) {
 		if (pit_profile_accepts(m->group, race)) return true;
@@ -122,107 +113,6 @@ static struct monster_race *scene_pick_race(const struct scene *scene,
 	race = get_mon_num(depth, depth);
 	get_mon_num_prep(NULL);
 	return race;
-}
-
-/**
- * ------------------------------------------------------------------------
- * Where it takes place
- * ------------------------------------------------------------------------ */
-
-/**
- * Check if a grid is free for a scene to use.
- */
-static bool square_suits_scene(struct chunk *c, struct loc grid)
-{
-	return square_in_bounds_fully(c, grid) && square_isempty(c, grid)
-		&& !square_isvault(c, grid) && !square_ismon_restrict(c, grid)
-		&& !loc_eq(grid, player->grid);
-}
-
-/**
- * List the free grids around the centre of a scene, but not the centre itself,
- * with the nearest first and those at the same distance in random order.
- *
- * \param c is the chunk
- * \param centre is the centre of the scene
- * \param grids has room for SCENE_MAX_GRIDS
- * \return the number of grids
- */
-static int scene_grids(struct chunk *c, struct loc centre, struct loc *grids)
-{
-	int count = 0, dist;
-
-	for (dist = 1; dist <= SCENE_RADIUS; dist++) {
-		int start = count;
-		struct loc grid;
-
-		for (grid.y = centre.y - dist; grid.y <= centre.y + dist; grid.y++) {
-			for (grid.x = centre.x - dist; grid.x <= centre.x + dist;
-					grid.x++) {
-				int swap;
-
-				if (distance(centre, grid) != dist) continue;
-				if (!square_suits_scene(c, grid)) continue;
-				if (!los(c, centre, grid)) continue;
-				swap = rand_range(start, count);
-				grids[count++] = grids[swap];
-				grids[swap] = grid;
-			}
-		}
-	}
-	return count;
-}
-
-/**
- * Check if a scene can be centred on a grid.
- */
-static bool scene_fits(struct chunk *c, struct loc centre, int needed)
-{
-	struct loc grids[SCENE_MAX_GRIDS];
-	int i;
-
-	/* Something solid in the middle must not block the way */
-	if (!square_suits_scene(c, centre)) return false;
-	for (i = 0; i < 8; i++) {
-		if (!square_suits_scene(c, loc_sum(centre, ddgrid_ddd[i])))
-			return false;
-	}
-	return scene_grids(c, centre, grids) >= needed;
-}
-
-/**
- * Find somewhere for a scene.
- *
- * \param c is the chunk
- * \param needed is how many free grids it needs around the centre
- * \param avoid is the grid to keep away from
- * \param dist is how far to keep away from it
- * \param nearest is whether to get as near to avoid as that allows; otherwise,
- * the choice is random
- * \param centre is set to the centre of the scene
- * \return true if there is somewhere
- */
-static bool scene_find_site(struct chunk *c, int needed, struct loc avoid,
-		int dist, bool nearest, struct loc *centre)
-{
-	struct loc grid;
-	int count = 0, best = 0;
-
-	for (grid.y = 1; grid.y < c->height - 1; grid.y++) {
-		for (grid.x = 1; grid.x < c->width - 1; grid.x++) {
-			int d = distance(grid, avoid);
-
-			if (d < dist) continue;
-			if (nearest && count && d >= best) continue;
-			if (!scene_fits(c, grid, needed)) continue;
-			count++;
-			if (nearest || one_in_(count)) {
-				best = d;
-				*centre = grid;
-			}
-		}
-	}
-	return count > 0;
 }
 
 /**
@@ -282,10 +172,10 @@ static void scene_stage(struct chunk *c, const struct scene *scene,
 		struct monster_race *race, int depth, int guests,
 		struct loc centre)
 {
-	struct loc grids[SCENE_MAX_GRIDS];
+	struct loc grids[SITE_MAX_GRIDS];
 	struct monster_group_info info = { 0, MON_GROUP_LEADER };
 	const struct scene_objects *o;
-	int count = scene_grids(c, centre, grids);
+	int count = site_grids(c, centre, grids);
 	int next = 0, i;
 
 	scene_place_centre(c, scene, centre);
@@ -349,7 +239,7 @@ bool scene_stage_near(struct chunk *c, const struct scene *scene, int depth,
 	struct monster_race *race = scene_pick_race(scene, NULL, depth);
 
 	if (!race) return false;
-	if (!scene_find_site(c, scene_grids_needed(scene, guests), from,
+	if (!site_find(c, scene_grids_needed(scene, guests), from,
 			SCENE_STAGE_DISTANCE, true, centre)) {
 		return false;
 	}
@@ -396,7 +286,7 @@ void scene_populate_level(struct chunk *c, struct loc avoid)
 	}
 	if (!race) return;
 	guests = rand_range(scene->min_guests, scene->max_guests);
-	if (!scene_find_site(c, scene_grids_needed(scene, guests), avoid,
+	if (!site_find(c, scene_grids_needed(scene, guests), avoid,
 			SCENE_MIN_DISTANCE, false, &centre)) {
 		return;
 	}

@@ -1,2 +1,2 @@
 TESTPROGS += monster/attack monster/desc monster/monster monster/pursue \
-	monster/tactics monster/grudge monster/charm monster/scene
+	monster/tactics monster/grudge monster/charm monster/feud monster/scene

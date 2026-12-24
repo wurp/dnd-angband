@@ -22,6 +22,7 @@
 #include "game-input.h"
 #include "init.h"
 #include "mon-desc.h"
+#include "mon-feud.h"
 #include "mon-predicate.h"
 #include "mon-scene.h"
 #include "mon-util.h"
@@ -89,6 +90,16 @@ void look_mon_desc(char *buf, size_t max, int m_idx)
 	if (monster_scene_pose(mon)) {
 		my_strcat(buf, ", ", max);
 		my_strcat(buf, monster_scene_pose(mon), max);
+	}
+
+	if (monster_current_rival(mon) &&
+			monster_is_obvious(monster_current_rival(mon))) {
+		char name[80];
+
+		monster_desc(name, sizeof(name), monster_current_rival(mon),
+			MDESC_TARG);
+		my_strcat(buf, ", fighting ", max);
+		my_strcat(buf, name, max);
 	}
 
 	/* Effect status */

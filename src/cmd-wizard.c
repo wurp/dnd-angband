@@ -22,9 +22,11 @@
 #include "effects.h"
 #include "game-input.h"
 #include "gen-region.h"
+#include "gen-clash.h"
 #include "gen-scene.h"
 #include "generate.h"
 #include "init.h"
+#include "mon-faction.h"
 #include "mon-lore.h"
 #include "mon-make.h"
 #include "mon-util.h"
@@ -1494,6 +1496,103 @@ void do_cmd_wiz_jump_region(struct command *cmd)
 
 
 /**
+ * Tell the player which way to go for something that was just staged.
+ */
+static void wiz_describe_way(const char *what, struct loc grid)
+{
+	msg("There is now a %s near you, %d %s and %d %s.", what,
+		ABS(grid.y - player->grid.y),
+		grid.y < player->grid.y ? "north" : "south",
+		ABS(grid.x - player->grid.x),
+		grid.x < player->grid.x ? "west" : "east");
+}
+
+
+/**
+ * Find the factions named in some text, in the order they appear there.
+ *
+ * \param text is the text.
+ * \param sides is set to the first two factions, or NULL where there are fewer.
+ */
+static void wiz_parse_factions(const char *text, const struct faction *sides[2])
+{
+	const char *found[2] = { NULL, NULL };
+	const struct faction *f;
+
+	sides[0] = sides[1] = NULL;
+	for (f = factions; f; f = f->next) {
+		const char *at = my_stristr(text, f->name);
+
+		if (!at) continue;
+		if (!found[0] || at < found[0]) {
+			found[1] = found[0];
+			sides[1] = sides[0];
+			found[0] = at;
+			sides[0] = f;
+		} else if (!found[1] || at < found[1]) {
+			found[1] = at;
+			sides[1] = f;
+		}
+	}
+}
+
+
+/**
+ * Set two factions of monsters against each other near the player
+ * (CMD_WIZ_STAGE_CLASH).  Can take who is involved from the argument, "sides",
+ * of type string in cmd:  names from faction.txt, with "hunt" somewhere in the
+ * text for a hunt rather than a battle.
+ *
+ * \param cmd is the command to process.
+ */
+void do_cmd_wiz_stage_clash(struct command *cmd)
+{
+	const struct faction *sides[2];
+	enum clash_kind kind = CLASH_ANY;
+	struct loc centre;
+	const char *text;
+
+	if (cmd_get_arg_string(cmd, "sides", &text) != CMD_OK) {
+		char s[80] = "orcs fight trolls";
+
+		if (!get_string("Who (? for a list)? ", s, sizeof(s))) return;
+		if (streq(s, "?")) {
+			const struct faction *f;
+
+			msg("Name two factions, one, or none.  Add hunt for a hunt.");
+			for (f = factions; f; f = f->next) msg("%s.", f->name);
+			return;
+		}
+		cmd_set_arg_string(cmd, "sides", s);
+		if (cmd_get_arg_string(cmd, "sides", &text) != CMD_OK) return;
+	}
+
+	wiz_parse_factions(text, sides);
+	if (my_stristr(text, "hunt")) {
+		kind = CLASH_HUNT;
+	} else if (sides[0]) {
+		kind = CLASH_BATTLE;
+	}
+	if (sides[1] && !factions_feud(sides[0], sides[1])) {
+		msg("The %s have no quarrel with the %s.", sides[0]->name,
+			sides[1]->name);
+		return;
+	}
+	if (player->depth == 0) {
+		msg("The townspeople would never stand for it.");
+		return;
+	}
+	if (!clash_stage_near(cave, sides[0], sides[1], kind, player->grid,
+			&centre)) {
+		msg("There is no room for that here.  Try another level.");
+		return;
+	}
+	wiz_describe_way("clash", centre);
+	player->upkeep->update |= (PU_UPDATE_VIEW | PU_MONSTERS);
+}
+
+
+/**
  * Set a scene near the player (CMD_WIZ_STAGE_SCENE).  Can take the scene,
  * counting from one in the order of scene.txt, from the argument, "choice", of
  * type choice in cmd.
@@ -1543,11 +1642,7 @@ void do_cmd_wiz_stage_scene(struct command *cmd)
 		msg("There is no room for that here, or nobody to take part.  Try another level.");
 		return;
 	}
-	msg("There is now a %s near you, %d %s and %d %s.", scene->name,
-		ABS(centre.y - player->grid.y),
-		centre.y < player->grid.y ? "north" : "south",
-		ABS(centre.x - player->grid.x),
-		centre.x < player->grid.x ? "west" : "east");
+	wiz_describe_way(scene->name, centre);
 	player->upkeep->update |= (PU_UPDATE_VIEW | PU_MONSTERS);
 }
 
