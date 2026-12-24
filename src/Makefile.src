@@ -179,6 +179,7 @@ ANGFILES0 = \
 	debug.o \
 	effect-handler-attack.o \
 	effect-handler-general.o \
+	effect-handler-item.o \
 	effects-info.o \
 	effects.o \
 	game-event.o \
@@ -236,6 +237,7 @@ ANGFILES0 = \
 	obj-properties.o \
 	obj-randart.o \
 	obj-slays.o \
+	obj-stash.o \
 	obj-tval.o \
 	obj-util.o \
 	option.o \
@@ -268,6 +270,7 @@ ANGFILES0 = \
 	source.o \
 	store.o \
 	target.o \
+	telekinesis.o \
 	terrain-react.o \
 	trap.o \
 	ui-birth.o \
@@ -303,6 +306,7 @@ ANGFILES0 = \
 	ui-score.o \
 	ui-signals.o \
 	ui-spell.o \
+	ui-stash.o \
 	ui-spoil.o \
 	ui-store.o \
 	ui-target.o \

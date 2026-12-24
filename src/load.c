@@ -36,6 +36,7 @@
 #include "obj-knowledge.h"
 #include "obj-make.h"
 #include "obj-pile.h"
+#include "obj-stash.h"
 #include "obj-randart.h"
 #include "obj-slays.h"
 #include "obj-tval.h"
@@ -579,9 +580,13 @@ int rd_grudges(void)
 }
 
 
-int rd_object_memory(void)
+/**
+ * Read the sizes that head the object memory
+ *
+ * \param num_kinds is set to the number of kinds remembered
+ */
+static int rd_object_memory_sizes(uint16_t *num_kinds)
 {
-	size_t i;
 	uint16_t tmp16u;
 
 	/* Object Memory */
@@ -634,19 +639,116 @@ int rd_object_memory(void)
 		return (-1);
 	}
 
-	/* Read the kind knowledge */
-	for (i = 0; i < tmp16u; i++) {
-		uint8_t tmp8u;
-		struct object_kind *kind = &k_info[i];
+	*num_kinds = tmp16u;
+	return 0;
+}
 
-		rd_byte(&tmp8u);
+static void set_kind_memory(struct object_kind *kind, uint8_t memory)
+{
+	kind->aware = (memory & 0x01) ? true : false;
+	kind->tried = (memory & 0x02) ? true : false;
+	kind->everseen = (memory & 0x08) ? true : false;
 
-		kind->aware = (tmp8u & 0x01) ? true : false;
-		kind->tried = (tmp8u & 0x02) ? true : false;
-		kind->everseen = (tmp8u & 0x08) ? true : false;
+	if (memory & 0x04) kind_ignore_when_aware(kind);
+	if (memory & 0x10) kind_ignore_when_unaware(kind);
+}
 
-		if (tmp8u & 0x04) kind_ignore_when_aware(kind);
-		if (tmp8u & 0x10) kind_ignore_when_unaware(kind);
+/**
+ * Read the object memory
+ */
+int rd_object_memory(void)
+{
+	uint16_t num_kinds, i;
+	int kidx = 0;
+
+	if (rd_object_memory_sizes(&num_kinds)) return -1;
+
+	for (i = 0; i < num_kinds; i++) {
+		char tval_name[80], name[80];
+		uint8_t memory;
+		int tval, n;
+
+		rd_string(tval_name, sizeof(tval_name));
+		rd_string(name, sizeof(name));
+		rd_byte(&memory);
+		tval = tval_find_idx(tval_name);
+
+		/* Look on from the last one found, as they're usually in order */
+		for (n = 0; n < z_info->k_max; n++) {
+			struct object_kind *kind = &k_info[kidx];
+
+			kidx = (kidx + 1) % z_info->k_max;
+			if (kind->tval == tval && kind->name
+					&& streq(kind->name, name)) {
+				set_kind_memory(kind, memory);
+				break;
+			}
+		}
+	}
+
+	return 0;
+}
+
+/**
+ * Kinds added since the object memory identified them by position; a NULL name
+ * stands for every kind of that tval.  Any kind added before the saves from
+ * that time stop mattering belongs here too.
+ */
+static const struct {
+	int tval;
+	const char *name;
+	bool maybe;	/**< Added while there were still such saves being made */
+} kinds_since_v1[] = {
+	{ TV_RING, "Telekinesis", false },
+	{ TV_TOOL, NULL, false },
+	{ TV_MAGIC_BOOK, "[Glamours and Wards]", true },
+};
+
+/**
+ * Check if a kind was added since version 1 of the object memory
+ *
+ * \param kind is the kind
+ * \param maybe is the answer for a kind which only some such saves have
+ */
+static bool kind_is_since_v1(const struct object_kind *kind, bool maybe)
+{
+	size_t i;
+
+	for (i = 0; i < N_ELEMENTS(kinds_since_v1); i++) {
+		const char *name = kinds_since_v1[i].name;
+
+		if (kind->tval != kinds_since_v1[i].tval) continue;
+		if (name && !(kind->name && streq(kind->name, name))) continue;
+		return !kinds_since_v1[i].maybe || maybe;
+	}
+	return false;
+}
+
+/**
+ * Read the object memory from when kinds were identified by position
+ */
+int rd_object_memory_1(void)
+{
+	uint16_t num_kinds;
+	int kidx, num_old = 0;
+	bool maybe;
+
+	if (rd_object_memory_sizes(&num_kinds)) return -1;
+
+	/* The number of kinds shows which additions the save has */
+	for (kidx = 0; kidx < z_info->k_max; kidx++) {
+		if (!kind_is_since_v1(&k_info[kidx], true)) num_old++;
+	}
+	maybe = num_kinds <= num_old;
+
+	kidx = 0;
+	while (num_kinds--) {
+		uint8_t memory;
+
+		rd_byte(&memory);
+		while (kidx < z_info->k_max
+				&& kind_is_since_v1(&k_info[kidx], maybe)) kidx++;
+		if (kidx < z_info->k_max) set_kind_memory(&k_info[kidx++], memory);
 	}
 
 	return 0;
@@ -1235,6 +1337,30 @@ int rd_gear(void)
 	}
 
 	calc_inventory(player);
+
+	return 0;
+}
+
+
+/**
+ * Read the contents of bags of holding
+ */
+int rd_stash(void)
+{
+	uint16_t num;
+
+	rd_u16b(&num);
+	while (num--) {
+		struct object *known_obj = rd_item();
+		struct object *obj = rd_item();
+
+		if (!known_obj || !obj) {
+			note("Error reading item in bag of holding");
+			return -1;
+		}
+		obj->known = known_obj;
+		stash_add(player, obj);
+	}
 
 	return 0;
 }

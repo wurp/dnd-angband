@@ -411,7 +411,8 @@ static void update_scent(void)
 	}
 
 	/* Scentless player */
-	if (player->timed[TMD_COVERTRACKS]) return;
+	if (player->timed[TMD_COVERTRACKS] || player_of_has(player, OF_TRACKLESS))
+		return;
 
 	/* Lay down new scent around the player */
 	for (y = 0; y < 5; y++) {

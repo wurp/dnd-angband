@@ -86,6 +86,10 @@ extern int (*get_spell_hook)(struct player *p, const char *verb,
 extern bool (*get_item_hook)(struct object **choice, const char *pmt,
 							 const char *str, cmd_code cmd, item_tester tester,
 							 int mode);
+extern bool (*get_grid_hook)(struct loc *choice, const struct point_set *grids,
+	const char *verb,
+	void (*describe)(struct loc grid, char *buf, size_t max));
+extern bool (*get_stowed_hook)(struct object **choice, struct object *stowed);
 extern bool (*get_curse_hook)(int *choice, struct object *obj,
 							  char *dice_string);
 extern int (*get_effect_from_list_hook)(const char *prompt,
@@ -114,6 +118,10 @@ int get_spell(struct player *p, const char *verb,
 	const char *spell_error, struct object **rtn_book);
 bool get_item(struct object **choice, const char *pmt, const char *str,
 			  cmd_code cmd, item_tester tester, int mode);
+bool get_grid(struct loc *choice, const struct point_set *grids,
+	const char *verb,
+	void (*describe)(struct loc grid, char *buf, size_t max));
+bool get_stowed(struct object **choice, struct object *stowed);
 bool get_curse(int *choice, struct object *obj, char *dice_string);
 int get_effect_from_list(const char *prompt, struct effect *effect, int count,
 	bool allow_random);

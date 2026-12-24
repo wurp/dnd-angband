@@ -736,6 +736,30 @@ msg:Your {name} stops you from setting off the trap.
 bindui:trap_immunity_ui_compact_0:0
 desc:Gives immunity to traps
 
+name:tracklessness
+type:flag
+subtype:misc ability
+id-type:on wield
+code:TRACKLESS
+power:4
+type-mult:sword:0
+type-mult:polearm:0
+type-mult:hafted:0
+type-mult:digger:0
+type-mult:bow:0
+type-mult:ring:0
+type-mult:amulet:0
+type-mult:light:0
+type-mult:soft armor:0
+type-mult:hard armor:0
+type-mult:dragon armor:0
+type-mult:cloak:0
+type-mult:shield:0
+type-mult:helm:0
+type-mult:crown:0
+type-mult:gloves:0
+desc:Leaves no scent to follow
+
 name:throwing
 type:flag
 subtype:throw

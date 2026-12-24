@@ -184,6 +184,7 @@ add_library(OurCoreLib OBJECT
         src/debug.c
         src/effect-handler-attack.c
         src/effect-handler-general.c
+        src/effect-handler-item.c
         src/effects.c
         src/effects-info.c
         src/game-event.c
@@ -241,6 +242,7 @@ add_library(OurCoreLib OBJECT
         src/obj-properties.c
         src/obj-randart.c
         src/obj-slays.c
+        src/obj-stash.c
         src/obj-tval.c
         src/obj-util.c
         src/option.c
@@ -273,6 +275,7 @@ add_library(OurCoreLib OBJECT
         src/source.c
         src/store.c
         src/target.c
+        src/telekinesis.c
         src/terrain-react.c
         src/trap.c
         src/ui-birth.c
@@ -308,6 +311,7 @@ add_library(OurCoreLib OBJECT
         src/ui-score.c
         src/ui-signals.c
         src/ui-spell.c
+        src/ui-stash.c
         src/ui-spoil.c
         src/ui-store.c
         src/ui-target.c
@@ -870,6 +874,7 @@ set(ANGBAND_TEST_CASE_SOURCES
     effects/destruction.c
     effects/earthquake.c
     effects/info.c
+    effects/item.c
     effects/terrain.c
     game/basic.c
     game/mage.c

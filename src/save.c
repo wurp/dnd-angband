@@ -29,6 +29,7 @@
 #include "obj-desc.h"
 #include "obj-knowledge.h"
 #include "obj-pile.h"
+#include "obj-stash.h"
 #include "obj-gear.h"
 #include "obj-ignore.h"
 #include "obj-tval.h"
@@ -405,10 +406,13 @@ void wr_object_memory(void)
 	wr_byte(z_info->slay_max);
 	wr_byte(z_info->curse_max);
 
-	/* Kind knowledge */
+	/* Kind knowledge, by name since kinds move when others are added */
 	for (k_idx = 0; k_idx < z_info->k_max; k_idx++) {
 		uint8_t tmp8u = 0;
 		struct object_kind *kind = &k_info[k_idx];
+
+		wr_string(tval_find_name(kind->tval));
+		wr_string(kind->name ? kind->name : "");
 
 		if (kind->aware) tmp8u |= 0x01;
 		if (kind->tried) tmp8u |= 0x02;
@@ -758,6 +762,21 @@ void wr_gear(void)
 {
 	wr_gear_aux(player->gear);
 	wr_gear_aux(player->gear_k);
+}
+
+
+/**
+ * Write the contents of bags of holding
+ */
+void wr_stash(void)
+{
+	const struct object *obj;
+
+	wr_u16b(stash_count(player));
+	for (obj = player->stash; obj; obj = obj->next) {
+		wr_item(obj->known);
+		wr_item(obj);
+	}
 }
 
 

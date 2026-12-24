@@ -1118,6 +1118,20 @@ void write_character_dump(ang_file *fff)
 	}
 	file_putf(fff, "\n\n");
 
+	/* Dump the contents of bags of holding -- if any */
+	if (player->stash) {
+		const struct object *obj;
+
+		file_putf(fff, "  [Bag of Holding]\n\n");
+		for (i = 0, obj = player->stash; obj; i++, obj = obj->next) {
+			object_desc(o_name, sizeof(o_name), obj,
+				ODESC_PREFIX | ODESC_FULL, player);
+			file_putf(fff, "%c) %s\n", I2A(i), o_name);
+			object_info_chardump(fff, obj, 5, 72);
+		}
+		file_putf(fff, "\n\n");
+	}
+
 	/* Dump the Home -- if anything there */
 	store_stock_list(home, home_list, z_info->store_inven_max);
 	if (home->stock_num) {

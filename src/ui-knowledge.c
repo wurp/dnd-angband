@@ -1471,6 +1471,7 @@ static const grouper object_text_order[] =
 	{TV_WAND,			"Wand"			},
 	{TV_STAFF,			"Staff"			},
 	{TV_ROD,			"Rod"			},
+	{TV_TOOL,			"Magic Tool"	},
  	{TV_FOOD,			"Food"			},
  	{TV_MUSHROOM,		"Mushroom"		},
 	{TV_PRAYER_BOOK,	"Priest Book"	},

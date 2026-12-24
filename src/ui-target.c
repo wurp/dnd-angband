@@ -1663,3 +1663,61 @@ bool target_set_interactive(int mode, int x, int y, bool allow_pathfinding)
 
 	return target_is_set();
 }
+
+/**
+ * Ask the player to choose from a set of grids, by stepping through them or
+ * using direction keys.  See get_grid() for the parameters.
+ */
+bool textui_get_grid(struct loc *choice, const struct point_set *grids,
+		const char *verb,
+		void (*describe)(struct loc grid, char *buf, size_t max))
+{
+	int num = point_set_size((struct point_set *) grids);
+	int i = 0;
+	bool done = false, chosen = false;
+
+	while (!done) {
+		struct loc grid = grids->pts[i];
+		char name[60];
+		ui_event press;
+
+		describe(grid, name, sizeof(name));
+		adjust_panel_help(grid.y, grid.x, false, player, 0, NULL, NULL,
+			NULL);
+		handle_stuff(player);
+		prt(format("%s %s? (Enter, %sESC) ", verb, name,
+			num > 1 ? "Space for next, " : ""), 0, 0);
+		move_cursor_relative(grid.y, grid.x);
+		press = inkey_ex();
+
+		if (event_is_key(press, KC_ENTER) || event_is_key(press, 't')) {
+			*choice = grid;
+			done = chosen = true;
+		} else if (event_is_key(press, ESCAPE)
+				|| press.type == EVT_DISCONNECT) {
+			done = true;
+		} else if (event_is_key(press, ' ') || event_is_key(press, '+')) {
+			i = (i + 1) % num;
+		} else if (event_is_key(press, '-')) {
+			i = (i + num - 1) % num;
+		} else if (press.type == EVT_MOUSE) {
+			int j;
+
+			for (j = 0; j < num; j++) {
+				if (loc_eq(grids->pts[j], loc(KEY_GRID_X(press),
+						KEY_GRID_Y(press)))) i = j;
+			}
+		} else if (press.type == EVT_KBRD) {
+			int dir = target_dir(press.key);
+			int next = dir ? target_pick(grid.y, grid.x, ddy[dir],
+				ddx[dir], (struct point_set *) grids) : -1;
+
+			if (next >= 0) i = next;
+		}
+	}
+
+	prt("", 0, 0);
+	verify_panel();
+	handle_stuff(player);
+	return chosen;
+}

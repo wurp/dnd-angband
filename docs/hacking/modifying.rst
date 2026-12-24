@@ -41,9 +41,9 @@ object.txt
   types that appear in Angband.  New object kinds can easily be added to this
   file, or existing ones edited.  Each object defined by this file has an
   object base, and is also allocated another numeric index called an 'sval'.
-  A tval-sval pair completely identifies an object - since the tval and sval
-  are saved to savefiles, removing or adding objects is likely to render
-  existing save files unusable.  In the source code, the parsing of this
+  Savefiles identify an object by its tval and name, so new objects can be
+  added anywhere in the file, but renaming or removing one will affect any
+  existing save files which have it.  In the source code, the parsing of this
   file is configured in obj-init.c:  look for init_parse_object() and
   object_parser.
 
