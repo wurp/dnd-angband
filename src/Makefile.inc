@@ -513,20 +513,19 @@ depgen:
 ./mon-move.o: mon-move.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
  z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
  list-message.h player.h guid.h obj-properties.h z-file.h list-tvals.h \
- list-object-flags.h list-kind-flags.h list-stats.h \
- list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
- list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h game-input.h cmd-core.h game-world.h init.h datafile.h \
- parser.h list-parser-errors.h monster.h target.h mon-predicate.h \
- mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
- list-mon-race-flags.h list-mon-spells.h mon-attack.h mon-desc.h \
- mon-group.h mon-lore.h z-textblock.h mon-make.h mon-move.h mon-spell.h \
- mon-util.h mon-msg.h list-mon-message.h obj-desc.h obj-ignore.h \
- list-ignore-types.h obj-knowledge.h obj-pile.h obj-slays.h obj-tval.h \
- obj-util.h player-calcs.h player-timed.h list-player-timed.h \
- player-util.h project.h source.h list-projections.h trap.h \
- list-trap-flags.h
+ list-object-flags.h list-kind-flags.h list-stats.h list-object-modifiers.h \
+ object.h z-quark.h z-dice.h z-expression.h list-elements.h list-origins.h \
+ option.h list-options.h list-player-flags.h cave.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h game-input.h cmd-core.h game-world.h \
+ init.h datafile.h parser.h list-parser-errors.h monster.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h mon-attack.h \
+ mon-desc.h mon-group.h mon-lore.h z-textblock.h mon-make.h mon-move.h \
+ mon-pursue.h mon-sense.h mon-spell.h mon-util.h mon-msg.h \
+ list-mon-message.h obj-desc.h obj-ignore.h list-ignore-types.h \
+ obj-knowledge.h obj-pile.h obj-slays.h obj-tval.h obj-util.h player-calcs.h \
+ player-timed.h list-player-timed.h player-util.h project.h source.h \
+ list-projections.h trap.h list-trap-flags.h
 ./mon-msg.o: mon-msg.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
  z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
  list-message.h player.h guid.h obj-properties.h z-file.h list-tvals.h \
@@ -549,6 +548,27 @@ depgen:
  mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
  list-mon-race-flags.h list-mon-spells.h mon-spell.h mon-util.h mon-msg.h \
  list-mon-message.h
+./mon-pursue.o: mon-pursue.c angband.h h-basic.h z-bitflag.h z-form.h \
+ z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
+ message.h list-message.h player.h guid.h obj-properties.h z-file.h \
+ list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
+ list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
+ list-elements.h list-origins.h option.h list-options.h list-player-flags.h \
+ cave.h list-square-flags.h list-terrain-flags.h list-terrain.h generate.h \
+ monster.h target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
+ list-room-flags.h mon-pursue.h mon-sense.h mon-util.h mon-msg.h \
+ list-mon-message.h z-queue.h
+./mon-sense.o: mon-sense.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
+ z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
+ list-message.h player.h guid.h obj-properties.h z-file.h list-tvals.h \
+ list-object-flags.h list-kind-flags.h list-stats.h list-object-modifiers.h \
+ object.h z-quark.h z-dice.h z-expression.h list-elements.h list-origins.h \
+ option.h list-options.h list-player-flags.h cave.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h init.h datafile.h parser.h \
+ list-parser-errors.h mon-predicate.h mon-sense.h monster.h target.h \
+ mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
+ list-mon-race-flags.h list-mon-spells.h player-timed.h list-player-timed.h
 ./mon-spell.o: mon-spell.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \

@@ -205,6 +205,8 @@ ANGFILES0 = \
 	mon-move.o \
 	mon-msg.o \
 	mon-predicate.o \
+	mon-pursue.o \
+	mon-sense.o \
 	mon-spell.o \
 	mon-summon.o \
 	mon-timed.o \

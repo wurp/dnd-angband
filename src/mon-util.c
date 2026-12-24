@@ -1348,6 +1348,19 @@ bool monster_taking_terrain_damage(struct chunk *c, struct monster *mon)
 	return false;
 }
 
+/**
+ * Check if the monster can occupy a grid safely
+ */
+bool monster_hates_grid(const struct monster *mon, struct loc grid)
+{
+	/* Only some creatures can handle damaging terrain */
+	if (square_isdamaging(cave, grid) &&
+		!rf_has(mon->race->flags, square_feat(cave, grid)->resist_flag)) {
+		return true;
+	}
+	return false;
+}
+
 
 /**
  * ------------------------------------------------------------------------

@@ -35,6 +35,8 @@
 #include "mon-make.h"
 #include "mon-move.h"
 #include "mon-predicate.h"
+#include "mon-pursue.h"
+#include "mon-sense.h"
 #include "mon-spell.h"
 #include "mon-util.h"
 #include "mon-timed.h"
@@ -84,42 +86,6 @@ static bool monster_near_permwall(const struct monster *mon)
 	}
 
 	return false;
-}
-
-/**
- * Check if the monster can see the player
- */
-static bool monster_can_see_player(struct monster *mon)
-{
-	if (!square_isview(cave, mon->grid)) return false;
-	if (player->timed[TMD_COVERTRACKS] && (mon->cdis > z_info->max_sight / 4)) {
-		return false;
-	}
-	return true;
-}
-
-/**
- * Check if the monster can hear anything
- */
-static bool monster_can_hear(struct monster *mon)
-{
-	int base_hearing = mon->race->hearing
-		- player->state.skills[SKILL_STEALTH] / 3;
-	if (cave->noise.grids[mon->grid.y][mon->grid.x] == 0) {
-		return false;
-	}
-	return base_hearing > cave->noise.grids[mon->grid.y][mon->grid.x];
-}
-
-/**
- * Check if the monster can smell anything
- */
-static bool monster_can_smell(struct monster *mon)
-{
-	if (cave->scent.grids[mon->grid.y][mon->grid.x] == 0) {
-		return false;
-	}
-	return mon->race->smell > cave->scent.grids[mon->grid.y][mon->grid.x];
 }
 
 /**
@@ -179,19 +145,6 @@ static bool monster_can_move(struct monster *mon, struct loc grid)
 		return true;
 	}
 
-	return false;
-}
-
-/**
- * Check if the monster can occupy a grid safely
- */
-static bool monster_hates_grid(struct monster *mon, struct loc grid)
-{
-	/* Only some creatures can handle damaging terrain */
-	if (square_isdamaging(cave, grid) &&
-		!rf_has(mon->race->flags, square_feat(cave, grid)->resist_flag)) {
-		return true;
-	}
 	return false;
 }
 
@@ -375,6 +328,9 @@ static bool get_move_bodyguard(struct monster *mon)
  * monsters try sight, then current sound as saved in cave->noise.grids[y][x],
  * then current scent as saved in cave->scent.grids[y][x].
  *
+ * This only deals with what the monster perceives now; if that is nothing, see
+ * monster_pursue_memory().
+ *
  * This function assumes the monster is moving to an adjacent grid, and so the
  * noise can be louder by at most 1.  The monster target grid set by sound or
  * scent tracking in this function will be a grid they can step to in one turn,
@@ -391,11 +347,10 @@ static bool get_move_bodyguard(struct monster *mon)
 static bool get_move_advance(struct monster *mon, bool *track)
 {
 	int i;
-	struct loc target = monster_is_decoyed(mon) ? cave_find_decoy(cave) :
-		player->grid;
+	struct loc target = monster_quarry_grid(mon);
+	enum monster_sense sense = monster_best_sense(mon);
 
-	int base_hearing = mon->race->hearing
-		- player->state.skills[SKILL_STEALTH] / 3;
+	int base_hearing = monster_hearing_range(mon);
 	int current_noise = base_hearing
 		- cave->noise.grids[mon->grid.y][mon->grid.x];
 	int best_scent = 0;
@@ -412,14 +367,18 @@ static bool get_move_advance(struct monster *mon, bool *track)
 		}
 	}
 
+	/* Nothing to go on */
+	if (sense == SENSE_NONE) return false;
+
 	/* If the monster can pass through nearby walls, do that */
-	if (monster_passes_walls(mon) && !monster_near_permwall(mon)) {
+	if (monster_sense_locates(sense) && monster_passes_walls(mon) &&
+			!monster_near_permwall(mon)) {
 		mon->target.grid = target;
 		return true;
 	}
 
 	/* If the player can see monster, set target and run towards them */
-	if (monster_can_see_player(mon)) {
+	if (sense == SENSE_SIGHT) {
 		mon->target.grid = target;
 		return true;
 	}
@@ -531,6 +490,16 @@ static struct loc get_move_random(struct monster *mon)
 }
 
 /**
+ * Check if the player could fire into a grid, as far as a monster knows
+ */
+static bool grid_is_exposed(struct loc grid, const struct loc *threat)
+{
+	if (!threat) return false;
+	if (loc_eq(*threat, player->grid)) return square_isview(cave, grid);
+	return los(cave, *threat, grid);
+}
+
+/**
  * Choose a "safe" location near a monster for it to run toward.
  *
  * A location is "safe" if it can be reached quickly and the player
@@ -540,9 +509,12 @@ static struct loc get_move_random(struct monster *mon)
  *
  * This function may take lots of CPU time if lots of monsters are fleeing.
  *
- * Return true if a safe location is available.
+ * \param mon is the monster
+ * \param threat is where the monster believes the player to be, or NULL if it
+ * has no idea
+ * \return true if a safe location is available.
  */
-static bool get_move_find_safety(struct monster *mon)
+static bool get_move_find_safety(struct monster *mon, const struct loc *threat)
 {
 	int i, dy, dx, d, dis, gdis = 0;
 
@@ -578,9 +550,9 @@ static bool get_move_find_safety(struct monster *mon)
 			if (monster_hates_grid(mon, grid)) continue;
 
 			/* Check for absence of shot (more or less) */
-			if (!square_isview(cave, grid)) {
+			if (!grid_is_exposed(grid, threat)) {
 				/* Calculate distance from player */
-				dis = distance(grid, player->grid);
+				dis = distance(grid, threat ? *threat : mon->grid);
 
 				/* Remember if further than previous */
 				if (dis > gdis) {
@@ -823,7 +795,9 @@ static int get_move_choose_direction(struct loc offset)
  * - Try to head toward the player directly if we can pass through walls or
  *   if we can see them
  * - Failing that follow the player by sound, or failing that by scent
- * - If none of that works, just head in the general direction
+ * - Failing that follow a group member who is doing one of those
+ * - Failing that hunt for the player using what we remember
+ * - If none of that works, just move at random
  * Then we look at possible reasons not to just advance:
  * - If we're part of a pack, try to lure the player into the open
  * - If we're afraid, try to find a safe place to run to, and if no safe place
@@ -835,8 +809,10 @@ static int get_move_choose_direction(struct loc offset)
  */
 static bool get_move(struct monster *mon, int *dir, bool *good)
 {
-	struct loc target = monster_is_decoyed(mon) ? cave_find_decoy(cave) :
-		player->grid;
+	struct loc target = monster_quarry_grid(mon);
+	enum monster_sense sense = monster_best_sense(mon);
+	const struct loc *threat = monster_remembers_player(mon) ?
+		&mon->memory.grid : NULL;
 	bool group_ai = rf_has(mon->race->flags, RF_GROUP_AI);
 
 	/* Offset to current position to move toward */
@@ -854,31 +830,31 @@ static bool get_move(struct monster *mon, int *dir, bool *good)
 	if (get_move_advance(mon, good)) {
 		/* We have a good move, use it */
 		grid = loc_diff(mon->target.grid, mon->grid);
-		mflag_on(mon->mflag, MFLAG_TRACKING);
+		if (sense == SENSE_NONE) {
+			/* Guarding someone, not leading the way to the player */
+			mflag_off(mon->mflag, MFLAG_TRACKING);
+		} else {
+			mflag_on(mon->mflag, MFLAG_TRACKING);
+		}
 	} else {
 		/* Try to follow someone who knows where they're going */
 		struct monster *tracker = group_monster_tracking(cave, mon);
 		if (tracker && los(cave, mon->grid, tracker->grid)) { /* Need los? */
 			grid = loc_diff(tracker->grid, mon->grid);
-			/* No longer tracking */
-			mflag_off(mon->mflag, MFLAG_TRACKING);
-		} else {
-			if (mflag_has(mon->mflag, MFLAG_TRACKING)) {
-				/* Keep heading to the most recent goal. */
-				grid = loc_diff(mon->target.grid, mon->grid);
-			}
-			if (loc_is_zero(grid)) {
-				/* Try a random move and no longer track. */
-				grid = get_move_random(mon);
-				mflag_off(mon->mflag, MFLAG_TRACKING);
-			}
+		} else if (!monster_pursue_memory(mon, &grid)) {
+			/* No clues left, so try a random move */
+			grid = get_move_random(mon);
 		}
+		mon->target.grid = loc_sum(mon->grid, grid);
+
+		/* No longer tracking */
+		mflag_off(mon->mflag, MFLAG_TRACKING);
 	}
 
 	/* Monster is taking damage from terrain */
 	if (monster_taking_terrain_damage(cave, mon)) {
 		/* Try to find safe place */
-		if (get_move_find_safety(mon)) {
+		if (get_move_find_safety(mon, threat)) {
 			/* Set a course for the safe place */
 			get_move_flee(mon);
 			grid = loc_diff(mon->target.grid, mon->grid);
@@ -887,7 +863,8 @@ static bool get_move(struct monster *mon, int *dir, bool *good)
 	}
 
 	/* Normal animal packs try to get the player out of corridors. */
-	if (!done && group_ai && !monster_passes_walls(mon)) {
+	if (!done && group_ai && !monster_passes_walls(mon) &&
+			monster_sense_locates(sense)) {
 		int i, open = 0;
 
 		/* Count empty grids next to player */
@@ -916,8 +893,11 @@ static bool get_move(struct monster *mon, int *dir, bool *good)
 
 	/* Not hiding and monster is afraid */
 	if (!done && (mon->min_range == flee_range)) {
+		/* No idea what to run from, so lie low */
+		if (!threat) return false;
+
 		/* Try to find safe place */
-		if (get_move_find_safety(mon)) {
+		if (get_move_find_safety(mon, threat)) {
 			/* Set a course for the safe place */
 			get_move_flee(mon);
 			grid = loc_diff(mon->target.grid, mon->grid);
@@ -932,7 +912,7 @@ static bool get_move(struct monster *mon, int *dir, bool *good)
 	}
 
 	/* Monster groups try to surround the player if they're in sight */
-	if (!done && group_ai && square_isview(cave, mon->grid)) {
+	if (!done && group_ai && sense == SENSE_SIGHT) {
 		int i;
 		struct loc grid1 = mon->target.grid;
 
@@ -1544,6 +1524,9 @@ static void monster_turn(struct monster *mon)
 		}
 	}
 
+	/* Take note of the player, or start to forget them */
+	monster_update_memory(mon);
+
 	/* Let other group monsters know about the player */
 	monster_group_rouse(cave, mon);
 
@@ -1677,20 +1660,18 @@ static void monster_turn(struct monster *mon)
  */
 static bool monster_check_active(struct monster *mon)
 {
-	if ((mon->cdis <= mon->race->hearing) && monster_passes_walls(mon)) {
-		/* Character is inside scanning range, monster can go straight there */
+	if (monster_best_sense(mon) != SENSE_NONE) {
+		/* Monster can perceive the player */
+		mflag_on(mon->mflag, MFLAG_ACTIVE);
+	} else if (monster_remembers_player(mon) &&
+			!mon->m_timed[MON_TMD_SLEEP]) {
+		/* Monster is hunting the player */
 		mflag_on(mon->mflag, MFLAG_ACTIVE);
 	} else if (mon->hp < mon->maxhp) {
 		/* Monster is hurt */
 		mflag_on(mon->mflag, MFLAG_ACTIVE);
 	} else if (square_isview(cave, mon->grid)) {
 		/* Monster can "see" the player (checked backwards) */
-		mflag_on(mon->mflag, MFLAG_ACTIVE);
-	} else if (monster_can_hear(mon)) {
-		/* Monster can hear the player */
-		mflag_on(mon->mflag, MFLAG_ACTIVE);
-	} else if (monster_can_smell(mon)) {
-		/* Monster can smell the player */
 		mflag_on(mon->mflag, MFLAG_ACTIVE);
 	} else if (monster_taking_terrain_damage(cave, mon)) {
 		/* Monster is taking damage from the terrain */
@@ -2036,6 +2017,9 @@ void restore_monsters(void)
 
 		/* Access the monster */
 		mon = cave_monster(cave, i);
+
+		/* The player is long gone */
+		monster_forget_player(mon);
 
 		/* Regenerate */
 		regen_monster(mon, num_turns / 100);
