@@ -22,6 +22,7 @@
 void monster_consider_retreat(struct monster *mon, int old_hp);
 bool monster_is_tending_wounds(const struct monster *mon);
 void monster_update_resolve(struct monster *mon);
+void monster_bear_lasting_grudge(struct monster *mon);
 void monster_recall_grudge(struct monster *mon);
 void grudge_stalk_level(struct chunk *c, const struct player *p);
 

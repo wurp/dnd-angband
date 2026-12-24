@@ -20,6 +20,7 @@
 #include "angband.h"
 #include "cave.h"
 #include "init.h"
+#include "magic-jar.h"
 #include "mon-predicate.h"
 #include "mon-sense.h"
 #include "player-timed.h"
@@ -37,6 +38,7 @@ int monster_hearing_range(const struct monster *mon)
  */
 bool monster_can_see_player(const struct monster *mon)
 {
+	if (player_is_disguised(player)) return false;
 	if (!square_isview(cave, mon->grid)) return false;
 	if (player->timed[TMD_COVERTRACKS] && (mon->cdis > z_info->max_sight / 4)) {
 		return false;
@@ -78,6 +80,9 @@ static bool monster_can_feel_life(const struct monster *mon)
  */
 enum monster_sense monster_best_sense(const struct monster *mon)
 {
+	/* It may well sense someone, but not that it's the player */
+	if (player_is_disguised(player)) return SENSE_NONE;
+
 	if (monster_can_see_player(mon)) return SENSE_SIGHT;
 	if (monster_can_feel_life(mon)) return SENSE_LIFE;
 	if (monster_can_hear(mon)) return SENSE_HEARING;

@@ -516,6 +516,17 @@ struct player_upkeep {
 };
 
 /**
+ * Details of the monster which the player possesses (see magic-jar.c)
+ */
+struct player_jar {
+	struct monster_race *host;	/**< The kind of monster, or NULL if none */
+	int16_t hp;					/**< Its hitpoints */
+	int16_t maxhp;				/**< Its maximum hitpoints */
+	struct loc grid;			/**< Where the player's own body is */
+	bool disguised;				/**< Do others take the player for it? */
+};
+
+/**
  * Most of the "player" information goes here.
  *
  * This stucture gives us a large collection of player variables.
@@ -626,6 +637,7 @@ struct player {
 
 	struct player_body body;		/**< Equipment slots available */
 	struct player_shape *shape;		/**< Current player shape */
+	struct player_jar jar;			/**< Whose body it is, if borrowed */
 
 	struct object *gear;			/**< Real gear */
 	struct object *gear_k;			/**< Known gear */
