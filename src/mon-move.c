@@ -36,6 +36,7 @@
 #include "mon-move.h"
 #include "mon-predicate.h"
 #include "mon-pursue.h"
+#include "mon-scene.h"
 #include "mon-sense.h"
 #include "mon-spell.h"
 #include "mon-util.h"
@@ -1524,6 +1525,9 @@ static void monster_turn(struct monster *mon)
 		}
 	}
 
+	/* Monsters with something better to do ignore the player */
+	if (monster_play_scene(mon)) return;
+
 	/* Take note of the player, or start to forget them */
 	monster_update_memory(mon);
 
@@ -1662,6 +1666,9 @@ static bool monster_check_active(struct monster *mon)
 {
 	if (monster_best_sense(mon) != SENSE_NONE) {
 		/* Monster can perceive the player */
+		mflag_on(mon->mflag, MFLAG_ACTIVE);
+	} else if (monster_is_occupied(mon)) {
+		/* Monster is busy with its own affairs */
 		mflag_on(mon->mflag, MFLAG_ACTIVE);
 	} else if (monster_remembers_player(mon) &&
 			!mon->m_timed[MON_TMD_SLEEP]) {
@@ -2018,8 +2025,9 @@ void restore_monsters(void)
 		/* Access the monster */
 		mon = cave_monster(cave, i);
 
-		/* The player is long gone */
+		/* The player is long gone, and the party is over */
 		monster_forget_player(mon);
+		monster_leave_scene(mon);
 
 		/* Regenerate */
 		regen_monster(mon, num_turns / 100);

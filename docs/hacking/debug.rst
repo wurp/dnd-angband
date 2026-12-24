@@ -104,6 +104,11 @@ Summon monster ``n``
 Summon random monster ``s``
   Prompts for a number and then summons that many random monsters near you.
 
+Stage a scene ``N``
+  Prompts for a scene, by name or number (see lib/gamedata/scene.txt), and sets
+  it as near to you as there is room for, though not right beside you.  It says
+  which way to go.  Enter ? for a list.  This works at any depth but the town.
+
 Zap monsters ``z``
   Prompts for a distance, up to the maximum sight range, and deletes all
   monsters within that distance.

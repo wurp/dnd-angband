@@ -22,6 +22,7 @@
 #include "game-input.h"
 #include "init.h"
 #include "mon-desc.h"
+#include "mon-scene.h"
 #include "mon-util.h"
 #include "monster.h"
 #include "obj-ignore.h"
@@ -81,6 +82,12 @@ void look_mon_desc(char *buf, size_t max, int m_idx)
 			my_strcpy(buf, (living ? "badly wounded" : "badly damaged"), max);
 		else
 			my_strcpy(buf, (living ? "almost dead" : "almost destroyed"), max);
+	}
+
+	/* What it is up to */
+	if (monster_scene_pose(mon)) {
+		my_strcat(buf, ", ", max);
+		my_strcat(buf, monster_scene_pose(mon), max);
 	}
 
 	/* Effect status */

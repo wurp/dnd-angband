@@ -188,6 +188,7 @@ ANGFILES0 = \
 	gen-chunk.o \
 	gen-monster.o \
 	gen-region.o \
+	gen-scene.o \
 	gen-room.o \
 	gen-util.o \
 	grafmode.o \
@@ -207,6 +208,7 @@ ANGFILES0 = \
 	mon-msg.o \
 	mon-predicate.o \
 	mon-pursue.o \
+	mon-scene.o \
 	mon-sense.o \
 	mon-spell.o \
 	mon-summon.o \

@@ -34,6 +34,7 @@
 #include "game-input.h"
 #include "game-world.h"
 #include "gen-region.h"
+#include "gen-scene.h"
 #include "generate.h"
 #include "init.h"
 #include "mon-make.h"
@@ -1197,6 +1198,7 @@ static struct chunk *cave_generate(struct player *p, int height, int width)
 		}
 
 		region_strew_terrain(dun->region, chunk);
+		if (!dun->quest) scene_populate_level(chunk, p->grid);
 
 		/* Ensure quest monsters */
 		if (dun->quest) {

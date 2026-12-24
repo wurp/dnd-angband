@@ -216,6 +216,14 @@ region.txt
   code, the parsing of this file is configured in gen-region.c:  look for
   init_parse_region() and region_parser.
 
+scene.txt
+  Scenes are groups of monsters going about their own lives, like a feast or a
+  sleeping camp.  This file says who takes part, what they do, and how readily
+  they notice the player, using groups of monsters from pit.txt, so a new scene
+  usually needs no changes to the source code.  In the source code, the parsing
+  of this file is configured in gen-scene.c:  look for init_parse_scene() and
+  scene_parser.
+
 world.txt
   This defines how the levels of the dungeon are linked.  It is very much a
   stub.  If what you want is much like Angband with a single dungeon and a

@@ -36,3 +36,4 @@ FEAT(PERM) /* permanent wall */
 FEAT(LAVA)
 FEAT(PASS_RUBBLE)
 FEAT(WATER) /* shallow water */
+FEAT(CAMPFIRE) /* too hot to walk through, but easy to see over */

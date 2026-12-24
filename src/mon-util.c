@@ -27,6 +27,7 @@
 #include "mon-make.h"
 #include "mon-msg.h"
 #include "mon-predicate.h"
+#include "mon-scene.h"
 #include "mon-spell.h"
 #include "mon-summon.h"
 #include "mon-timed.h"
@@ -691,6 +692,7 @@ void monster_wake(struct monster *mon, bool notify, int aware_chance)
 {
 	int flag = notify ? MON_TMD_FLG_NOTIFY : MON_TMD_FLG_NOMESSAGE;
 	mon_clear_timed(mon, MON_TMD_SLEEP, flag);
+	monster_disturb_scene(mon);
 	if (randint0(100) < aware_chance) {
 		mflag_on(mon->mflag, MFLAG_AWARE);
 	}

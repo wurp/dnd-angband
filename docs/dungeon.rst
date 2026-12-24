@@ -312,6 +312,20 @@ Necromancers dislike light, and shroud themselves in darkness.  They are
 usually better off not carrying a light, but also do not gain any of the
 bonuses that may come from magical light sources.
 
+Monsters Living Their Lives
+===========================
+
+Not every monster is waiting for you. You may hear a feast before you see it,
+or come upon a pack squabbling over a kill, or a camp asleep around its fire.
+Monsters like these are awake but too busy to listen for you, so they only
+notice you if they happen to look up. The closer you are and the less stealthy,
+the sooner that will be. Look at a monster to see what it is doing.
+
+You can sneak past, wait for a feast to end with everyone asleep, or attack
+while they are distracted. The first to notice you, or to be hurt, spends a
+moment warning the others, and one killed quickly enough never gets the chance.
+Camps set a sentry, who is much more watchful than anyone at a feast.
+
 Objects Found In The Dungeon
 ============================
 
