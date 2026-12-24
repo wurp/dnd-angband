@@ -240,6 +240,7 @@ xcopy $(MSBuildProjectDirectory)\lib\* $(OutDir)lib\ /DESY /exclude:$(MSBuildPro
     <ClCompile Include="src\debug.c" />
     <ClCompile Include="src\effect-handler-attack.c" />
     <ClCompile Include="src\effect-handler-general.c" />
+    <ClCompile Include="src\effect-handler-item.c" />
     <ClCompile Include="src\effects-info.c" />
     <ClCompile Include="src\effects.c" />
     <ClCompile Include="src\game-event.c" />
@@ -290,6 +291,7 @@ xcopy $(MSBuildProjectDirectory)\lib\* $(OutDir)lib\ /DESY /exclude:$(MSBuildPro
     <ClCompile Include="src\obj-properties.c" />
     <ClCompile Include="src\obj-randart.c" />
     <ClCompile Include="src\obj-slays.c" />
+    <ClCompile Include="src\obj-stash.c" />
     <ClCompile Include="src\obj-tval.c" />
     <ClCompile Include="src\obj-util.c" />
     <ClCompile Include="src\option.c" />
@@ -322,6 +324,7 @@ xcopy $(MSBuildProjectDirectory)\lib\* $(OutDir)lib\ /DESY /exclude:$(MSBuildPro
     <ClCompile Include="src\source.c" />
     <ClCompile Include="src\store.c" />
     <ClCompile Include="src\target.c" />
+    <ClCompile Include="src\telekinesis.c" />
     <ClCompile Include="src\terrain-react.c" />
     <ClCompile Include="src\trap.c" />
     <ClCompile Include="src\ui-birth.c" />
@@ -357,6 +360,7 @@ xcopy $(MSBuildProjectDirectory)\lib\* $(OutDir)lib\ /DESY /exclude:$(MSBuildPro
     <ClCompile Include="src\ui-score.c" />
     <ClCompile Include="src\ui-signals.c" />
     <ClCompile Include="src\ui-spell.c" />
+    <ClCompile Include="src\ui-stash.c" />
     <ClCompile Include="src\ui-spoil.c" />
     <ClCompile Include="src\ui-store.c" />
     <ClCompile Include="src\ui-target.c" />
@@ -531,6 +535,7 @@ xcopy $(MSBuildProjectDirectory)\lib\* $(OutDir)lib\ /DESY /exclude:$(MSBuildPro
     <ClInclude Include="src\obj-properties.h" />
     <ClInclude Include="src\obj-randart.h" />
     <ClInclude Include="src\obj-slays.h" />
+    <ClInclude Include="src\obj-stash.h" />
     <ClInclude Include="src\obj-tval.h" />
     <ClInclude Include="src\obj-util.h" />
     <ClInclude Include="src\object.h" />
@@ -558,6 +563,7 @@ xcopy $(MSBuildProjectDirectory)\lib\* $(OutDir)lib\ /DESY /exclude:$(MSBuildPro
     <ClInclude Include="src\source.h" />
     <ClInclude Include="src\store.h" />
     <ClInclude Include="src\target.h" />
+    <ClInclude Include="src\telekinesis.h" />
     <ClInclude Include="src\terrain-react.h" />
     <ClInclude Include="src\trap.h" />
     <ClInclude Include="src\ui-birth.h" />
@@ -594,6 +600,7 @@ xcopy $(MSBuildProjectDirectory)\lib\* $(OutDir)lib\ /DESY /exclude:$(MSBuildPro
     <ClInclude Include="src\ui-score.h" />
     <ClInclude Include="src\ui-signals.h" />
     <ClInclude Include="src\ui-spell.h" />
+    <ClInclude Include="src\ui-stash.h" />
     <ClInclude Include="src\ui-spoil.h" />
     <ClInclude Include="src\ui-store.h" />
     <ClInclude Include="src\ui-target.h" />

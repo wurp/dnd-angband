@@ -46,6 +46,7 @@
 #include "ui-prefs.h"
 #include "ui-signals.h"
 #include "ui-spell.h"
+#include "ui-stash.h"
 #include "ui-store.h"
 #include "ui-target.h"
 
@@ -1806,6 +1807,8 @@ void textui_input_init(void)
 	get_spell_hook = textui_get_spell;
 	get_effect_from_list_hook = textui_get_effect_from_list;
 	get_item_hook = textui_get_item;
+	get_grid_hook = textui_get_grid;
+	get_stowed_hook = textui_get_stowed;
 	get_curse_hook = textui_get_curse;
 	get_panel_hook = textui_get_panel;
 	panel_contains_hook = textui_panel_contains;

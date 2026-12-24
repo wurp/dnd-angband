@@ -2358,6 +2358,19 @@ cost:340
 alloc:50:30 to 100
 flags:SEE_INVIS | EASY_KNOW
 
+name:Telekinesis
+type:ring
+graphics:=:d
+level:15
+weight:2
+cost:3000
+alloc:40:8 to 80
+flags:EASY_KNOW
+effect:TELEKINESIS
+dice:50
+time:6+d6
+desc:It hums faintly when you stare at something for too long.
+
 name:Digging
 type:ring
 graphics:=:d
@@ -5259,6 +5272,83 @@ desc: untrammelled yet inextricably intermingled and utterly mastered powers
 desc: elemental and ethereal.
 
 
+
+##### Magic tools #####
+
+# These are activated from the pack.  Those with a "time" need to recharge, and
+# take some skill to use; those flagged SINGLE_USE are used up; and any others
+# always work.
+
+# All bags open onto the same space; the dice is how many stacks fit in it.
+name:& Bag~ of Holding
+type:magic tool
+graphics:&:u
+level:10
+weight:30
+cost:2500
+alloc:35:5 to 100
+effect:STASH
+dice:10
+desc:A plain cloth bag, far larger inside than out.  Every bag of holding opens
+desc: onto the same place, so what you leave there can be reached through any of
+desc: them.  Nothing in there can be stolen, burnt or broken, nor does time pass
+desc: for it.
+
+name:& Decanter~ of Endless Water
+type:magic tool
+graphics:!:B
+level:12
+weight:40
+cost:1500
+alloc:30:8 to 100
+effect:FLOOD
+dice:20
+time:15+d10
+msg:You pull out the stopper, and water gushes forth!
+desc:However much you pour from this stoppered flask, there is always more.
+desc:  Water washes away your scent, cools lava, and carries lightning to
+desc: everyone standing in it.
+
+name:& Wax Effigy~
+type:magic tool
+graphics:~:y
+level:20
+weight:50
+cost:3000
+alloc:25:15 to 100
+effect:GLYPH:DECOY
+time:100+d50
+msg:You set down the effigy, and your likeness rises from it.
+desc:A lump of wax that takes on your face when you look at it.  Your likeness
+desc: draws the attacks of any monster that can see it, until it is destroyed or
+desc: you go too far away.
+
+name:& Card~ of Fate
+type:magic tool
+graphics:?:v
+level:0
+weight:1
+cost:400
+alloc:30:5 to 100
+pile:60:d3
+flags:SINGLE_USE | HATES_FIRE
+effect:RANDOM
+dice:10
+effect:ACQUIRE
+dice:1
+effect:RESTORE_MANA
+effect:LIGHT_LEVEL
+effect:GAIN_STAT:INT
+effect:TIMED_INC:TELEPATHY
+dice:100+d100
+effect:CREATE_STAIRS
+effect:TELEPORT_LEVEL
+effect:WAKE
+effect:SUMMON:ANY
+dice:1+d2
+effect:DRAIN_STAT:STR
+msg:You turn over the card...
+desc:A stiff card, blank until you turn it over.  Six in ten are kind.
 
 ##### Gold/gems #####
 

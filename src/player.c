@@ -19,6 +19,7 @@
 #include "effects.h"
 #include "init.h"
 #include "obj-pile.h"
+#include "obj-stash.h"
 #include "obj-util.h"
 #include "player-birth.h"
 #include "player-calcs.h"
@@ -469,6 +470,7 @@ void player_cleanup_members(struct player *p)
 		object_pile_free(NULL, NULL, p->gear);
 		object_pile_free(NULL, NULL, p->gear_k);
 	}
+	stash_free(p);
 	if (p->body.slots) {
 		for (int i = 0; i < p->body.count; i++)
 			string_free(p->body.slots[i].name);

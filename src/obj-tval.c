@@ -36,6 +36,11 @@ bool tval_is_rod(const struct object *obj)
 	return obj->tval == TV_ROD;
 }
 
+bool tval_is_tool(const struct object *obj)
+{
+	return obj->tval == TV_TOOL;
+}
+
 bool tval_is_potion(const struct object *obj)
 {
 	return obj->tval == TV_POTION;
@@ -119,7 +124,7 @@ bool tval_can_have_charges(const struct object *obj)
 
 bool tval_can_have_timeout(const struct object *obj)
 {
-	return obj->tval == TV_ROD;
+	return obj->tval == TV_ROD || obj->tval == TV_TOOL;
 }
 
 bool tval_is_body_armor(const struct object *obj)

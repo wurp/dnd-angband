@@ -720,8 +720,18 @@ bool obj_can_zap(const struct object *obj)
  */
 bool obj_is_activatable(const struct object *obj)
 {
-	if (!tval_is_wearable(obj)) return false;
+	if (!tval_is_wearable(obj) && !tval_is_tool(obj)) return false;
 	return object_effect(obj) ? true : false;
+}
+
+/**
+ * Determine if an object is activatable from where the player has it: tools
+ * work from the pack, but anything else has to be worn
+ */
+bool obj_is_ready_to_activate(const struct object *obj)
+{
+	return obj_is_activatable(obj) &&
+		(tval_is_tool(obj) || object_is_equipped(player->body, obj));
 }
 
 /**
@@ -912,6 +922,9 @@ bool obj_needs_aim(const struct object *obj)
  */
 bool obj_can_fail(const struct object *o)
 {
+	/* Tools only take skill if they draw on power that has to build up */
+	if (tval_is_tool(o)) return randcalc(o->time, 0, MAXIMISE) > 0;
+
 	if (tval_can_have_failure(o))
 		return true;
 

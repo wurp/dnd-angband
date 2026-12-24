@@ -710,7 +710,8 @@ int context_menu_object(struct object *obj)
 		} else if (tval_is_edible(obj)) {
 			ADD_LABEL("Eat", CMD_EAT, MN_ROW_VALID);
 		} else if (obj_is_activatable(obj)) {
-			menu_row_validity_t valid = (object_is_equipped(player->body, obj)
+			menu_row_validity_t valid = (object_is_carried(player, obj)
+										 && obj_is_ready_to_activate(obj)
 										 && obj_can_activate(obj)) ?
 				MN_ROW_VALID : MN_ROW_INVALID;
 			ADD_LABEL("Activate", CMD_ACTIVATE, valid);

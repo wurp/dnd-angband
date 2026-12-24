@@ -23,6 +23,7 @@ struct struck_grids {
 void terrain_spread(struct struck_grids *struck, int typ);
 bool terrain_ignites(struct chunk *c, struct loc grid, int typ);
 bool terrain_burn(struct loc grid, int dam);
+bool terrain_flood(struct loc centre, int num);
 bool square_istunnel(struct chunk *c, struct loc grid);
 bool terrain_collapse(struct source origin, struct loc grid, int dam);
 

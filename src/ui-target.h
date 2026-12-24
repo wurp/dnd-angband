@@ -43,6 +43,9 @@ int target_dir(struct keypress ch);
 int target_dir_allow(struct keypress ch, bool allow_5, bool allow_esc);
 void textui_target(void);
 void textui_target_closest(void);
+bool textui_get_grid(struct loc *choice, const struct point_set *grids,
+	const char *verb,
+	void (*describe)(struct loc grid, char *buf, size_t max));
 bool target_set_interactive(int mode, int x, int y, bool allow_pathfinding);
 
 #endif /* UI_TARGET_H */

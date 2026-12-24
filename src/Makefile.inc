@@ -3132,3 +3132,48 @@ depgen:
 ./z-type.o: z-type.c z-rand.h h-basic.h z-type.h z-virt.h
 ./z-util.o: z-util.c z-util.h h-basic.h
 ./z-virt.o: z-virt.c z-virt.h h-basic.h z-util.h
+./effect-handler-item.o: effect-handler-item.c angband.h h-basic.h \
+ z-bitflag.h z-form.h z-virt.h z-color.h z-util.h z-rand.h config.h \
+ game-event.h z-type.h message.h list-message.h player.h guid.h \
+ obj-properties.h z-file.h list-tvals.h list-object-flags.h \
+ list-kind-flags.h list-stats.h list-object-modifiers.h object.h \
+ z-quark.h z-dice.h z-expression.h list-elements.h list-origins.h \
+ option.h list-options.h list-player-flags.h cave.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h effect-handler.h effects.h source.h \
+ player-attack.h cmd-core.h cmds.h list-effects.h game-input.h init.h \
+ datafile.h parser.h list-parser-errors.h obj-desc.h obj-gear.h \
+ list-equip-slots.h obj-pile.h obj-stash.h obj-util.h project.h \
+ list-projections.h target.h mon-predicate.h telekinesis.h \
+ terrain-react.h
+./obj-stash.o: obj-stash.c angband.h h-basic.h z-bitflag.h z-form.h \
+ z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
+ message.h list-message.h player.h guid.h obj-properties.h z-file.h \
+ list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
+ list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
+ list-elements.h list-origins.h option.h list-options.h \
+ list-player-flags.h effects.h source.h player-attack.h cmd-core.h cmds.h \
+ cave.h list-square-flags.h list-terrain-flags.h list-terrain.h \
+ list-effects.h obj-gear.h list-equip-slots.h obj-pile.h obj-stash.h \
+ obj-util.h
+./telekinesis.o: telekinesis.c angband.h h-basic.h z-bitflag.h z-form.h \
+ z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
+ message.h list-message.h player.h guid.h obj-properties.h z-file.h \
+ list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
+ list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
+ list-elements.h list-origins.h option.h list-options.h \
+ list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
+ list-terrain.h cmds.h cmd-core.h init.h datafile.h parser.h \
+ list-parser-errors.h mon-desc.h monster.h target.h mon-predicate.h \
+ mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
+ list-mon-race-flags.h list-mon-spells.h mon-util.h mon-msg.h \
+ list-mon-message.h obj-desc.h obj-gear.h list-equip-slots.h obj-ignore.h \
+ list-ignore-types.h obj-pile.h obj-tval.h obj-util.h player-calcs.h \
+ project.h source.h list-projections.h telekinesis.h
+./ui-stash.o: ui-stash.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
+ z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
+ list-message.h player.h guid.h obj-properties.h z-file.h list-tvals.h \
+ list-object-flags.h list-kind-flags.h list-stats.h \
+ list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
+ list-elements.h list-origins.h option.h list-options.h \
+ list-player-flags.h obj-desc.h ui-menu.h ui-output.h ui-event.h \
+ ui-term.h z-textblock.h ui-stash.h

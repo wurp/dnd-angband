@@ -19,6 +19,7 @@
  * - some terrain carries a projection beyond the grids it struck, as water
  *   does lightning; add to spread_media[] for more of these
  * - fire burns webs and doors
+ * - poured water spreads over the floor, and cools lava
  * - a heavy enough blow brings down the roof of a tunnel
  *
  * project() decides when these happen; this file decides what they do.
@@ -182,6 +183,73 @@ bool terrain_burn(struct loc grid, int dam)
 	}
 
 	return false;
+}
+
+/**
+ * ------------------------------------------------------------------------
+ * Flooding
+ * ------------------------------------------------------------------------ */
+
+/** Most grids that flowing water can pass through */
+#define FLOOD_MAX_GRIDS		400
+
+/**
+ * True if water would cover the square, or cool what is there.
+ */
+static bool square_isfloodable(struct chunk *c, struct loc grid)
+{
+	if (square_isfiery(c, grid)) return true;
+	return square_isbarefloor(c, grid) && !square_trap(c, grid);
+}
+
+static void flood_square(struct loc grid)
+{
+	bool fiery = square_isfiery(cave, grid);
+
+	if (fiery && square_isview(cave, grid) && !player->timed[TMD_BLIND]) {
+		msg("The lava hisses and turns to stone.");
+	}
+	square_set_feat(cave, grid, fiery ? FEAT_FLOOR : FEAT_WATER);
+}
+
+/**
+ * Pour water on a square, to spread over the floor from there.  It flows
+ * freely through what is already water.
+ *
+ * \param centre is where to pour it
+ * \param num is how many squares to cover
+ * \return whether any were covered
+ */
+bool terrain_flood(struct loc centre, int num)
+{
+	struct loc reached[FLOOD_MAX_GRIDS];
+	int num_reached = 1, covered = 0;
+	int i, d;
+
+	/* The list grows as we go, so this fans out one step at a time */
+	reached[0] = centre;
+	for (i = 0; i < num_reached && covered < num; i++) {
+		if (square_isfloodable(cave, reached[i])) {
+			flood_square(reached[i]);
+			covered++;
+		} else if (i && !square_iswatery(cave, reached[i])) {
+			continue;
+		}
+
+		for (d = 0; d < 8 && num_reached < FLOOD_MAX_GRIDS; d++) {
+			struct loc grid = loc_sum(reached[i], ddgrid_ddd[d]);
+			int j;
+
+			if (!square_in_bounds_fully(cave, grid)) continue;
+			for (j = 0; j < num_reached; j++) {
+				if (loc_eq(reached[j], grid)) break;
+			}
+			if (j == num_reached) reached[num_reached++] = grid;
+		}
+	}
+
+	if (covered) player->upkeep->update |= (PU_UPDATE_VIEW | PU_MONSTERS);
+	return covered > 0;
 }
 
 /**

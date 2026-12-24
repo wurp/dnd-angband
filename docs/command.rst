@@ -384,6 +384,14 @@ Zap a rod (``z``) or Activate a rod (``a``)
   the type of rod, and whether you are aware of its type) and can use a
   target. This command takes some energy.
 
+Use a magic tool (``A``)
+  Magic tools, such as the Bag of Holding, are activated like magical
+  equipment, but work from your pack. Most recharge after use; a few, such as
+  the Cards of Fate, are used up. The contents of a Bag of Holding weigh
+  nothing and are out of reach of anything which could harm your pack. All
+  such bags open onto the same place, so losing one only means finding
+  another to get your things back.
+
 Throwing and Missile Weapons
 ============================
 
