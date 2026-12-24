@@ -1159,6 +1159,12 @@ void move_player(int dir, bool disarm)
 					square_memorize(cave, grid);
 					square_light_spot(cave, grid);
 				}
+			} else if (square_isprojectable(cave, grid)) {
+				/* Not a wall, so name it */
+				msgt(MSG_HITWALL, "There is a %s blocking your way.",
+					square_feat(cave, grid)->name);
+				square_memorize(cave, grid);
+				square_light_spot(cave, grid);
 			} else {
 				msgt(MSG_HITWALL, "There is a wall blocking your way.");
 				if (square_ispassable(player->cave, grid)

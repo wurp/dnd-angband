@@ -27,6 +27,7 @@
 #include "mon-lore.h"
 #include "mon-make.h"
 #include "mon-predicate.h"
+#include "mon-scene.h"
 #include "mon-summon.h"
 #include "mon-util.h"
 #include "obj-chest.h"
@@ -3581,7 +3582,8 @@ bool effect_handler_COMMAND(effect_handler_context_t *context)
 	/* Player is commanding */
 	player_set_timed(player, TMD_COMMAND, MAX(amount, 0), false, false);
 
-	/* Monster is commanded */
+	/* Monster is commanded, and drops whatever it was doing */
+	monster_leave_scene(mon);
 	mon_inc_timed(mon, MON_TMD_COMMAND, MAX(amount, 0), 0);
 
 	return true;

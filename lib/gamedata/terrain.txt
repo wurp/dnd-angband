@@ -364,3 +364,12 @@ look-in-preposition:in
 desc:Cold, ankle-deep water.  Anything can wade through it, and items can lie in
 desc: it, but it is no place for a trap and it washes away your scent.  Lightning
 desc: that strikes it shocks everyone standing nearby in the same water.
+
+code:CAMPFIRE
+name:campfire
+graphics:*:o
+priority:12
+flags:LOS | PROJECT | BRIGHT | INTERESTING
+desc:Someone's fire, built up high.  It is too hot to walk through, but it is
+desc: no obstacle to seeing, shooting or casting, and it lights up whoever is
+desc: sitting around it.

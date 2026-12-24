@@ -24,6 +24,7 @@
 #include "mon-group.h"
 #include "mon-predicate.h"
 #include "mon-pursue.h"
+#include "mon-scene.h"
 #include "mon-timed.h"
 #include "mon-util.h"
 #include "player-util.h"
@@ -130,6 +131,7 @@ enum charm_result monster_try_charm(struct monster *mon, int power)
 	if (randint0(100) >= charm_chance(mon, power)) return CHARM_RESISTED;
 
 	/* They leave their old friends and quarrels behind */
+	monster_leave_scene(mon);
 	monster_remove_from_groups(cave, mon);
 	memset(mon->group_info, 0, sizeof(mon->group_info));
 	monster_group_start(cave, mon, PRIMARY_GROUP);

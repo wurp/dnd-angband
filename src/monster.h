@@ -524,6 +524,28 @@ struct monster_memory {
  * The "held_obj" field points to the first object of a stack
  * of objects (if any) being carried by the monster (see above).
  */
+/**
+ * What a monster does in a scene (see mon-scene.c)
+ */
+enum scene_role {
+	SCENE_NONE = 0,		/**< Not in a scene */
+	SCENE_GUEST,		/**< Busy with whatever is going on */
+	SCENE_SLEEPER,		/**< Asleep */
+	SCENE_SENTRY		/**< Keeping watch */
+};
+
+/**
+ * A monster's part in a scene
+ */
+struct monster_part {
+	const struct scene *scene;	/**< What is going on */
+	struct loc home;		/**< The centre of it */
+	uint8_t role;			/**< What this monster is doing there */
+	bool alarmed;			/**< Is it about to raise the alarm? */
+	bool heard;			/**< Has the player heard the scene? */
+	bool seen;			/**< Has the player seen the scene? */
+};
+
 struct monster {
 	struct monster_race *race;		/**< Monster's (current) race */
 	struct monster_race *original_race;	/**< Changed monster's original race */
@@ -562,6 +584,8 @@ struct monster {
 
 	uint8_t min_range;			/**< What is the closest we want to be? */
 	uint8_t best_range;			/**< How close do we want to be? */
+
+	struct monster_part part;		/**< Part in a scene, if any */
 };
 
 /**

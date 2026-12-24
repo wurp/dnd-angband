@@ -122,6 +122,26 @@ static int test_follows_peacefully(void *state) {
 	ok;
 }
 
+static int test_leaves_scene(void *state) {
+	struct monster *ally;
+	int i;
+
+	reset_level();
+	ally = t_add_awake_monster(loc(22, 5), "cave orc");
+	ally->part.role = SCENE_GUEST;
+	for (i = 0; i < 1000 && !monster_is_charmed(ally); i++) {
+		(void) monster_try_charm(ally, 50);
+	}
+	require(monster_is_charmed(ally));
+	eq(ally->part.role, SCENE_NONE);
+	for (i = 0; i < 30; i++) {
+		ally->m_timed[MON_TMD_CHARM] = 5000;
+		t_monsters_act();
+	}
+	require(distance(ally->grid, player->grid) <= 2);
+	ok;
+}
+
 static int test_joins_fight(void *state) {
 	struct monster *ally, *enemy, *bystander;
 	int i;
@@ -267,6 +287,7 @@ const char *suite_name = "monster/charm";
 struct test tests[] = {
 	{ "who can be charmed", test_who_can_be_charmed },
 	{ "follows peacefully", test_follows_peacefully },
+	{ "leaves scene", test_leaves_scene },
 	{ "joins fight", test_joins_fight },
 	{ "kill gives exp", test_kill_gives_exp },
 	{ "breaking free", test_breaking_free },

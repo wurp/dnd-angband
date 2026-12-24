@@ -27,6 +27,7 @@
 #include "mon-make.h"
 #include "mon-spell.h"
 #include "mon-util.h"
+#include "gen-scene.h"
 #include "monster.h"
 #include "obj-curse.h"
 #include "obj-gear.h"
@@ -1651,6 +1652,52 @@ int rd_monsters(void)
 		if (cave->objects[i] && player->cave->objects[i])
 			cave->objects[i]->known = player->cave->objects[i];
 #endif
+	return 0;
+}
+
+/**
+ * Read what the monsters on the current level are busy doing
+ */
+int rd_scenes(void)
+{
+	uint16_t idx;
+
+	if (player->is_dead)
+		return 0;
+
+	rd_u16b(&idx);
+	while (idx) {
+		char name[80];
+		uint8_t y, x, role, alarmed, heard, seen;
+		const struct scene *scene;
+
+		rd_string(name, sizeof(name));
+		rd_byte(&y);
+		rd_byte(&x);
+		rd_byte(&role);
+		rd_byte(&alarmed);
+		rd_byte(&heard);
+		rd_byte(&seen);
+
+		if (idx >= cave_monster_max(cave)) {
+			note(format("Monster %d in a scene does not exist!", idx));
+			return -1;
+		}
+
+		/* If the scene has gone from scene.txt, they just stop */
+		scene = lookup_scene(name);
+		if (scene) {
+			struct monster_part *part = &cave_monster(cave, idx)->part;
+
+			part->scene = scene;
+			part->home = loc(x, y);
+			part->role = role;
+			part->alarmed = alarmed != 0;
+			part->heard = heard != 0;
+			part->seen = seen != 0;
+		}
+		rd_u16b(&idx);
+	}
 	return 0;
 }
 
