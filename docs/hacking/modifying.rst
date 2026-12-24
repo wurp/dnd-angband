@@ -208,6 +208,14 @@ dungeon_profile.txt
   source code, the parsing of this file is configured in generate.c:  look
   for init_parse_profile() and profile_parser.
 
+region.txt
+  Regions are runs of dungeon levels with their own layout, inhabitants,
+  treasure and terrain.  This file says where they are and what they favor,
+  using layouts from dungeon_profile.txt and groups of monsters from pit.txt, so
+  a new region usually needs no changes to the source code.  In the source
+  code, the parsing of this file is configured in gen-region.c:  look for
+  init_parse_region() and region_parser.
+
 world.txt
   This defines how the levels of the dungeon are linked.  It is very much a
   stub.  If what you want is much like Angband with a single dungeon and a

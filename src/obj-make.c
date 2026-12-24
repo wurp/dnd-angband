@@ -20,6 +20,7 @@
 #include "alloc.h"
 #include "cave.h"
 #include "effects.h"
+#include "gen-region.h"
 #include "init.h"
 #include "obj-chest.h"
 #include "obj-curse.h"
@@ -1145,6 +1146,28 @@ struct object_kind *get_obj_num(int level, bool good, int tval)
 	return objkind_byid(item);
 }
 
+/**
+ * Choose an object kind of any type to suit a region.
+ *
+ * This picks as get_obj_num() would, then keeps the choice with a chance in
+ * proportion to how much the region favors that type of object.
+ */
+static struct object_kind *get_region_obj_num(
+		const struct dungeon_region *region, int level, bool good)
+{
+	int most = region_max_object_weight(region);
+	struct object_kind *kind = get_obj_num(level, good, 0);
+	int tries = 100;
+
+	while (kind && tries && randint0(most) >=
+			region_object_weight(region, kind->tval)) {
+		kind = get_obj_num(level, good, 0);
+		tries--;
+	}
+
+	return kind;
+}
+
 
 /**
  * Attempt to make an object
@@ -1183,7 +1206,9 @@ struct object *make_object(struct chunk *c, int lev, bool good, bool great,
 
 	/* Try to choose an object kind; reject most books the player can't read */
 	while (tries) {
-		kind = get_obj_num(base, good || great, tval);
+		kind = tval ? get_obj_num(base, good || great, tval) :
+			get_region_obj_num(region_at_depth(c->depth), base,
+			good || great);
 		if (kind && tval_is_book_k(kind) && !obj_kind_can_browse(kind)) {
 			if (one_in_(5)) break;
 			kind = NULL;

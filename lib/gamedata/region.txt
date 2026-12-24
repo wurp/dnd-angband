@@ -1,0 +1,87 @@
+# File: region.txt
+
+# Regions are runs of dungeon levels with a character of their own:  their own
+# layout, inhabitants, treasure and terrain.  Levels outside of any region are
+# ordinary dungeon.
+
+# To add a region, add an entry here.  If it needs a new layout, add that to
+# dungeon_profile.txt; if it needs a new grouping of monsters, add that to
+# pit.txt.  Neither needs changes to the source code.
+
+# === Understanding region.txt ===
+
+# name: region name
+# text: message
+# depth: first level (shallowest) : first level (deepest) : number of levels
+# profile: level profile
+# monsters: group : weight
+# objects: tval : weight
+# terrain: feature : patches : size
+
+# 'name' starts a new entry.  It is shown as "You enter the <name>.", and on
+# the status line.  It also helps to decide where the region is for a given
+# character, so changing it can move the region in existing games.
+
+# 'text' is shown after that when entering the region.  Further text lines are
+# added to the end of the first.
+
+# 'depth' is where the region is.  The level it starts on is chosen between the
+# first two numbers for each character, and then stays the same for the
+# character's whole life.  Where two regions overlap, the one that is first in
+# this file gets the level.  Quest levels keep their usual layout.
+
+# 'profile' is the name of an entry in dungeon_profile.txt.  Give that entry
+# alloc:-1 to keep it from being used outside of the region.
+
+# 'monsters' makes the monsters allowed by an entry in pit.txt appear 'weight'
+# times as often, relative to others, as they usually would at that depth.
+# Zero keeps them out.  Unlike in pits, uniques are included.  If a monster is
+# in more than one group, the first one listed here applies.  Groups with a
+# weight over one are also used to fill any pits, nests and chambers.
+# As many 'monsters' lines as are necessary may be used.
+
+# 'objects' does the same for a type of object, from the names in
+# object_base.txt.  It does not change how many objects there are.
+# As many 'objects' lines as are necessary may be used.
+
+# 'terrain' strews patches of terrain, given by a code from list-terrain.h, on
+# the floor of each level.  It has to be passable.  'patches' is the number per
+# level, and 'size' the most grids that each can cover.
+# As many 'terrain' lines as are necessary may be used.
+
+name:orc warrens
+text:The tunnels are low and crooked, and stink of smoke and unwashed orc.
+depth:8:11:5
+profile:orc warrens
+monsters:Orc:4
+monsters:Wolves:2
+objects:sword:2
+objects:polearm:2
+objects:bow:2
+objects:arrow:2
+objects:soft armor:2
+objects:flask:2
+objects:mushroom:2
+terrain:PASS_RUBBLE:6:4
+
+name:dwarven ruins
+text:Pillars march into the dark, and your steps ring on well-laid stone.
+depth:18:22:6
+profile:dwarven ruins
+monsters:Dark dwarves:15
+monsters:Golems:6
+monsters:Creatures of Earth:4
+monsters:Lesser undead:2
+monsters:Cave dwellers:0
+monsters:Wolves:0
+objects:digger:5
+objects:hafted:3
+objects:polearm:2
+objects:hard armor:4
+objects:shield:3
+objects:helm:3
+objects:ring:2
+objects:amulet:2
+objects:rod:2
+objects:chest:3
+terrain:PASS_RUBBLE:25:10

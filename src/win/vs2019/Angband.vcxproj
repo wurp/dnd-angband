@@ -248,6 +248,7 @@ xcopy $(MSBuildProjectDirectory)\lib\* $(OutDir)lib\ /DESY /exclude:$(MSBuildPro
     <ClCompile Include="src\gen-cave.c" />
     <ClCompile Include="src\gen-chunk.c" />
     <ClCompile Include="src\gen-monster.c" />
+    <ClCompile Include="src\gen-region.c" />
     <ClCompile Include="src\gen-room.c" />
     <ClCompile Include="src\gen-util.c" />
     <ClCompile Include="src\generate.c" />
@@ -457,6 +458,7 @@ xcopy $(MSBuildProjectDirectory)\lib\* $(OutDir)lib\ /DESY /exclude:$(MSBuildPro
     <ClInclude Include="src\game-event.h" />
     <ClInclude Include="src\game-input.h" />
     <ClInclude Include="src\game-world.h" />
+    <ClInclude Include="src\gen-region.h" />
     <ClInclude Include="src\generate.h" />
     <ClInclude Include="src\grafmode.h" />
     <ClInclude Include="src\guid.h" />
@@ -720,6 +722,7 @@ xcopy $(MSBuildProjectDirectory)\lib\* $(OutDir)lib\ /DESY /exclude:$(MSBuildPro
     <Text Include="lib\gamedata\p_race.txt" />
     <Text Include="lib\gamedata\quest.txt" />
     <Text Include="lib\gamedata\realm.txt" />
+    <Text Include="lib\gamedata\region.txt" />
     <Text Include="lib\gamedata\room_template.txt" />
     <Text Include="lib\gamedata\shape.txt" />
     <Text Include="lib\gamedata\slay.txt" />

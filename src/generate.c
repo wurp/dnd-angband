@@ -33,6 +33,7 @@
 #include "game-event.h"
 #include "game-input.h"
 #include "game-world.h"
+#include "gen-region.h"
 #include "generate.h"
 #include "init.h"
 #include "mon-make.h"
@@ -91,22 +92,42 @@ static const char *room_flags[] = {
 /**
  * Parsing functions for dungeon_profile.txt
  */
+
+/**
+ * Return the level building function with the given name, or NULL if there is
+ * none.
+ */
+static cave_builder find_cave_builder(const char *name)
+{
+	size_t i;
+
+	for (i = 0; i < N_ELEMENTS(cave_builders); i++) {
+		if (streq(name, cave_builders[i].name)) {
+			return cave_builders[i].builder;
+		}
+	}
+	return NULL;
+}
+
 static enum parser_error parse_profile_name(struct parser *p) {
 	struct cave_profile *h = parser_priv(p);
 	struct cave_profile *c = mem_zalloc(sizeof *c);
-	size_t i;
 
 	c->name = string_make(parser_getstr(p, "name"));
-	for (i = 0; i < N_ELEMENTS(cave_builders); i++)
-		if (streq(c->name, cave_builders[i].name))
-			break;
-
-	if (i == N_ELEMENTS(cave_builders))
-		return PARSE_ERROR_NO_BUILDER_FOUND;
-	c->builder = cave_builders[i].builder;
+	/* If this finds nothing, there has to be a builder line */
+	c->builder = find_cave_builder(c->name);
 	c->next = h;
 	parser_setpriv(p, c);
 	return PARSE_ERROR_NONE;
+}
+
+static enum parser_error parse_profile_builder(struct parser *p) {
+	struct cave_profile *c = parser_priv(p);
+
+	if (!c)
+		return PARSE_ERROR_MISSING_RECORD_HEADER;
+	c->builder = find_cave_builder(parser_getstr(p, "name"));
+	return c->builder ? PARSE_ERROR_NONE : PARSE_ERROR_NO_BUILDER_FOUND;
 }
 
 static enum parser_error parse_profile_params(struct parser *p) {
@@ -208,6 +229,7 @@ static struct parser *init_parse_profile(void) {
 	struct parser *p = parser_new();
 	parser_setpriv(p, NULL);
 	parser_reg(p, "name str name", parse_profile_name);
+	parser_reg(p, "builder str name", parse_profile_builder);
 	parser_reg(p, "params int block int rooms int unusual int rarity", parse_profile_params);
 	parser_reg(p, "tunnel int rnd int chg int con int pen int jct", parse_profile_tunnel);
 	parser_reg(p, "streamer int den int rng int mag int mc int qua int qc", parse_profile_streamer);
@@ -228,6 +250,9 @@ static errr finish_parse_profile(struct parser *p) {
 	/* Count the list */
 	z_info->profile_max = 0;
 	while (c) {
+		if (!c->builder) {
+			quit_fmt("Dungeon profile '%s' has no builder", c->name);
+		}
 		z_info->profile_max++;
 		c = c->next;
 	}
@@ -842,6 +867,8 @@ static const struct cave_profile *choose_profile(struct player *p)
 	} else if (is_quest(p, p->depth)) {
 		/* Quest levels must be normal levels */
 		profile = find_cave_profile("classic");
+	} else if (dun->region) {
+		profile = find_cave_profile(dun->region->profile);
 	} else if (labyrinth_check(p->depth) &&
 			(labyrinth_alloc > 0 || labyrinth_alloc == -1)) {
 		profile = labyrinth_profile;
@@ -1141,6 +1168,7 @@ static struct chunk *cave_generate(struct player *p, int height, int width)
 		dun->curr_join = NULL;
 		dun->nstair_room = 0;
 		dun->quest = is_quest(p, p->depth);
+		dun->region = region_at_depth(p->depth);
 
 		/* Get connector info for persistent levels */
 		if (OPT(p, birth_levels_persist)) {
@@ -1167,6 +1195,8 @@ static struct chunk *cave_generate(struct player *p, int height, int width)
 			event_signal_flag(EVENT_GEN_LEVEL_END, false);
 			continue;
 		}
+
+		region_strew_terrain(dun->region, chunk);
 
 		/* Ensure quest monsters */
 		if (dun->quest) {
