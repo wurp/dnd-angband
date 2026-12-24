@@ -271,7 +271,7 @@ struct cmd_info cmd_debug_tele[] =
 	{ "Random near", { 'p' }, CMD_NULL, wiz_phase_door, player_can_debug_prereq, 0, NULL, NULL, NULL, 0 },
 	{ "Random far", { 't' }, CMD_NULL, wiz_teleport, player_can_debug_prereq, 0, NULL, NULL, NULL, 0 },
 	{ "Jump to a level", { 'j' }, CMD_WIZ_JUMP_LEVEL, NULL, player_can_debug_prereq, 0, NULL, NULL, NULL, 0 },
-	{ "Jump to a region", { 'R' }, CMD_WIZ_JUMP_REGION, NULL, player_can_debug_prereq, 0, NULL, NULL, NULL, 0 },
+	{ "Jump to a region", { 'J' }, CMD_WIZ_JUMP_REGION, NULL, player_can_debug_prereq, 0, NULL, NULL, NULL, 0 },
 };
 
 struct cmd_info cmd_debug_effects[] =
