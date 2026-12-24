@@ -197,3 +197,8 @@ flags:HATES_FIRE | EASY_KNOW
 
 name:gold
 graphics:light yellow
+
+# Useful things that work from the pack, without being worn
+name:magic tool:Magic Tool~
+graphics:light teal
+flags:EASY_KNOW

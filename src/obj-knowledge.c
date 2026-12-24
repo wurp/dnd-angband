@@ -1165,6 +1165,10 @@ void player_know_object(struct player *p, struct object *obj)
 			seen = (obj->artifact) ? true : obj->kind->everseen;
 			object_flavor_aware(p, obj);
 		}
+	} else if (tval_is_tool(obj)) {
+		/* There is no mistaking what a tool is */
+		seen = obj->kind->everseen;
+		object_flavor_aware(p, obj);
 	} else if (obj->kind->kidx >= z_info->ordinary_kind_max) {
 		/*
 		 * Become aware if it is a special artifact that isn't
@@ -1227,6 +1231,8 @@ void update_player_object_knowledge(struct player *p)
 
 	/* Player objects */
 	for (obj = p->gear; obj; obj = obj->next)
+		player_know_object(p, obj);
+	for (obj = p->stash; obj; obj = obj->next)
 		player_know_object(p, obj);
 
 	/* Store objects */
@@ -2298,6 +2304,8 @@ void object_flavor_aware(struct player *p, struct object *obj)
 
 	/* Update player objects */
 	for (obj1 = p->gear; obj1; obj1 = obj1->next)
+		object_set_base_known(p, obj1);
+	for (obj1 = p->stash; obj1; obj1 = obj1->next)
 		object_set_base_known(p, obj1);
 
 	/* Store objects */

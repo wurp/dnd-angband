@@ -51,6 +51,7 @@ uint8_t convert_depth_to_origin(int depth);
 bool obj_has_charges(const struct object *obj);
 bool obj_can_zap(const struct object *obj);
 bool obj_is_activatable(const struct object *obj);
+bool obj_is_ready_to_activate(const struct object *obj);
 bool obj_can_activate(const struct object *obj);
 bool obj_can_refill(const struct object *obj);
 bool obj_kind_can_browse(const struct object_kind *kind);

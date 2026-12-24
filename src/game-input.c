@@ -37,6 +37,10 @@ int (*get_spell_hook)(struct player *p, const char *verb,
 	const char *spell_error, struct object **rtn_book);
 bool (*get_item_hook)(struct object **choice, const char *pmt, const char *str,
 					  cmd_code cmd, item_tester tester, int mode);
+bool (*get_grid_hook)(struct loc *choice, const struct point_set *grids,
+	const char *verb,
+	void (*describe)(struct loc grid, char *buf, size_t max));
+bool (*get_stowed_hook)(struct object **choice, struct object *stowed);
 bool (*get_curse_hook)(int *choice, struct object *obj, char *dice_string);
 int (*get_effect_from_list_hook)(const char* prompt,
 	struct effect *effect, int count, bool allow_random);
@@ -230,6 +234,42 @@ bool get_item(struct object **choice, const char *pmt, const char *str,
 	/* Ask the UI for it */
 	if (get_item_hook)
 		return get_item_hook(choice, pmt, str, cmd, tester, mode);
+	else
+		return false;
+}
+
+/**
+ * Get the user to choose from a set of grids.
+ *
+ * \param choice is set to the grid chosen
+ * \param grids is what to choose from; it must have at least one member
+ * \param verb is what will be done to the choice, such as "Move"
+ * \param describe gets a description of what is in a grid
+ * \return false if the user chose none of them
+ */
+bool get_grid(struct loc *choice, const struct point_set *grids,
+		const char *verb,
+		void (*describe)(struct loc grid, char *buf, size_t max))
+{
+	/* Ask the UI for it */
+	if (get_grid_hook)
+		return get_grid_hook(choice, grids, verb, describe);
+	else
+		return false;
+}
+
+/**
+ * Get the user to choose from the contents of a container.
+ *
+ * \param choice is set to the item to take out, or NULL to put something in
+ * \param stowed is the list of contents
+ * \return false if the user chose to do neither
+ */
+bool get_stowed(struct object **choice, struct object *stowed)
+{
+	/* Ask the UI for it */
+	if (get_stowed_hook)
+		return get_stowed_hook(choice, stowed);
 	else
 		return false;
 }

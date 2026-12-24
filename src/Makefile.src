@@ -178,6 +178,7 @@ ANGFILES0 = \
 	debug.o \
 	effect-handler-attack.o \
 	effect-handler-general.o \
+	effect-handler-item.o \
 	effects-info.o \
 	effects.o \
 	game-event.o \
@@ -199,17 +200,20 @@ ANGFILES0 = \
 	mon-blows.o \
 	mon-desc.o \
 	mon-group.o \
+	mon-grudge.o \
 	mon-init.o \
 	mon-list.o \
 	mon-lore.o \
 	mon-make.o \
 	mon-move.o \
 	mon-msg.o \
+	mon-path.o \
 	mon-predicate.o \
 	mon-pursue.o \
 	mon-sense.o \
 	mon-spell.o \
 	mon-summon.o \
+	mon-tactics.o \
 	mon-timed.o \
 	mon-util.o \
 	obj-chest.o \
@@ -227,6 +231,7 @@ ANGFILES0 = \
 	obj-properties.o \
 	obj-randart.o \
 	obj-slays.o \
+	obj-stash.o \
 	obj-tval.o \
 	obj-util.o \
 	option.o \
@@ -259,6 +264,7 @@ ANGFILES0 = \
 	source.o \
 	store.o \
 	target.o \
+	telekinesis.o \
 	terrain-react.o \
 	trap.o \
 	ui-birth.o \
@@ -294,6 +300,7 @@ ANGFILES0 = \
 	ui-score.o \
 	ui-signals.o \
 	ui-spell.o \
+	ui-stash.o \
 	ui-spoil.o \
 	ui-store.o \
 	ui-target.o \

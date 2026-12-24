@@ -1680,6 +1680,7 @@ static tval_desc sval_dependent[] =
 	{ TV_STAFF,			"Staffs" },
 	{ TV_WAND,			"Wands" },
 	{ TV_ROD,			"Rods" },
+	{ TV_TOOL,			"Magic tools" },
 	{ TV_SCROLL,		"Scrolls" },
 	{ TV_POTION,		"Potions" },
 	{ TV_RING,			"Rings" },

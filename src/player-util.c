@@ -276,12 +276,25 @@ void take_hit(struct player *p, int dam, const char *kb_str)
 }
 
 /**
+ * Learn all there is to know about a list of objects
+ */
+static void learn_all_in_pile(struct player *p, struct object *pile)
+{
+	struct object *obj;
+
+	for (obj = pile; obj; obj = obj->next) {
+		object_flavor_aware(p, obj);
+		obj->known->effect = obj->effect;
+		obj->known->activation = obj->activation;
+	}
+}
+
+/**
  * Win or not, know inventory, home items and history upon death, enter score
  */
 void death_knowledge(struct player *p)
 {
 	struct store *home = &stores[f_info[FEAT_HOME].shopnum - 1];
-	struct object *obj;
 	time_t death_time = (time_t)0;
 
 	/* Retire in the town in a good state */
@@ -294,17 +307,9 @@ void death_knowledge(struct player *p)
 	}
 
 	player_learn_all_runes(p);
-	for (obj = p->gear; obj; obj = obj->next) {
-		object_flavor_aware(p, obj);
-		obj->known->effect = obj->effect;
-		obj->known->activation = obj->activation;
-	}
-
-	for (obj = home->stock; obj; obj = obj->next) {
-		object_flavor_aware(p, obj);
-		obj->known->effect = obj->effect;
-		obj->known->activation = obj->activation;
-	}
+	learn_all_in_pile(p, p->gear);
+	learn_all_in_pile(p, p->stash);
+	learn_all_in_pile(p, home->stock);
 
 	history_unmask_unknown(p);
 

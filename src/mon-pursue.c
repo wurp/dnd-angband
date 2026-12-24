@@ -21,15 +21,18 @@
 
 #include "angband.h"
 #include "cave.h"
-#include "generate.h"
+#include "mon-path.h"
 #include "mon-predicate.h"
 #include "mon-pursue.h"
 #include "mon-sense.h"
 #include "mon-util.h"
-#include "z-queue.h"
 
 /** Turns a monster of normal intelligence keeps hunting without a clue */
 #define PURSUIT_PATIENCE	30
+
+/** Turns a prowling monster persists before starting afresh; it could be stuck
+ * at a door which it can't unlock */
+#define PURSUIT_PROWL_PATIENCE	100
 
 /** Furthest the player can move between sightings and leave a clear heading */
 #define PURSUIT_MAX_STRIDE	4
@@ -89,6 +92,15 @@ static int pursuit_patience(const struct monster *mon)
 }
 
 /**
+ * Allow a monster time to get to where it remembers the player, and search
+ */
+static void monster_renew_patience(struct monster *mon)
+{
+	mon->memory.patience = MIN(255, 1 +
+		2 * distance(mon->grid, mon->memory.grid) + pursuit_patience(mon));
+}
+
+/**
  * Record a perception of the player at the given grid
  */
 static void monster_remember_player(struct monster *mon, struct loc grid,
@@ -100,7 +112,7 @@ static void monster_remember_player(struct monster *mon, struct loc grid,
 	 * Work out a heading, provided that this and the last perception are
 	 * of the same kind (the player, or the trail the player left).
 	 */
-	if (monster_remembers_player(mon) && mem->located == located) {
+	if (monster_has_lead(mon) && mem->located == located) {
 		struct loc diff = loc_diff(grid, mem->grid);
 
 		if (distance(grid, mem->grid) > PURSUIT_MAX_STRIDE) {
@@ -113,13 +125,25 @@ static void monster_remember_player(struct monster *mon, struct loc grid,
 
 	mem->grid = grid;
 	mem->located = located;
+	mem->prowling = false;
 	mem->goal = loc(0, 0);
 	mem->steps = 0;
 	mem->stage = PURSUIT_CHASE;
 
-	/* Allow time to get there */
-	mem->patience = MIN(255, 1 + 2 * distance(mon->grid, grid) +
-		pursuit_patience(mon));
+	monster_renew_patience(mon);
+}
+
+/**
+ * Set a monster roaming the level in search of the player, with no idea of
+ * where the player might be
+ */
+static void monster_start_prowling(struct monster *mon)
+{
+	monster_forget_player(mon);
+	mon->memory.grid = mon->grid;
+	mon->memory.prowling = true;
+	mon->memory.stage = PURSUIT_SEARCH;
+	mon->memory.patience = PURSUIT_PROWL_PATIENCE;
 }
 
 /**
@@ -139,8 +163,34 @@ bool monster_remembers_player(const struct monster *mon)
 }
 
 /**
+ * Check if a monster has a particular place in mind for the player, rather
+ * than just looking around
+ */
+bool monster_has_lead(const struct monster *mon)
+{
+	return monster_remembers_player(mon) && !mon->memory.prowling;
+}
+
+/**
+ * Take up the hunt again from where the player was last perceived
+ */
+void monster_resume_hunt(struct monster *mon)
+{
+	struct monster_memory *mem = &mon->memory;
+
+	if (!monster_has_lead(mon)) return;
+	mem->goal = loc(0, 0);
+	mem->steps = 0;
+	mem->stage = PURSUIT_CHASE;
+	monster_renew_patience(mon);
+}
+
+/**
  * Update a monster's memory with what it perceives, or let the memory fade if
  * it perceives nothing.  Call once for each turn the monster takes.
+ *
+ * A retreating monster doesn't forget who it is running from, and one with a
+ * grudge never stops looking.
  */
 void monster_update_memory(struct monster *mon)
 {
@@ -150,84 +200,13 @@ void monster_update_memory(struct monster *mon)
 		monster_remember_player(mon, monster_quarry_grid(mon), true);
 	} else if (sense != SENSE_NONE) {
 		monster_remember_player(mon, freshest_scent_grid(mon), false);
-	} else if (monster_remembers_player(mon) &&
-			--mon->memory.patience == 0) {
-		monster_forget_player(mon);
+	} else if (monster_is_retreating(mon)) {
+		return;
+	} else if (monster_remembers_player(mon)) {
+		if (--mon->memory.patience == 0) monster_forget_player(mon);
+	} else if (monster_bears_grudge(mon) && !monster_is_stupid(mon)) {
+		monster_start_prowling(mon);
 	}
-}
-
-/**
- * ------------------------------------------------------------------------
- * Finding a way
- * ------------------------------------------------------------------------ */
-/**
- * Check if a monster could make its way through a grid, ignoring any other
- * monsters there
- */
-static bool monster_can_traverse(const struct monster *mon, struct loc grid)
-{
-	if (!square_in_bounds_fully(cave, grid)) return false;
-	if (monster_hates_grid(mon, grid)) return false;
-	if (square_ispassable(cave, grid)) return true;
-	if (square_isperm(cave, grid)) return false;
-	if (monster_passes_walls(mon)) return true;
-	if (square_iscloseddoor(cave, grid) || square_issecretdoor(cave, grid)) {
-		return rf_has(mon->race->flags, RF_OPEN_DOOR) ||
-			rf_has(mon->race->flags, RF_BASH_DOOR);
-	}
-	return false;
-}
-
-/**
- * Find the first step of a shortest path for a monster to a grid.
- *
- * \param mon is the monster
- * \param goal is the grid to reach
- * \param step is set to the offset of the first step on success
- * \return true if there is a path of at least one step
- */
-static bool monster_path_step(const struct monster *mon, struct loc goal,
-		struct loc *step)
-{
-	struct queue *queue;
-	bool *seen;
-	bool found = false;
-
-	if (loc_eq(mon->grid, goal) || !monster_can_traverse(mon, goal)) {
-		return false;
-	}
-
-	/* Spread out from the goal until we meet the monster */
-	queue = q_new(cave->height * cave->width);
-	seen = mem_zalloc(cave->height * cave->width * sizeof(*seen));
-	seen[grid_to_i(goal, cave->width)] = true;
-	q_push_int(queue, grid_to_i(goal, cave->width));
-
-	while (!found && q_len(queue) > 0) {
-		struct loc next;
-		int i;
-
-		i_to_grid(q_pop_int(queue), cave->width, &next);
-		for (i = 0; i < 8; i++) {
-			struct loc grid = loc_sum(next, ddgrid_ddd[i]);
-			int idx;
-
-			if (loc_eq(grid, mon->grid)) {
-				*step = loc_diff(next, mon->grid);
-				found = true;
-				break;
-			}
-			if (!monster_can_traverse(mon, grid)) continue;
-			idx = grid_to_i(grid, cave->width);
-			if (seen[idx]) continue;
-			seen[idx] = true;
-			q_push_int(queue, idx);
-		}
-	}
-
-	mem_free(seen);
-	q_free(queue);
-	return found;
 }
 
 /**
@@ -288,6 +267,18 @@ static bool pursue_follow(struct monster *mon, struct loc *step)
 }
 
 /**
+ * Pick somewhere to look for the player: near where they were last perceived,
+ * or anywhere at all if the monster is prowling
+ */
+static struct loc search_pick_grid(const struct monster_memory *mem)
+{
+	if (mem->prowling) {
+		return loc(randint0(cave->width), randint0(cave->height));
+	}
+	return rand_loc(mem->grid, PURSUIT_SEARCH_RADIUS, PURSUIT_SEARCH_RADIUS);
+}
+
+/**
  * Look around the area where the player was last perceived
  */
 static bool pursue_search(struct monster *mon, struct loc *step)
@@ -303,8 +294,7 @@ static bool pursue_search(struct monster *mon, struct loc *step)
 
 	/* Pick a new one */
 	for (tries = 0; tries < PURSUIT_SEARCH_TRIES; tries++) {
-		struct loc grid = rand_loc(mem->grid, PURSUIT_SEARCH_RADIUS,
-			PURSUIT_SEARCH_RADIUS);
+		struct loc grid = search_pick_grid(mem);
 
 		if (!square_in_bounds_fully(cave, grid)) continue;
 		if (!square_ispassable(cave, grid)) continue;

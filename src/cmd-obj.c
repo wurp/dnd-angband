@@ -395,8 +395,19 @@ void do_cmd_drop(struct command *cmd)
 enum use {
 	USE_TIMEOUT,
 	USE_CHARGE,
-	USE_SINGLE
+	USE_SINGLE,
+	USE_FREE
 };
+
+
+/**
+ * Work out what activating an object takes out of it.
+ */
+static enum use activation_use(const struct object *obj)
+{
+	if (kf_has(obj->kind->kind_flags, KF_SINGLE_USE)) return USE_SINGLE;
+	return (!tval_is_tool(obj) || obj_can_fail(obj)) ? USE_TIMEOUT : USE_FREE;
+}
 
 /**
  * Use an object the right way.
@@ -875,8 +886,8 @@ void do_cmd_activate(struct command *cmd)
 	if (cmd_get_item(cmd, "item", &obj,
 			"Activate which item? ",
 			"You have no items to activate.",
-			obj_is_activatable,
-			USE_EQUIP | SHOW_FAIL) != CMD_OK) {
+			obj_is_ready_to_activate,
+			USE_EQUIP | USE_INVEN | SHOW_FAIL) != CMD_OK) {
 		cmd_set_repeat(0);
 		return;
 	}
@@ -888,7 +899,7 @@ void do_cmd_activate(struct command *cmd)
 	}
 
 	/* Disable autorepetition when successful. */
-	if (!use_aux(cmd, obj, USE_TIMEOUT, MSG_ACT_ARTIFACT)) {
+	if (!use_aux(cmd, obj, activation_use(obj), MSG_ACT_ARTIFACT)) {
 		cmd_set_repeat(0);
 	}
 }
@@ -984,13 +995,14 @@ void do_cmd_use(struct command *cmd)
 	} else if (obj_can_refill(obj)) {
 		do_cmd_refill(cmd);
 	} else if (obj_is_activatable(obj)) {
-		if (object_is_equipped(player->body, obj)) {
+		if (object_is_carried(player, obj) && obj_is_ready_to_activate(obj)) {
 			if (cmd->nrepeats == 0) {
 				cmd->nrepeats = 99;
 			}
 			do_cmd_activate(cmd);
 		} else {
-			msg("Equip the item to use it.");
+			msg("%s the item to use it.",
+				tval_is_tool(obj) ? "Pick up" : "Equip");
 		}
 	} else {
 		msg("The item cannot be used at the moment.");

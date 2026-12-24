@@ -31,6 +31,7 @@
 #include "mon-attack.h"
 #include "mon-desc.h"
 #include "mon-group.h"
+#include "mon-grudge.h"
 #include "mon-lore.h"
 #include "mon-make.h"
 #include "mon-move.h"
@@ -38,6 +39,7 @@
 #include "mon-pursue.h"
 #include "mon-sense.h"
 #include "mon-spell.h"
+#include "mon-tactics.h"
 #include "mon-util.h"
 #include "mon-timed.h"
 #include "obj-desc.h"
@@ -52,6 +54,9 @@
 #include "player-util.h"
 #include "project.h"
 #include "trap.h"
+
+/** How much faster monsters recover when they retreat to tend their wounds */
+#define TENDING_REGEN	3
 
 
 /**
@@ -172,8 +177,9 @@ static void get_move_find_range(struct monster *mon)
 	/* Monsters will run up to z_info->flee_range grids out of sight */
 	int flee_range = z_info->max_sight + z_info->flee_range;
 
-	/* All "afraid" monsters will run away */
-	if (mon->m_timed[MON_TMD_FEAR] || rf_has(mon->race->flags, RF_FRIGHTENED)) {
+	/* All "afraid" monsters will run away, as will those who are retreating */
+	if (mon->m_timed[MON_TMD_FEAR] || monster_is_retreating(mon) ||
+			rf_has(mon->race->flags, RF_FRIGHTENED)) {
 		mon->min_range = flee_range;
 	} else if (mon->group_info[PRIMARY_GROUP].role == MON_GROUP_BODYGUARD) {
 		/* Bodyguards don't flee */
@@ -802,7 +808,7 @@ static int get_move_choose_direction(struct loc offset)
  * - If we're part of a pack, try to lure the player into the open
  * - If we're afraid, try to find a safe place to run to, and if no safe place
  *   just run in the opposite direction to the advance move
- * - If we can see the player and we're part of a group, try and surround them
+ * - If we can see the player, take up a good position (see mon-tactics.c)
  *
  * The function then returns false if we're already where we want to be, and
  * otherwise sets the chosen direction to step and returns true.
@@ -811,7 +817,7 @@ static bool get_move(struct monster *mon, int *dir, bool *good)
 {
 	struct loc target = monster_quarry_grid(mon);
 	enum monster_sense sense = monster_best_sense(mon);
-	const struct loc *threat = monster_remembers_player(mon) ?
+	const struct loc *threat = monster_has_lead(mon) ?
 		&mon->memory.grid : NULL;
 	bool group_ai = rf_has(mon->race->flags, RF_GROUP_AI);
 
@@ -896,6 +902,12 @@ static bool get_move(struct monster *mon, int *dir, bool *good)
 		/* No idea what to run from, so lie low */
 		if (!threat) return false;
 
+		/* Out of danger, so rest */
+		if (monster_is_tending_wounds(mon) &&
+				!grid_is_exposed(mon->grid, threat)) {
+			return false;
+		}
+
 		/* Try to find safe place */
 		if (get_move_find_safety(mon, threat)) {
 			/* Set a course for the safe place */
@@ -911,29 +923,15 @@ static bool get_move(struct monster *mon, int *dir, bool *good)
 		done = true;
 	}
 
-	/* Monster groups try to surround the player if they're in sight */
-	if (!done && group_ai && sense == SENSE_SIGHT) {
-		int i;
-		struct loc grid1 = mon->target.grid;
+	/* Take up a good position to attack someone in sight */
+	if (!done && sense == SENSE_SIGHT && los(cave, mon->grid, target)) {
+		struct loc step;
 
-		/* If we are not already adjacent */
-		if (mon->cdis > 1) {
-			/* Find an empty square near the player to fill */
-			int tmp = randint0(8);
-			for (i = 0; i < 8; i++) {
-				/* Pick squares near player (pseudo-randomly) */
-				grid1 = loc_sum(target, ddgrid_ddd[(tmp + i) % 8]);
-
-				/* Ignore filled grids */
-				if (!square_isempty(cave, grid1)) continue;
-
-				/* Try to fill this hole */
-				break;
-			}
+		switch (monster_choose_tactic(mon, target, &step)) {
+			case TACTIC_HOLD: return false;
+			case TACTIC_MOVE: grid = step; break;
+			case TACTIC_NONE: break;
 		}
-
-		/* Head in the direction of the chosen grid */
-		grid = loc_diff(grid1, mon->grid);
 	}
 
 	/* Check if the monster has already reached its target */
@@ -1527,6 +1525,9 @@ static void monster_turn(struct monster *mon)
 	/* Take note of the player, or start to forget them */
 	monster_update_memory(mon);
 
+	/* See if it's time to come back for them */
+	monster_update_resolve(mon);
+
 	/* Let other group monsters know about the player */
 	monster_group_rouse(cave, mon);
 
@@ -1663,7 +1664,7 @@ static bool monster_check_active(struct monster *mon)
 	if (monster_best_sense(mon) != SENSE_NONE) {
 		/* Monster can perceive the player */
 		mflag_on(mon->mflag, MFLAG_ACTIVE);
-	} else if (monster_remembers_player(mon) &&
+	} else if ((monster_remembers_player(mon) || monster_bears_grudge(mon)) &&
 			!mon->m_timed[MON_TMD_SLEEP]) {
 		/* Monster is hunting the player */
 		mflag_on(mon->mflag, MFLAG_ACTIVE);
@@ -1917,7 +1918,8 @@ void process_monsters(int minimum_energy)
 
 		/* Handle monster regeneration if requested */
 		if (regen)
-			regen_monster(mon, 1);
+			regen_monster(mon, monster_is_tending_wounds(mon) ?
+				TENDING_REGEN : 1);
 
 		/* Calculate the net speed */
 		mspeed = mon->mspeed;

@@ -435,6 +435,10 @@ bool object_similar(const struct object *obj1, const struct object *obj2,
 		/* Chests never stack */
 		return false;
 	}
+	else if (tval_is_tool(obj1)) {
+		/* Tools don't stack unless using one uses it up */
+		if (!kf_has(obj1->kind->kind_flags, KF_SINGLE_USE)) return false;
+	}
 	else if (tval_is_edible(obj1) || tval_is_potion(obj1) ||
 		tval_is_scroll(obj1) || tval_is_rod(obj1)) {
 		/* Food, potions, scrolls and rods all stack nicely,

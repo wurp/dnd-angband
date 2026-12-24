@@ -22,6 +22,7 @@
 #include "game-world.h"
 #include "init.h"
 #include "mon-desc.h"
+#include "mon-grudge.h"
 #include "mon-list.h"
 #include "mon-lore.h"
 #include "mon-make.h"
@@ -1258,6 +1259,8 @@ bool mon_take_nonplayer_hit(int dam, struct monster *t_mon,
 bool mon_take_hit(struct monster *mon, struct player *p, int dam, bool *fear,
 		const char *note)
 {
+	int old_hp;
+
 	/* Redraw (later) if needed */
 	if (p->upkeep->health_who == mon)
 		p->upkeep->redraw |= (PR_HEALTH);
@@ -1279,6 +1282,7 @@ bool mon_take_hit(struct monster *mon, struct player *p, int dam, bool *fear,
 	p->timed[TMD_COVERTRACKS] = 0;
 
 	/* Hurt it */
+	old_hp = mon->hp;
 	mon->hp -= dam;
 	if (mon->hp < 0) {
 		/* Deal with arena monsters */
@@ -1300,6 +1304,7 @@ bool mon_take_hit(struct monster *mon, struct player *p, int dam, bool *fear,
 	} else {
 		/* Did it get frightened? */
 		(*fear) = monster_scared_by_damage(mon, dam);
+		monster_consider_retreat(mon, old_hp);
 
 		/* Not dead yet */
 		return false;

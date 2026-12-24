@@ -370,6 +370,16 @@ perceived, carry on along the player's heading, then search the area until its
 patience runs out. New ways of hunting, such as tracking, can be added as
 further stages.
 
+Monsters which can see the player choose a position using the handlers in
+``tactics[]`` in ``mon-tactics.c``: archers keep their distance and look for a
+clear shot, and packs (three or more monsters in a group, or any with the
+GROUP_AI flag) spread out to surround the player. ``mon-path.c`` finds the way.
+
+A unique who is badly wounded retreats, recovers out of sight, and comes back;
+see ``mon-grudge.c``. It then bears a grudge, which is kept in its race and
+saved: it is always awake, roams the level in search of the player, and may turn
+up on later levels.
+
 Stats
 -----
 

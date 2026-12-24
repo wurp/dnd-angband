@@ -279,6 +279,9 @@
     <ClCompile Include="src\effect-handler-general.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\effect-handler-item.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="src\effects-info.c">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -345,6 +348,9 @@
     <ClCompile Include="src\mon-group.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\mon-grudge.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="src\mon-init.c">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -363,6 +369,9 @@
     <ClCompile Include="src\mon-msg.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\mon-path.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="src\mon-predicate.c">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -376,6 +385,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\mon-summon.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mon-tactics.c">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\mon-timed.c">
@@ -427,6 +439,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\obj-slays.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\obj-stash.c">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\obj-tval.c">
@@ -517,6 +532,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\target.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\telekinesis.c">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\terrain-react.c">
@@ -610,6 +628,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\ui-spell.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\ui-stash.c">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\ui-spoil.c">
@@ -1061,6 +1082,9 @@
     <ClInclude Include="src\mon-group.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\mon-grudge.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="src\mon-init.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -1079,6 +1103,9 @@
     <ClInclude Include="src\mon-msg.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\mon-path.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="src\mon-predicate.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -1095,6 +1122,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\mon-summon.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mon-tactics.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\mon-timed.h">
@@ -1149,6 +1179,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\obj-slays.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\obj-stash.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\obj-tval.h">
@@ -1224,6 +1257,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\target.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\telekinesis.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\terrain-react.h">
@@ -1317,6 +1353,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\ui-spell.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\ui-stash.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\ui-spoil.h">

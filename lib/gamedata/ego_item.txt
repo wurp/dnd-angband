@@ -1178,3 +1178,14 @@ min-combat:255:0:0
 type:dragon armor
 values:SPEED[d5]
 min-values:SPEED[0]
+
+### Later additions ###
+
+# Players' ignore settings refer to egos by position, so new ones go at the end.
+
+name:of Tracklessness
+info:1500:14
+alloc:40:5 to 80
+type:boots
+flags:TRACKLESS
+desc:They leave no scent for hounds and other trackers to follow.

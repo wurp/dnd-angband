@@ -629,6 +629,7 @@ struct player {
 
 	struct object *gear;			/**< Real gear */
 	struct object *gear_k;			/**< Known gear */
+	struct object *stash;			/**< Contents of bags of holding */
 
 	struct object *obj_k;			/**< Object knowledge ("runes") */
 	struct chunk *cave;			/**< Known version of current level */
