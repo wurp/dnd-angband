@@ -38,6 +38,7 @@
 #include "gen-scene.h"
 #include "generate.h"
 #include "init.h"
+#include "magic-jar.h"
 #include "mon-grudge.h"
 #include "mon-follow.h"
 #include "mon-make.h"
@@ -1434,6 +1435,9 @@ void prepare_next_level(struct player *p)
 	/* Deal with any existing current level */
 	if (character_dungeon) {
 		assert (p->cave);
+
+		/* There's no going back for a body */
+		jar_abandon_host(p);
 
 		/* Charmed monsters stay with the player */
 		followers_gather(p);

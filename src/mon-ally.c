@@ -27,6 +27,7 @@
 
 #include "angband.h"
 #include "cave.h"
+#include "magic-jar.h"
 #include "mon-ally.h"
 #include "mon-attack.h"
 #include "mon-charm.h"
@@ -65,6 +66,7 @@ void monster_start_quarrel(struct monster *mon)
 {
 	monster_break_charm(mon);
 	mflag_on(mon->mflag, MFLAG_QUARREL);
+	jar_drop_disguise(player);
 }
 
 /**

@@ -159,3 +159,7 @@ blow:bite
 blow:bite
 blow:slash
 blow:tear
+
+# What the player looks like in a monster's body; the rest is in magic-jar.c
+name:borrowed body
+blow:hit

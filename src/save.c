@@ -779,6 +779,38 @@ void wr_stash(void)
 	}
 }
 
+/**
+ * Write whose body the player is in, if not their own
+ */
+void wr_magic_jar(void)
+{
+	const struct player_jar *jar = &player->jar;
+
+	wr_string(jar->host ? jar->host->name : "");
+	wr_s16b(jar->hp);
+	wr_s16b(jar->maxhp);
+	wr_byte(jar->grid.y);
+	wr_byte(jar->grid.x);
+	wr_byte(jar->disguised ? 1 : 0);
+}
+
+/**
+ * Write whose true names the player has learnt
+ */
+void wr_true_names(void)
+{
+	int i;
+
+	for (i = 0; i < z_info->r_max; i++) {
+		const struct monster_race *race = &r_info[i];
+
+		if (!race->name || !race->true_name) continue;
+		wr_string(race->name);
+		wr_byte(race->true_name);
+	}
+	wr_string("No more names");
+}
+
 
 void wr_stores(void)
 {

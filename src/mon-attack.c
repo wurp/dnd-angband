@@ -24,6 +24,7 @@
 #include "cave.h"
 #include "effects.h"
 #include "init.h"
+#include "magic-jar.h"
 #include "mon-ally.h"
 #include "mon-attack.h"
 #include "mon-blows.h"
@@ -95,6 +96,11 @@ static bool monster_can_cast(struct monster *mon, bool innate)
 	struct loc tgrid;
 
 	monster_get_target_dist_grid(mon, &tdist, &tgrid);
+
+	/* Doesn't know that it's the player */
+	if (player_is_disguised(player) && loc_eq(tgrid, player->grid)) {
+		return false;
+	}
 
 	/* Cannot cast spells when nice */
 	if (mflag_has(mon->mflag, MFLAG_NICE)) return false;

@@ -24,6 +24,7 @@
 #include "game-world.h"
 #include "generate.h"
 #include "init.h"
+#include "magic-jar.h"
 #include "mon-ally.h"
 #include "mon-desc.h"
 #include "mon-lore.h"
@@ -51,6 +52,7 @@
 #include "source.h"
 #include "target.h"
 #include "trap.h"
+#include "true-name.h"
 
 
 /**
@@ -3677,6 +3679,80 @@ bool effect_handler_BORROW_DOOR(effect_handler_context_t *context)
 
 	msg("You see no door there.");
 	return false;
+}
+
+/**
+ * Learn the true name of a unique, or use it to command them for a number of
+ * turns given by the effect's value
+ */
+bool effect_handler_TRUE_NAME(effect_handler_context_t *context)
+{
+	int turns = effect_calculate_value(context, false);
+	struct monster *mon = target_get_monster();
+
+	context->ident = true;
+
+	/* Need to choose a monster, not just point */
+	if (!mon) {
+		msg("No monster selected!");
+		return false;
+	}
+	if (!monster_is_unique(mon)) {
+		msg("Only the great and the infamous have true names.");
+		return false;
+	}
+
+	switch (true_name_check(mon)) {
+		case TRUE_NAME_UNKNOWN:
+			true_name_learn(mon);
+			return true;
+		case TRUE_NAME_KNOWN:
+			if (!get_check(format("Command %s, and be hated forever? ",
+					mon->race->name))) {
+				return false;
+			}
+			true_name_speak(mon, MAX(turns, 1));
+			return true;
+		case TRUE_NAME_SPENT:
+			msg("%s will never answer to that name again.", mon->race->name);
+			return false;
+	}
+	return false;
+}
+
+/**
+ * Take over a monster's body
+ */
+bool effect_handler_MAGIC_JAR(effect_handler_context_t *context)
+{
+	struct monster *mon = target_get_monster();
+	char m_name[80];
+
+	context->ident = true;
+
+	/* Need to choose a monster, not just point */
+	if (!mon) {
+		msg("No monster selected!");
+		return false;
+	}
+
+	monster_desc(m_name, sizeof(m_name), mon, MDESC_TARG);
+	if (player->upkeep->arena_level || !monster_is_possessable(mon)) {
+		msg("You can find no way into %s.", m_name);
+		return false;
+	}
+
+	/* The more powerful fight back */
+	if (randint1(player->lev) < randint1(mon->race->level)) {
+		monster_desc(m_name, sizeof(m_name), mon, MDESC_STANDARD);
+		msg("%s drives you out!", m_name);
+		monster_wake(mon, false, 100);
+		monster_start_quarrel(mon);
+		return true;
+	}
+
+	jar_possess(player, mon);
+	return true;
 }
 
 /**

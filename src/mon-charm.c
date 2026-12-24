@@ -78,7 +78,7 @@ int charm_load(struct chunk *c)
 /**
  * Check if a monster has the sort of mind which can be charmed
  */
-static bool monster_is_charmable(const struct monster *mon)
+bool monster_is_charmable(const struct monster *mon)
 {
 	return !monster_is_unique(mon) && monster_is_living(mon) &&
 		!monster_is_stupid(mon) && !monster_is_camouflaged(mon) &&

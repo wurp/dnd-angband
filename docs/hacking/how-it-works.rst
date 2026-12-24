@@ -407,6 +407,15 @@ except smart ones; ``mon-ally.c`` handles that too.
 which lasts as long as its door. Movement by the player and by monsters asks
 ``door_pass_through()`` where a step ends up.
 
+While the player possesses a monster, ``player->jar`` holds the details of the
+host and ``magic-jar.c`` supplies its armour, speed and blows and takes the
+damage. The player also has the "borrowed body" shape, which rules out using
+items and casting spells. ``mon-sense.c`` keeps monsters from perceiving the
+player until the disguise is dropped.
+
+``true-name.c`` tracks which uniques' true names the player has learnt or used;
+that is kept in the race and saved.
+
 Stats
 -----
 

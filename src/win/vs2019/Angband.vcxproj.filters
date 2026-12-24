@@ -234,6 +234,12 @@
     <ClCompile Include="src\borrowed-door.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\true-name.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\magic-jar.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="src\buildid.c">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -945,6 +951,12 @@
         <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\borrowed-door.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\true-name.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\magic-jar.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\buildid.h">

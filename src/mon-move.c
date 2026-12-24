@@ -28,6 +28,7 @@
 #include "game-input.h"
 #include "game-world.h"
 #include "init.h"
+#include "magic-jar.h"
 #include "monster.h"
 #include "mon-ally.h"
 #include "mon-attack.h"
@@ -1598,7 +1599,10 @@ static void monster_turn(struct monster *mon)
 			continue;
 
 		/* Go around the player if not interested */
-		if (ignores_player && square_isplayer(cave, new)) continue;
+		if (square_isplayer(cave, new) &&
+				(ignores_player || player_is_disguised(player))) {
+			continue;
+		}
 
 		/* Charmed monsters respect the player's magic */
 		if (charmed && (square_iswarded(cave, new) ||
