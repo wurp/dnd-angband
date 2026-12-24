@@ -216,6 +216,13 @@ region.txt
   code, the parsing of this file is configured in gen-region.c:  look for
   init_parse_region() and region_parser.
 
+faction.txt
+  Factions are groups of monster bases, such as orcs or the undead, which may be
+  at feud with one another.  This file says who is in each and whom they hate,
+  so changing that needs no changes to the source code.  In the source code, the
+  parsing of this file is configured in mon-faction.c:  look for
+  init_parse_faction() and faction_parser.
+
 scene.txt
   Scenes are groups of monsters going about their own lives, like a feast or a
   sleeping camp.  This file says who takes part, what they do, and how readily

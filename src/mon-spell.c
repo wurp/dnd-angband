@@ -21,6 +21,7 @@
 #include "mon-attack.h"
 #include "mon-desc.h"
 #include "mon-lore.h"
+#include "mon-msg.h"
 #include "mon-make.h"
 #include "mon-predicate.h"
 #include "mon-spell.h"
@@ -365,8 +366,10 @@ void do_mon_spell(int index, struct monster *mon, bool seen)
 	}
 
 	/* Tell the player what's going on */
-	disturb(player);
-	spell_message(mon, spell, seen, hits);
+	if (!monster_messages_hushed()) {
+		disturb(player);
+		spell_message(mon, spell, seen, hits);
+	}
 
 	if (hits) {
 		struct monster_spell_level *level = spell->level;

@@ -213,7 +213,7 @@ static int test_archer_shoots_past_friends(void *state) {
 	struct monster *archer, *friend;
 
 	reset_level(centre);
-	friend = t_add_awake_monster(loc(27, 10), "cave orc");
+	friend = t_add_awake_monster(loc(27, 10), "large kobold");
 	archer = t_add_awake_monster(loc(25, 10), "kobold archer");
 	friend->m_timed[MON_TMD_HOLD] = 100;
 	archer->race->freq_innate = 26;

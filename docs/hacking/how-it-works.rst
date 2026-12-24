@@ -323,6 +323,13 @@ own.  Each has a role (a struct monster_part), which mon-scene.c plays instead
 of the usual monster turn until one of them raises the alarm.  Other code which
 gives a monster something new to do should call monster_leave_scene().
 
+After that, clash_populate_level() in gen-clash.c may put two bands of monsters
+from factions at feud within sight of each other.  Factions come from
+lib/gamedata/faction.txt, by way of mon-faction.c.  Clashes aren't special once
+placed:  any rivals which notice each other fight.  Who fights whom, and whether
+the player matters more, is up to mon-feud.c;  mon-ally.c does the fighting, as
+it does for charmed monsters.
+
 Three of the level layout functions, classic_gen(), modified_gen(), and
 moria_gen() follow the same basic procedure.  They divide the level into a
 grid of rectangular blocks where, in general, each block can only contain

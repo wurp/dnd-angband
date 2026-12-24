@@ -326,6 +326,22 @@ while they are distracted. The first to notice you, or to be hurt, spends a
 moment warning the others, and one killed quickly enough never gets the chance.
 Camps set a sentry, who is much more watchful than anyone at a feast.
 
+Monsters At War
+===============
+
+The peoples of the dungeon have scores of their own to settle. Orcs, trolls,
+spiders and the walking dead all hate each other, and everyone preys on kobolds.
+When rivals who are awake catch sight of each other they fight, and you may hear
+or come upon a battle, or a pack running down its prey. Look at a monster to see
+who it is fighting.
+
+They go for whoever is nearest, you or a rival, though one you have attacked is
+slower to forget you. So you can watch from a distance, lead one lot into
+another, or wait and deal with a tired winner. You gain nothing for what they
+kill, but they leave behind whatever the dead were carrying. Monsters which
+arrived together keep the peace, as do the guards of a vault, and only you can
+finish off a unique.
+
 Objects Found In The Dungeon
 ============================
 

@@ -1,0 +1,59 @@
+# File: faction.txt
+
+# Factions are peoples of the dungeon with old scores to settle.  When monsters
+# from factions which are at feud meet, they fight.
+
+# To add a faction, or to change who hates whom, edit this file.  It needs no
+# changes to the source code.
+
+# === Understanding faction.txt ===
+
+# name: faction name
+# base: monster base
+# enemy: faction name
+
+# 'name' starts a new entry.  It is used by the other lines here, and by
+# debugging commands.
+
+# 'base' puts all monsters with a base from monster_base.txt in the faction.  A
+# base can only be in one faction, and most aren't in any.
+# As many 'base' lines as are necessary may be used.
+
+# 'enemy' is another faction, before or after this one in the file, which this
+# one is at feud with.  Feuds go both ways, so only one of the two needs it.
+# As many 'enemy' lines as are necessary may be used.
+
+name:kobolds
+base:kobold
+
+# Wolves run with orcs
+name:wolves
+base:canine
+enemy:kobolds
+
+name:orcs
+base:orc
+enemy:kobolds
+
+name:trolls
+base:troll
+enemy:orcs
+enemy:kobolds
+
+name:spiders
+base:spider
+enemy:kobolds
+enemy:orcs
+enemy:trolls
+
+# Wraiths are left out, since they are the captains of Sauron's orcs
+name:undead
+base:ghost
+base:lich
+base:skeleton
+base:vampire
+base:zombie
+enemy:kobolds
+enemy:orcs
+enemy:trolls
+enemy:spiders

@@ -225,8 +225,10 @@ static void display_blow_message_vs_player(const struct blow_method *method,
 static void display_blow_message_vs_monster(const struct blow_method *method,
 		const char *m_name, int t_idx)
 {
-	char *act = monster_blow_method_action(method, t_idx);
+	char *act;
 
+	if (monster_messages_hushed()) return;
+	act = monster_blow_method_action(method, t_idx);
 	if (act) {
 		const char *fullstop = ".";
 

@@ -36,5 +36,7 @@ bool add_monster_message(struct monster *m, int msg_code, bool delay);
 bool add_monster_message_show_damage(struct monster *m, int msg_code,
 		bool delay, int damage);
 void show_monster_messages(void);
+void hush_monster_messages(bool hush);
+bool monster_messages_hushed(void);
 
 #endif /* MONSTER_MESSAGE_H */

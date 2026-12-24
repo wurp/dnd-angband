@@ -871,7 +871,8 @@ bool monster_attack_monster(struct monster *mon, struct monster *t_mon)
 			}
 		} else {
 			/* Visible monster missed monster, so notify if appropriate. */
-			if (monster_is_visible(mon) && method->miss) {
+			if (monster_is_visible(mon) && method->miss &&
+					!monster_messages_hushed()) {
 				msg("%s misses %s.", m_name, t_name);
 			}
 		}

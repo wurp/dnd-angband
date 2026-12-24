@@ -34,6 +34,7 @@
 #include "mon-attack.h"
 #include "mon-charm.h"
 #include "mon-desc.h"
+#include "mon-feud.h"
 #include "mon-group.h"
 #include "mon-grudge.h"
 #include "mon-lore.h"
@@ -824,6 +825,7 @@ static bool get_move(struct monster *mon, int *dir, bool *good)
 	enum monster_sense sense = monster_best_sense(mon);
 	const struct loc *threat = monster_has_lead(mon) ?
 		&mon->memory.grid : NULL;
+	const struct monster *hunter = monster_flees_rival(mon);
 	bool group_ai = rf_has(mon->race->flags, RF_GROUP_AI);
 
 	/* Offset to current position to move toward */
@@ -841,6 +843,9 @@ static bool get_move(struct monster *mon, int *dir, bool *good)
 		*dir = get_move_choose_direction(grid);
 		return true;
 	}
+
+	/* There may be something worse than the player to run from */
+	if (hunter) threat = &hunter->grid;
 
 	/* Calculate range */
 	get_move_find_range(mon);
@@ -927,7 +932,8 @@ static bool get_move(struct monster *mon, int *dir, bool *good)
 			get_move_flee(mon);
 			grid = loc_diff(mon->target.grid, mon->grid);
 		} else {
-			/* Just leg it away from the player */
+			/* Just leg it away from the player, or whoever it is */
+			if (hunter) grid = loc_diff(hunter->grid, mon->grid);
 			grid = loc_diff(loc(0, 0), grid);
 		}
 
@@ -1716,7 +1722,7 @@ static bool monster_check_active(struct monster *mon)
 	} else if (monster_best_sense(mon) != SENSE_NONE) {
 		/* Monster can perceive the player */
 		mflag_on(mon->mflag, MFLAG_ACTIVE);
-	} else if (monster_is_occupied(mon)) {
+	} else if (monster_is_occupied(mon) || monster_is_feuding(mon)) {
 		/* Monster is busy with its own affairs */
 		mflag_on(mon->mflag, MFLAG_ACTIVE);
 	} else if ((monster_remembers_player(mon) || monster_bears_grudge(mon)) &&

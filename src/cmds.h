@@ -114,6 +114,7 @@ void do_cmd_wiz_increase_exp(struct command *cmd);
 void do_cmd_wiz_jump_level(struct command *cmd);
 void do_cmd_wiz_jump_region(struct command *cmd);
 void do_cmd_wiz_stage_scene(struct command *cmd);
+void do_cmd_wiz_stage_clash(struct command *cmd);
 void do_cmd_wiz_learn_object_kinds(struct command *cmd);
 void do_cmd_wiz_magic_map(struct command *cmd);
 void do_cmd_wiz_peek_noise_scent(struct command *cmd);

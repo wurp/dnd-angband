@@ -10,6 +10,9 @@
  * Monsters may also mistake one of their own for the player.  Then those which
  * see it, unless they are smart, forget the player and go after it.
  *
+ * Those are the player's doing.  Monsters may also have feuds of their own; see
+ * mon-feud.c for those.
+ *
  * This work is free software; you can redistribute it and/or modify it
  * under the terms of either:
  *
@@ -28,7 +31,9 @@
 #include "mon-ally.h"
 #include "mon-attack.h"
 #include "mon-charm.h"
+#include "mon-feud.h"
 #include "mon-lore.h"
+#include "mon-msg.h"
 #include "mon-path.h"
 #include "mon-predicate.h"
 #include "mon-scene.h"
@@ -46,6 +51,9 @@
 
 /** One part in this many of the experience for a kill goes to the player */
 #define ALLY_KILL_SHARE		2
+
+/** One in this many attacks is described, when monsters have a feud */
+#define FEUD_REPORT_CHANCE	8
 
 /**
  * ------------------------------------------------------------------------
@@ -80,7 +88,8 @@ bool monster_is_enemy(const struct monster *mon, const struct monster *other)
 		return !monster_is_charmed(other) && monster_quarrels(other);
 	}
 	return monster_is_charmed(other) || monster_is_fooled_by(mon, other) ||
-		(monster_is_mistaken(mon) && other->target.midx == mon->midx);
+		(monster_is_mistaken(mon) && other->target.midx == mon->midx) ||
+		monster_is_rival(mon, other);
 }
 
 /**
@@ -132,7 +141,8 @@ static bool wild_wants_to_fight(const struct monster *mon,
 		const struct monster *enemy)
 {
 	return victim_wants_to_fight(mon, enemy) ||
-		fooled_wants_to_fight(mon, enemy);
+		fooled_wants_to_fight(mon, enemy) ||
+		monster_notices_rival(mon, enemy);
 }
 
 /**
@@ -145,7 +155,7 @@ static struct monster *monster_choose_enemy(const struct monster *mon)
 	struct monster *best = NULL;
 	int i;
 
-	if (mon->m_timed[MON_TMD_FEAR]) return NULL;
+	if (mon->m_timed[MON_TMD_FEAR] || monster_is_retreating(mon)) return NULL;
 
 	for (i = 1; i < cave_monster_max(cave); i++) {
 		struct monster *enemy = cave_monster(cave, i);
@@ -170,7 +180,9 @@ bool monster_ignores_player(const struct monster *mon)
 
 	if (monster_is_charmed(mon)) return true;
 	enemy = monster_choose_enemy(mon);
-	return enemy && fooled_wants_to_fight(mon, enemy);
+	return enemy && (fooled_wants_to_fight(mon, enemy) ||
+		(monster_notices_rival(mon, enemy) &&
+		monster_puts_rival_first(mon, enemy)));
 }
 
 /**
@@ -217,6 +229,17 @@ static void player_claim_kill(const struct monster *enemy,
 }
 
 /**
+ * Decide whether to spare the player the details of a fight.  Those are for the
+ * player's own fights; otherwise a few blows are enough to give an impression.
+ */
+static bool fight_is_background(const struct monster *mon,
+		const struct monster *enemy)
+{
+	if (!monster_is_obvious(mon) && !monster_is_obvious(enemy)) return true;
+	return !player_caused_fight(mon, enemy) && !one_in_(FEUD_REPORT_CHANCE);
+}
+
+/**
  * Have a monster attack another next to it
  */
 void monster_strike_enemy(struct monster *mon, struct monster *enemy)
@@ -224,7 +247,9 @@ void monster_strike_enemy(struct monster *mon, struct monster *enemy)
 	const struct monster_race *race = monster_true_race(enemy);
 	bool caused = player_caused_fight(mon, enemy);
 
+	hush_monster_messages(fight_is_background(mon, enemy));
 	monster_attack_monster(mon, enemy);
+	hush_monster_messages(false);
 	if (caused) player_claim_kill(enemy, race);
 }
 
@@ -235,6 +260,7 @@ void monster_strike_enemy(struct monster *mon, struct monster *enemy)
 static bool monster_shoot_enemy(struct monster *mon, struct monster *enemy)
 {
 	const struct monster_race *race = monster_true_race(enemy);
+	bool caused = player_caused_fight(mon, enemy);
 	int dist = distance(mon->grid, enemy->grid);
 	bool seen = !player->timed[TMD_BLIND] && monster_is_visible(mon);
 	bool innate = false;
@@ -256,11 +282,13 @@ static bool monster_shoot_enemy(struct monster *mon, struct monster *enemy)
 	spell = choose_attack_spell(spells, innate, !innate);
 	if (!spell) return false;
 
+	hush_monster_messages(fight_is_background(mon, enemy));
 	do_mon_spell(spell, mon, seen);
+	hush_monster_messages(false);
 	if (seen) {
 		lore_learn_spell(get_lore(mon->race), player, mon->race, spell, true);
 	}
-	player_claim_kill(enemy, race);
+	if (caused) player_claim_kill(enemy, race);
 	return true;
 }
 
@@ -272,9 +300,15 @@ static bool monster_shoot_enemy(struct monster *mon, struct monster *enemy)
  */
 bool monster_fight_enemy(struct monster *mon)
 {
-	struct monster *enemy = monster_choose_enemy(mon);
+	struct monster *enemy;
+	bool eager;
 
-	bool eager = monster_ignores_player(mon);
+	monster_tire_of_chase(mon);
+	enemy = monster_choose_enemy(mon);
+	eager = monster_ignores_player(mon);
+	if (enemy && eager && monster_is_rival(mon, enemy)) {
+		monster_join_feud(mon, enemy);
+	}
 
 	/* This is also what spells are aimed at, so it must be valid */
 	mon->target.midx = enemy && eager ? enemy->midx : 0;
