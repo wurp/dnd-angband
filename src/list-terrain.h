@@ -35,3 +35,4 @@ FEAT(GRANITE) /* granite wall */
 FEAT(PERM) /* permanent wall */
 FEAT(LAVA)
 FEAT(PASS_RUBBLE)
+FEAT(WATER) /* shallow water */

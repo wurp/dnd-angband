@@ -321,6 +321,7 @@ xcopy $(MSBuildProjectDirectory)\lib\* $(OutDir)lib\ /DESY /exclude:$(MSBuildPro
     <ClCompile Include="src\source.c" />
     <ClCompile Include="src\store.c" />
     <ClCompile Include="src\target.c" />
+    <ClCompile Include="src\terrain-react.c" />
     <ClCompile Include="src\trap.c" />
     <ClCompile Include="src\ui-birth.c" />
     <ClCompile Include="src\ui-command.c" />
@@ -555,6 +556,7 @@ xcopy $(MSBuildProjectDirectory)\lib\* $(OutDir)lib\ /DESY /exclude:$(MSBuildPro
     <ClInclude Include="src\source.h" />
     <ClInclude Include="src\store.h" />
     <ClInclude Include="src\target.h" />
+    <ClInclude Include="src\terrain-react.h" />
     <ClInclude Include="src\trap.h" />
     <ClInclude Include="src\ui-birth.h" />
     <ClInclude Include="src\ui-command.h" />

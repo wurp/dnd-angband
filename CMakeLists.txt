@@ -263,6 +263,7 @@ add_library(OurCoreLib OBJECT
         src/source.c
         src/store.c
         src/target.c
+        src/terrain-react.c
         src/trap.c
         src/ui-birth.c
         src/ui-command.c
@@ -858,6 +859,7 @@ set(ANGBAND_TEST_CASE_SOURCES
     effects/destruction.c
     effects/earthquake.c
     effects/info.c
+    effects/terrain.c
     game/basic.c
     game/mage.c
     game/status.c

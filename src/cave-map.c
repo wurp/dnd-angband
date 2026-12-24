@@ -333,7 +333,7 @@ static void cave_unlight(struct point_set *ps)
 		}
 
 		/* Forget "boring" grids */
-		if (square_isfloor(cave, grid))
+		if (square_isbarefloor(cave, grid))
 			square_forget(cave, grid);
 	}
 

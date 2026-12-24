@@ -269,12 +269,14 @@ bool feat_is_projectable(int feat);
 bool feat_is_torch(int feat);
 bool feat_is_bright(int feat);
 bool feat_is_fiery(int feat);
+bool feat_is_watery(int feat);
 bool feat_is_no_flow(int feat);
 bool feat_is_no_scent(int feat);
 bool feat_is_smooth(int feat);
 
 /* SQUARE FEATURE PREDICATES */
 bool square_isfloor(struct chunk *c, struct loc grid);
+bool square_isbarefloor(struct chunk *c, struct loc grid);
 bool square_istrappable(struct chunk *c, struct loc grid);
 bool square_isobjectholding(struct chunk *c, struct loc grid);
 bool square_isrock(struct chunk *c, struct loc grid);
@@ -336,6 +338,7 @@ bool square_allowslos(struct chunk *c, struct loc grid);
 bool square_isstrongwall(struct chunk *c, struct loc grid);
 bool square_isbright(struct chunk *c, struct loc grid);
 bool square_isfiery(struct chunk *c, struct loc grid);
+bool square_iswatery(struct chunk *c, struct loc grid);
 bool square_islit(struct chunk *c, struct loc grid);
 bool square_isdamaging(struct chunk *c, struct loc grid);
 bool square_isnoflow(struct chunk *c, struct loc grid);

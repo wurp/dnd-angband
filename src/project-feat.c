@@ -27,6 +27,7 @@
 #include "player-timed.h"
 #include "project.h"
 #include "source.h"
+#include "terrain-react.h"
 #include "trap.h"
 
 
@@ -258,7 +259,7 @@ static void project_feature_handler_MAKE_DOOR(project_feature_handler_context_t 
 	if (square_monster(cave, grid) || square_isplayer(cave, grid)) return;
 
 	/* Require a floor grid */
-	if (!square_isfloor(cave, grid)) return;
+	if (!square_isbarefloor(cave, grid)) return;
 
 	/* Push objects off the grid */
 	if (square_object(cave, grid))
@@ -318,17 +319,14 @@ static void project_feature_handler_FIRE(project_feature_handler_context_t *cont
 		context->obvious = true;
 	}
 
-	/* Removes webs */
-	if (square_iswebbed(cave, context->grid)) {
-		struct trap_kind *web = lookup_trap("web");
-
-		assert(web);
-		square_remove_all_traps_of_type(cave, context->grid, web->tidx);
+	/* Burns webs and doors */
+	if (terrain_burn(context->grid, context->dam)) {
+		context->obvious = true;
 	}
 
 	/* Can create lava if extremely powerful. */
 	if ((context->dam > randint1(1800) + 600) &&
-		square_isfloor(cave, context->grid)) {
+		square_isbarefloor(cave, context->grid)) {
 		/* Forget the floor, make lava. */
 		square_unmark(cave, context->grid);
 		square_set_feat(cave, context->grid, FEAT_LAVA);
@@ -394,6 +392,11 @@ static void project_feature_handler_SOUND(project_feature_handler_context_t *con
 		/* Observe */
 		context->obvious = true;
 	}
+
+	/* Can bring down a tunnel */
+	if (terrain_collapse(context->origin, context->grid, context->dam)) {
+		context->obvious = true;
+	}
 }
 
 static void project_feature_handler_SHARD(project_feature_handler_context_t *context)
@@ -401,6 +404,11 @@ static void project_feature_handler_SHARD(project_feature_handler_context_t *con
 	/* Grid is in line of sight and player is not blind */
 	if (square_isview(cave, context->grid) && !player->timed[TMD_BLIND]) {
 		/* Observe */
+		context->obvious = true;
+	}
+
+	/* Can bring down a tunnel */
+	if (terrain_collapse(context->origin, context->grid, context->dam)) {
 		context->obvious = true;
 	}
 }
@@ -483,6 +491,11 @@ static void project_feature_handler_GRAVITY(project_feature_handler_context_t *c
 		/* Observe */
 		context->obvious = true;
 	}
+
+	/* Can bring down a tunnel */
+	if (terrain_collapse(context->origin, context->grid, context->dam)) {
+		context->obvious = true;
+	}
 }
 
 static void project_feature_handler_INERTIA(project_feature_handler_context_t *context)
@@ -499,6 +512,11 @@ static void project_feature_handler_FORCE(project_feature_handler_context_t *con
 	/* Grid is in line of sight and player is not blind */
 	if (square_isview(cave, context->grid) && !player->timed[TMD_BLIND]) {
 		/* Observe */
+		context->obvious = true;
+	}
+
+	/* Can bring down a tunnel */
+	if (terrain_collapse(context->origin, context->grid, context->dam)) {
 		context->obvious = true;
 	}
 }
@@ -520,9 +538,14 @@ static void project_feature_handler_PLASMA(project_feature_handler_context_t *co
 		context->obvious = true;
 	}
 
+	/* Burns webs and doors */
+	if (terrain_burn(context->grid, context->dam)) {
+		context->obvious = true;
+	}
+
 	/* Can create lava if extremely powerful. */
 	if ((context->dam > randint1(1800) + 600) &&
-		square_isfloor(cave, context->grid)) {
+		square_isbarefloor(cave, context->grid)) {
 		/* Forget the floor, make lava. */
 		square_unmark(cave, context->grid);
 		square_set_feat(cave, context->grid, FEAT_LAVA);
@@ -539,6 +562,11 @@ static void project_feature_handler_METEOR(project_feature_handler_context_t *co
 	/* Grid is in line of sight and player is not blind */
 	if (square_isview(cave, context->grid) && !player->timed[TMD_BLIND]) {
 		/* Observe */
+		context->obvious = true;
+	}
+
+	/* Can bring down a tunnel */
+	if (terrain_collapse(context->origin, context->grid, context->dam)) {
 		context->obvious = true;
 	}
 }
