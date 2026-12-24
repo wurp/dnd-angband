@@ -167,6 +167,7 @@ else()
 endif()
 
 add_library(OurCoreLib OBJECT
+        src/borrowed-door.c
         src/buildid.c
         src/cave-map.c
         src/cave-square.c
@@ -867,6 +868,7 @@ set(ANGBAND_TEST_CASE_SOURCES
     artifact/name.c
     cave/find.c
     cave/scatter.c
+    cave/shadow-door.c
     command/lookup.c
     effects/chain.c
     effects/destruction.c

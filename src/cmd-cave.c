@@ -17,6 +17,7 @@
  */
 
 #include "angband.h"
+#include "borrowed-door.h"
 #include "cave.h"
 #include "cmd-core.h"
 #include "cmds.h"
@@ -1052,7 +1053,13 @@ void do_cmd_steal(struct command *cmd)
  */
 static void move_player_to(struct loc grid)
 {
-	monster_swap(player->grid, grid);
+	struct loc exit = door_pass_through(cave, grid);
+
+	if (!loc_eq(exit, grid)) {
+		msg("You step through the doorway, and out of another.");
+		disturb(player);
+	}
+	monster_swap(player->grid, exit);
 	player_handle_post_move(player, true, false);
 	cmdq_push(CMD_AUTOPICKUP);
 	/*

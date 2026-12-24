@@ -231,6 +231,9 @@
     <ClCompile Include="src\borg\borg.c">
         <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\borrowed-door.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="src\buildid.c">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -928,6 +931,9 @@
     </ClInclude>
     <ClInclude Include="src\borg\borg.h">
         <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\borrowed-door.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\buildid.h">
       <Filter>Header Files</Filter>

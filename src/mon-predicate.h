@@ -56,6 +56,7 @@ bool monster_is_retreating(const struct monster *mon);
 bool monster_is_camouflaged(const struct monster *mon);
 bool monster_is_obvious(const struct monster *mon);
 bool monster_is_charmed(const struct monster *mon);
+bool monster_is_mistaken(const struct monster *mon);
 bool monster_quarrels(const struct monster *mon);
 bool monster_is_threat(const struct monster *mon);
 bool monster_is_mimicking(const struct monster *mon);

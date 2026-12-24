@@ -1281,8 +1281,11 @@ void square_set_feat(struct chunk *c, struct loc grid, int feat)
 
 	/* Make the new terrain feel at home */
 	if (character_dungeon) {
-		/* Remove traps if necessary */
-		if (!square_player_trap_allowed(c, grid))
+		/* Remove traps if necessary; some last as long as the door does */
+		if (!square_player_trap_allowed(c, grid)
+				&& !(square_trap_flag(c, grid, TRF_DOOR)
+				&& (square_iscloseddoor(c, grid)
+				|| square_isopendoor(c, grid))))
 			square_destroy_trap(c, grid);
 
 		square_note_spot(c, grid);

@@ -393,6 +393,13 @@ the QUARREL flag, set when the player and a monster attack one another. It also
 decides when other monsters fight back. Charmed monsters next to the player come
 along to a new level by way of ``mon-follow.c``.
 
+A monster with the MISTAKEN timed effect is taken for the player by others,
+except smart ones; ``mon-ally.c`` handles that too.
+
+``borrowed-door.c`` links pairs of doors, each marked by a rune in the trap layer
+which lasts as long as its door. Movement by the player and by monsters asks
+``door_pass_through()`` where a step ends up.
+
 Stats
 -----
 

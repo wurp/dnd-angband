@@ -76,6 +76,12 @@ appear:0:0:0
 flags:LOCK | INVISIBLE
 desc:A device which makes a closed door harder to open.
 
+name:borrowed door:borrowed door
+graphics:+:light blue
+appear:0:0:0
+flags:VISIBLE | DOOR
+desc:A door which leads to another door.
+
 name:web:web
 graphics:%:y
 appear:0:0:0

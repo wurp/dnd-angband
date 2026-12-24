@@ -708,7 +708,8 @@ static bool aux_trap(struct chunk *c, struct player *p,
 		}
 		if (!trap->timeout && (trf_has(trap->flags, TRF_TRAP)
 				|| trf_has(trap->flags, TRF_GLYPH)
-				|| trf_has(trap->flags, TRF_WEB))) {
+				|| trf_has(trap->flags, TRF_WEB)
+				|| trf_has(trap->flags, TRF_DOOR))) {
 			break;
 		}
 		trap = trap->next;

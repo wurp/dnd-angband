@@ -446,7 +446,7 @@ desc: damage to each monster in its area of effect.
 
 # Keep this book last, and add new spells at its end:  savefiles refer to
 # spells by position.
-book:magic book:town:[Glamours and Wards]:3:arcane
+book:magic book:town:[Glamours and Wards]:5:arcane
 book-graphics:?:R
 book-properties:250:40:5 to 100
 
@@ -476,6 +476,22 @@ dice:$B
 expr:B:PLAYER_LEVEL:+ 0
 desc:Charms any living monster with a mind of its own, other than uniques.
 desc:  It behaves, and can break free, just like a charmed person.
+
+spell:Borrowed Door:10:6:35:8
+effect:BORROW_DOOR
+desc:Borrows a door you can see.  Borrow a second, and each leads to the other:
+desc: step into one doorway and you come out in the other.
+desc:  So does anyone else, and a monster may well follow you.
+desc:  It lasts until you leave the level, a door is destroyed or you borrow
+desc: a third.
+
+spell:Swap Shadows:15:8:40:12
+effect:SWAP_SHADOWS
+dice:$B+1d4
+expr:B:PLAYER_LEVEL:/ 10 + 3
+desc:Changes places with a monster you have targeted.  For a few turns, others
+desc: which can see it take it for you, and forget about you.  Smart monsters
+desc: are not fooled.
 
 
 ############### DRUID ###############
