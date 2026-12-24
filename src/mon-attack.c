@@ -24,6 +24,7 @@
 #include "cave.h"
 #include "effects.h"
 #include "init.h"
+#include "mon-ally.h"
 #include "mon-attack.h"
 #include "mon-blows.h"
 #include "mon-desc.h"
@@ -464,6 +465,7 @@ bool make_ranged_attack(struct monster *mon)
 
 	/* Cast the spell. */
 	disturb(player);
+	monster_start_quarrel(mon);
 	do_mon_spell(thrown_spell, mon, seen);
 
 	/* Remember what the monster did */
@@ -548,6 +550,9 @@ bool make_attack_normal(struct monster *mon, struct player *p)
 	/* Not allowed to attack */
 	if (rf_has(mon->race->flags, RF_NEVER_BLOW)) return (false);
 
+	/* The player's friends will want to know about this */
+	monster_start_quarrel(mon);
+
 	/* Get the monster name (or "it") */
 	monster_desc(m_name, sizeof(m_name), mon, MDESC_STANDARD);
 
@@ -599,6 +604,9 @@ bool make_attack_normal(struct monster *mon, struct player *p)
 					continue;
 				}
 			}
+
+			/* Apply stone skin */
+			if (player_turns_blow(p, m_name)) continue;
 
 			do_cut = method->cut;
 			do_stun = method->stun;

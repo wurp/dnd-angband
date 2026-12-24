@@ -24,6 +24,7 @@
 #include "game-input.h"
 #include "generate.h"
 #include "init.h"
+#include "mon-ally.h"
 #include "mon-desc.h"
 #include "mon-lore.h"
 #include "mon-make.h"
@@ -995,6 +996,9 @@ void py_attack(struct player *p, struct loc grid)
 	/* Disturb the player */
 	disturb(p);
 
+	/* Hit or miss, this is a fight */
+	monster_start_quarrel(mon);
+
 	/* Initialize the energy used */
 	p->upkeep->energy_use = 0;
 
@@ -1115,7 +1119,7 @@ static void ranged_helper(struct player *p,	struct object *obj, int dir,
 
 		/* Try the attack on the monster at (x, y) if any */
 		mon = square_monster(cave, path_g[i]);
-		if (mon) {
+		if (mon && !monster_is_charmed(mon)) {
 			int visible = monster_is_obvious(mon);
 
 			bool fear = false;

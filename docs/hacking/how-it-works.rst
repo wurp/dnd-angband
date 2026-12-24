@@ -317,6 +317,12 @@ obj-make.c.  Since the weights depend only on the depth, they also apply to
 monsters that arrive later and to what monsters drop.  Where a region lies is
 worked out from the character's seed, so it isn't in the savefile.
 
+Once a level is built, scene_populate_level() in gen-scene.c may add a scene
+from lib/gamedata/scene.txt:  a group of monsters busy with something of their
+own.  Each has a role (a struct monster_part), which mon-scene.c plays instead
+of the usual monster turn until one of them raises the alarm.  Other code which
+gives a monster something new to do should call monster_leave_scene().
+
 Three of the level layout functions, classic_gen(), modified_gen(), and
 moria_gen() follow the same basic procedure.  They divide the level into a
 grid of rectangular blocks where, in general, each block can only contain
@@ -379,6 +385,13 @@ A unique who is badly wounded retreats, recovers out of sight, and comes back;
 see ``mon-grudge.c``. It then bears a grudge, which is kept in its race and
 saved: it is always awake, roams the level in search of the player, and may turn
 up on later levels.
+
+A monster under the player's charm has the CHARM timed effect; ``mon-charm.c``
+decides who can be charmed and when they break free. ``mon-ally.c`` decides what
+charmed monsters do: they follow the player, and only fight monsters which have
+the QUARREL flag, set when the player and a monster attack one another. It also
+decides when other monsters fight back. Charmed monsters next to the player come
+along to a new level by way of ``mon-follow.c``.
 
 Stats
 -----

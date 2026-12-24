@@ -21,6 +21,7 @@
 #include "effects.h"
 #include "game-world.h"
 #include "init.h"
+#include "mon-ally.h"
 #include "mon-desc.h"
 #include "mon-grudge.h"
 #include "mon-list.h"
@@ -28,6 +29,7 @@
 #include "mon-make.h"
 #include "mon-msg.h"
 #include "mon-predicate.h"
+#include "mon-scene.h"
 #include "mon-spell.h"
 #include "mon-summon.h"
 #include "mon-timed.h"
@@ -458,7 +460,7 @@ void update_mon(struct monster *mon, struct chunk *c, bool full)
 			mflag_on(mon->mflag, MFLAG_VIEW);
 
 			/* Disturb on appearance */
-			if (OPT(player, disturb_near))
+			if (OPT(player, disturb_near) && !monster_is_charmed(mon))
 				disturb(player);
 
 			/* Re-draw monster window */
@@ -471,7 +473,8 @@ void update_mon(struct monster *mon, struct chunk *c, bool full)
 			mflag_off(mon->mflag, MFLAG_VIEW);
 
 			/* Disturb on disappearance */
-			if (OPT(player, disturb_near) && !monster_is_camouflaged(mon))
+			if (OPT(player, disturb_near) && !monster_is_camouflaged(mon) &&
+					!monster_is_charmed(mon))
 				disturb(player);
 
 			/* Re-draw monster list window */
@@ -692,6 +695,7 @@ void monster_wake(struct monster *mon, bool notify, int aware_chance)
 {
 	int flag = notify ? MON_TMD_FLG_NOTIFY : MON_TMD_FLG_NOMESSAGE;
 	mon_clear_timed(mon, MON_TMD_SLEEP, flag);
+	monster_disturb_scene(mon);
 	if (randint0(100) < aware_chance) {
 		mflag_on(mon->mflag, MFLAG_AWARE);
 	}
@@ -1009,12 +1013,38 @@ void monster_death(struct monster *mon, struct player *p, bool stats)
 }
 
 /**
+ * Give the player experience for the death of a monster
+ *
+ * \param p is the player
+ * \param race is the race of the monster
+ * \param share is how many to divide the experience between
+ */
+void player_gain_kill_exp(struct player *p, const struct monster_race *race,
+		int share)
+{
+	long value = (long)race->mexp * race->level;
+	long div = (long)p->lev * share;
+	int32_t new_exp = value / div;
+
+	/* Handle fractional experience */
+	int32_t new_exp_frac = (value % div) * 0x10000L / div + p->exp_frac;
+
+	/* Keep track of experience */
+	if (new_exp_frac >= 0x10000L) {
+		new_exp++;
+		new_exp_frac -= 0x10000L;
+	}
+	p->exp_frac = (uint16_t)new_exp_frac;
+
+	player_exp_gain(p, new_exp);
+}
+
+/**
  * Handle the consequences of the killing of a monster by the player
  */
 static void player_kill_monster(struct monster *mon, struct player *p,
 		const char *note)
 {
-	int32_t div, new_exp, new_exp_frac;
 	struct monster_lore *lore = get_lore(mon->race);
 	char m_name[80];
 	char buf[80];
@@ -1068,24 +1098,6 @@ static void player_kill_monster(struct monster *mon, struct player *p,
 			msgt(soundfx, "You have slain %s.", m_name);
 	}
 
-	/* Player level */
-	div = p->lev;
-
-	/* Give some experience for the kill */
-	new_exp = ((long)mon->race->mexp * mon->race->level) / div;
-
-	/* Handle fractional experience */
-	new_exp_frac = ((((long)mon->race->mexp * mon->race->level) % div)
-					* 0x10000L / div) + p->exp_frac;
-
-	/* Keep track of experience */
-	if (new_exp_frac >= 0x10000L) {
-		new_exp++;
-		p->exp_frac = (uint16_t)(new_exp_frac - 0x10000L);
-	} else {
-		p->exp_frac = (uint16_t)new_exp_frac;
-	}
-
 	/* When the player kills a Unique, it stays dead */
 	if (monster_is_unique(mon)) {
 		char unique_name[80];
@@ -1105,7 +1117,7 @@ static void player_kill_monster(struct monster *mon, struct player *p,
 	}
 
 	/* Gain experience */
-	player_exp_gain(p, new_exp);
+	player_gain_kill_exp(p, mon->race, 1);
 
 	/* Generate treasure */
 	monster_death(mon, p, false);
@@ -1277,6 +1289,9 @@ bool mon_take_hit(struct monster *mon, struct player *p, int dam, bool *fear,
 
 	/* No damage, we're done */
 	if (dam == 0) return false;
+
+	/* That's no way to treat a friend */
+	monster_start_quarrel(mon);
 
 	/* Covering tracks is no longer possible */
 	p->timed[TMD_COVERTRACKS] = 0;

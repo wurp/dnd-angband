@@ -201,7 +201,7 @@ title:Warlock
 title:Sorcerer
 title:Arch-Mage
 
-magic:1:300:5
+magic:1:300:6
 
 book:magic book:town:[First Spells]:7:arcane
 book-graphics:?:R
@@ -443,6 +443,39 @@ dice:$B
 expr:B:PLAYER_LEVEL:* 2 + 300
 desc:Shoots a radius-3 mana ball that does unresistable
 desc: damage to each monster in its area of effect.
+
+# Keep this book last, and add new spells at its end:  savefiles refer to
+# spells by position.
+book:magic book:town:[Glamours and Wards]:3:arcane
+book-graphics:?:R
+book-properties:250:40:5 to 100
+
+spell:Charm Person:5:4:35:6
+effect:BOLT_AWARE:CHARM_PERSON
+dice:$B
+expr:B:PLAYER_LEVEL:+ 0
+desc:Charms a person or humanoid, such as an orc or a kobold.  It follows you,
+desc: and fights whatever you attack or whatever attacks you, but never starts
+desc: a fight.
+desc:  Now and then it gets a chance to break free, and attacking it
+desc: frees it at once.
+desc:  The levels of the monsters you have charmed can't add up to more than
+desc: one and a half times your own.
+
+spell:Stoneskin:12:9:40:10
+effect:TIMED_INC:STONEWARD
+dice:$B+1d4
+expr:B:PLAYER_LEVEL:/ 10 + 2
+desc:Turns your skin to stone, so that the next few blows or missiles to hit
+desc: you do nothing at all.  Magic and breath are not affected.
+desc:  Lasts until used up, and can't be renewed before then.
+
+spell:Charm Monster:20:14:45:20
+effect:BOLT_AWARE:CHARM_MONSTER
+dice:$B
+expr:B:PLAYER_LEVEL:+ 0
+desc:Charms any living monster with a mind of its own, other than uniques.
+desc:  It behaves, and can break free, just like a charmed person.
 
 
 ############### DRUID ###############

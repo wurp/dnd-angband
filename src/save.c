@@ -23,6 +23,7 @@
 #include "mon-group.h"
 #include "mon-lore.h"
 #include "mon-make.h"
+#include "gen-scene.h"
 #include "monster.h"
 #include "object.h"
 #include "obj-desc.h"
@@ -1080,6 +1081,33 @@ void wr_chunks(void)
 			}
 		}
 	}
+}
+
+
+/**
+ * Write what the monsters on the current level are busy doing
+ */
+void wr_scenes(void)
+{
+	int i;
+
+	if (player->is_dead)
+		return;
+
+	for (i = 1; i < cave_monster_max(cave); i++) {
+		const struct monster *mon = cave_monster(cave, i);
+
+		if (!mon->race || mon->part.role == SCENE_NONE) continue;
+		wr_u16b(i);
+		wr_string(mon->part.scene->name);
+		wr_byte(mon->part.home.y);
+		wr_byte(mon->part.home.x);
+		wr_byte(mon->part.role);
+		wr_byte(mon->part.alarmed ? 1 : 0);
+		wr_byte(mon->part.heard ? 1 : 0);
+		wr_byte(mon->part.seen ? 1 : 0);
+	}
+	wr_u16b(0);
 }
 
 

@@ -407,6 +407,9 @@ uint8_t monster_health_attr(void)
 		/* Commanded */
 		if (mon->m_timed[MON_TMD_COMMAND]) attr = COLOUR_L_PURPLE;
 
+		/* Charmed */
+		if (mon->m_timed[MON_TMD_CHARM]) attr = COLOUR_L_PURPLE;
+
 		/* Confused */
 		if (mon->m_timed[MON_TMD_CONF]) attr = COLOUR_UMBER;
 

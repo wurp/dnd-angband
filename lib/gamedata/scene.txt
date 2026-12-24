@@ -1,0 +1,183 @@
+# File: scene.txt
+
+# Scenes are groups of monsters going about their own lives:  feasting, holding
+# a party, or asleep in camp with someone on watch.  They are too busy to pay
+# the player much attention, until something gives the player away.
+
+# To add a scene, add an entry here.  If it needs a new grouping of monsters,
+# add that to pit.txt.  Neither needs changes to the source code.
+
+# === Understanding scene.txt ===
+
+# name: scene name
+# depth: shallowest level : deepest level
+# rarity: rarity
+# monsters: group
+# guests: fewest : most
+# sentries: number
+# asleep: 0 or 1
+# alertness: alertness
+# drowsy: turns
+# centre: feature
+# objects: tval : number
+# text: message
+# sound: message
+# pose: description
+# antic: message
+# alarm: message
+
+# 'name' starts a new entry.  It is shown by debugging commands, and saved in
+# savefiles to say what monsters are doing.
+
+# 'depth' is the range of dungeon levels where the scene can be found.
+
+# 'rarity' makes a scene less common than others:  one with a rarity of 2 turns
+# up half as often as one with a rarity of 1.
+
+# 'monsters' allows the monsters in an entry in pit.txt to take part.  All of
+# those in any one scene have the same base (orcs, say) and most have the same
+# race.  Uniques, and monsters which breed, are invisible, or don't move, never
+# take part.
+# As many 'monsters' lines as are necessary may be used.
+
+# 'guests' is how many monsters are there, not counting sentries.
+
+# 'sentries' is how many more are there to keep watch.  They pace about, and
+# notice the player far sooner than guests do.  If omitted there are none.
+
+# 'asleep' is 1 if the guests are asleep, and 0 (the default) if they are awake
+# and busy.
+
+# 'alertness' is how readily those who are awake notice a player they can see.
+# See scene_member_notices() in mon-scene.c for how it is used.
+
+# 'drowsy' is about how many turns it takes each guest to fall asleep.  If
+# omitted, they keep going for as long as the player leaves them alone.
+
+# 'centre' is terrain to put in the middle of the scene, given by a code from
+# list-terrain.h.  If it is omitted the floor is left as it is.
+
+# 'objects' scatters objects of a type, using a name from object_base.txt.
+# As many 'objects' lines as are necessary may be used.
+
+# 'text' is shown when the player first sees the scene, and 'sound' when the
+# player comes within earshot without having seen it.
+
+# 'pose' describes a guest when the player looks at it, as in "unhurt, feasting".
+
+# 'antic' is something for a guest to do; it is shown after the monster's name.
+# As many 'antic' lines as are necessary may be used.
+
+# 'alarm' is what a monster does to warn the others.  It is also shown after the
+# monster's name.
+
+name:fresh kill
+depth:1:30
+rarity:1
+monsters:Wolves
+guests:3:5
+alertness:8
+drowsy:400
+objects:soft armor:1
+objects:food:1
+text:A pack is squabbling over what is left of some poor adventurer.
+sound:You hear snarling, and the crunch of bones.
+pose:feeding
+antic:worries at a bone.
+antic:snaps at its neighbour.
+antic:gulps down something red.
+alarm:looks up from its meal and howls!
+
+name:feast
+depth:2:35
+rarity:1
+monsters:Cave dwellers
+monsters:Dark dwarves
+guests:4:8
+alertness:7
+drowsy:500
+centre:CAMPFIRE
+objects:food:5
+text:A feast is in full swing around a roaring fire.
+sound:You hear raucous laughter and smell roasting meat.
+pose:feasting
+antic:tears at a haunch of meat.
+antic:belches loudly.
+antic:roars with laughter.
+antic:throws a bone at someone.
+antic:starts a filthy song, and forgets the words.
+alarm:drops its dinner and bellows a warning!
+
+name:party
+depth:3:30
+rarity:2
+monsters:Thieves
+monsters:Warriors
+guests:3:6
+alertness:6
+drowsy:300
+centre:CAMPFIRE
+objects:food:4
+objects:potion:1
+text:Someone is throwing a party down here, and the drink is flowing.
+sound:You hear singing, badly out of tune.
+pose:carousing
+antic:raises a mug to absent friends.
+antic:dances, more or less.
+antic:slurs a toast.
+antic:loses at dice and demands another throw.
+antic:tells a long story that nobody is listening to.
+alarm:shouts a slurred warning!
+
+name:sleeping camp
+depth:3:40
+rarity:1
+monsters:Cave dwellers
+monsters:Dark dwarves
+monsters:Warriors
+monsters:Archers
+guests:4:7
+sentries:1
+asleep:1
+alertness:8
+centre:CAMPFIRE
+objects:food:2
+text:A camp is laid out around a low fire.  Most of it is asleep.
+sound:You hear a chorus of snores.
+pose:sitting up
+alarm:shouts to wake the camp!
+
+name:dark rite
+depth:10:45
+rarity:2
+monsters:Believers
+monsters:Wizards
+guests:3:5
+alertness:6
+centre:CAMPFIRE
+objects:scroll:2
+text:Figures sway and chant around a fire that burns the wrong color.
+sound:You hear low chanting, in no language you know.
+pose:chanting
+antic:chants a name that hurts to hear.
+antic:casts a handful of powder on the fire.
+antic:sways with eyes closed.
+alarm:breaks off the chant and points at you!
+
+name:drinking bout
+depth:20:50
+rarity:2
+monsters:Giant
+monsters:Troll
+guests:2:4
+alertness:6
+drowsy:250
+centre:CAMPFIRE
+objects:food:4
+text:Some very large people are trying to drink each other under the table.
+sound:The floor shakes to the thump of enormous mugs.
+pose:drinking
+antic:drains a barrel in one go.
+antic:arm-wrestles a neighbour.
+antic:pounds the floor with a fist and calls for more.
+alarm:lurches upright with a roar!

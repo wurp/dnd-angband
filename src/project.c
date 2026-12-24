@@ -82,6 +82,17 @@ const char *proj_idx_to_name(int type)
  * Projection paths
  * ------------------------------------------------------------------------ */
 /**
+ * Check if there is anyone in a grid who would stop a projection
+ */
+static bool grid_stops_projection(struct chunk *c, struct loc grid, int flg)
+{
+	const struct monster *mon = square_monster(c, grid);
+
+	if (mon && (flg & PROJECT_SPARE) && monster_is_charmed(mon)) return false;
+	return square(c, grid)->mon != 0;
+}
+
+/**
  * Determine the path taken by a projection.
  *
  * The projection will always start from the grid1, and will travel
@@ -215,7 +226,7 @@ int project_path(struct chunk *c, struct loc *gp, int range, struct loc grid1,
 
 			/* Sometimes stop at non-initial monsters/players, decoys */
 			if (flg & (PROJECT_STOP)) {
-				if ((n > 0) && (square(c, loc(x, y))->mon != 0)) break;
+				if ((n > 0) && grid_stops_projection(c, loc(x, y), flg)) break;
 				if (loc_eq(loc(x, y), decoy)) break;
 			}
 
@@ -280,7 +291,7 @@ int project_path(struct chunk *c, struct loc *gp, int range, struct loc grid1,
 
 			/* Sometimes stop at non-initial monsters/players, decoys */
 			if (flg & (PROJECT_STOP)) {
-				if ((n > 0) && (square(c, loc(x, y))->mon != 0)) break;
+				if ((n > 0) && grid_stops_projection(c, loc(x, y), flg)) break;
 				if (loc_eq(loc(x, y), decoy)) break;
 			}
 
@@ -339,7 +350,7 @@ int project_path(struct chunk *c, struct loc *gp, int range, struct loc grid1,
 
 			/* Sometimes stop at non-initial monsters/players, decoys */
 			if (flg & (PROJECT_STOP)) {
-				if ((n > 0) && (square(c, loc(x, y))->mon != 0)) break;
+				if ((n > 0) && grid_stops_projection(c, loc(x, y), flg)) break;
 				if (loc_eq(loc(x, y), decoy)) break;
 			}
 
@@ -646,6 +657,9 @@ bool project(struct source origin, int rad, struct loc finish,
 		}
 	}
 
+	/* The player takes care not to hit friends */
+	if (origin.what == SRC_PLAYER) flg |= PROJECT_SPARE;
+
 	/* Default center of explosion (if any) */
 	centre = start;
 
@@ -749,6 +763,9 @@ bool project(struct source origin, int rad, struct loc finish,
 	 * some way */
 	if ((rad > 0) && (!(flg & (PROJECT_BEAM)))) {
 		int y, x;
+
+		/* There's no aiming an explosion */
+		flg &= ~(PROJECT_SPARE);
 
 		/* Pre-calculate some things for arcs. */
 		if ((flg & (PROJECT_ARC)) && (num_path_grids != 0)) {

@@ -309,6 +309,9 @@
     <ClCompile Include="src\gen-region.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\gen-scene.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="src\gen-monster.c">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -336,13 +339,22 @@
     <ClCompile Include="src\message.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\mon-ally.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="src\mon-attack.c">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\mon-blows.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\mon-charm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="src\mon-desc.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mon-follow.c">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\mon-group.c">
@@ -376,6 +388,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\mon-pursue.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mon-scene.c">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\mon-sense.c">
@@ -956,6 +971,9 @@
     <ClInclude Include="src\gen-region.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\gen-scene.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="src\generate.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -1070,13 +1088,22 @@
     <ClInclude Include="src\message.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\mon-ally.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="src\mon-attack.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\mon-blows.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\mon-charm.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="src\mon-desc.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mon-follow.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\mon-group.h">
@@ -1110,6 +1137,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\mon-pursue.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mon-scene.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\mon-sense.h">
@@ -1751,6 +1781,9 @@
       <Filter>Resource Files\gamedata</Filter>
     </Text>
     <Text Include="lib\gamedata\region.txt">
+      <Filter>Resource Files\gamedata</Filter>
+    </Text>
+    <Text Include="lib\gamedata\scene.txt">
       <Filter>Resource Files\gamedata</Filter>
     </Text>
     <Text Include="lib\gamedata\room_template.txt">

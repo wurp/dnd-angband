@@ -20,6 +20,7 @@
 #include "cave.h"
 #include "effects.h"
 #include "generate.h"
+#include "mon-charm.h"
 #include "mon-desc.h"
 #include "mon-lore.h"
 #include "mon-make.h"
@@ -1044,6 +1045,55 @@ static void project_monster_handler_MON_CRUSH(project_monster_handler_context_t 
 	}
 }
 
+/**
+ * Charm (use "dam" as the level of the charm)
+ */
+static void project_monster_charm(project_monster_handler_context_t *context)
+{
+	int power = context->dam;
+
+	context->dam = 0;
+	if (context->origin.what != SRC_PLAYER) {
+		context->skipped = true;
+		return;
+	}
+	if (context->charm && rf_has(context->mon->race->flags, RF_ANIMAL)) {
+		power += power / 2;
+	}
+
+	switch (monster_try_charm(context->mon, power)) {
+		case CHARM_UNAFFECTED:
+			context->hurt_msg = MON_MSG_UNAFFECTED;
+			break;
+		case CHARM_TOO_MANY:
+			msg("You can't hold sway over so much at once.");
+			break;
+		case CHARM_RESISTED:
+			context->hurt_msg = MON_MSG_RESIST;
+			break;
+		case CHARM_SUCCEEDED:
+			break;
+	}
+	if (context->seen) context->obvious = true;
+}
+
+/* Charm those who are more or less people */
+static void project_monster_handler_CHARM_PERSON(project_monster_handler_context_t *context)
+{
+	if (rf_has(context->mon->race->flags, RF_PERSON)) {
+		project_monster_charm(context);
+	} else {
+		context->hurt_msg = MON_MSG_UNAFFECTED;
+		context->dam = 0;
+	}
+}
+
+/* Charm anything with a living mind */
+static void project_monster_handler_CHARM_MONSTER(project_monster_handler_context_t *context)
+{
+	project_monster_charm(context);
+}
+
 static const project_monster_handler_f monster_handlers[] = {
 	#define ELEM(a) project_monster_handler_##a,
 	#include "list-elements.h"
@@ -1421,6 +1471,7 @@ void project_m(struct source origin, struct loc centre, int r, struct loc grid,
 
 	/* Obtain monster info */
 	mon = cave_monster(cave, m_idx);
+	if ((flg & PROJECT_SPARE) && monster_is_charmed(mon)) return;
 	lore = get_lore(mon->race);
 	context.mon = mon;
 	context.lore = lore;

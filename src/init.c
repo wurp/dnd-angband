@@ -4505,6 +4505,7 @@ static struct init_module arrays_module = {
 extern struct init_module z_quark_module;
 extern struct init_module generate_module;
 extern struct init_module region_module;
+extern struct init_module scene_module;
 extern struct init_module rune_module;
 extern struct init_module obj_make_module;
 extern struct init_module ignore_module;
@@ -4522,6 +4523,7 @@ static struct init_module *modules[] = {
 	&player_module,
 	&generate_module,
 	&region_module, /* Needs level profiles from generate_module. */
+	&scene_module,
 	&rune_module,
 	&obj_make_module,
 	&ignore_module,

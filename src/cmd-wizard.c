@@ -22,6 +22,7 @@
 #include "effects.h"
 #include "game-input.h"
 #include "gen-region.h"
+#include "gen-scene.h"
 #include "generate.h"
 #include "init.h"
 #include "mon-lore.h"
@@ -1489,6 +1490,65 @@ void do_cmd_wiz_jump_region(struct command *cmd)
 
 	/* As for do_cmd_wiz_jump_level() */
 	player->upkeep->energy_use = z_info->move_energy;
+}
+
+
+/**
+ * Set a scene near the player (CMD_WIZ_STAGE_SCENE).  Can take the scene,
+ * counting from one in the order of scene.txt, from the argument, "choice", of
+ * type choice in cmd.
+ *
+ * \param cmd is the command to process.
+ */
+void do_cmd_wiz_stage_scene(struct command *cmd)
+{
+	const struct scene *scene;
+	struct loc centre;
+	int choice, i, depth;
+
+	if (cmd_get_arg_choice(cmd, "choice", &choice) != CMD_OK) {
+		char s[80] = "feast";
+
+		if (!get_string("Stage which scene (? for a list)? ", s, sizeof(s)))
+			return;
+		choice = 0;
+		(void)get_int_from_string(s, &choice);
+		for (scene = scenes, i = 1; scene; scene = scene->next, i++) {
+			if (streq(s, "?")) {
+				msg("%d: %s (levels %d to %d).", i, scene->name,
+					scene->min_depth, scene->max_depth);
+			} else if (my_stristr(scene->name, s)) {
+				choice = i;
+			}
+		}
+		if (streq(s, "?")) return;
+		cmd_set_arg_choice(cmd, "choice", choice);
+	}
+
+	for (scene = scenes, i = 1; scene && i < choice; i++) {
+		scene = scene->next;
+	}
+	if (!scene || choice < 1) {
+		msg("There is no such scene.");
+		return;
+	}
+	if (player->depth == 0) {
+		msg("The townspeople would never stand for it.");
+		return;
+	}
+
+	/* Even on the wrong level, use monsters which suit the scene */
+	depth = MIN(MAX(player->depth, scene->min_depth), scene->max_depth);
+	if (!scene_stage_near(cave, scene, depth, player->grid, &centre)) {
+		msg("There is no room for that here, or nobody to take part.  Try another level.");
+		return;
+	}
+	msg("There is now a %s near you, %d %s and %d %s.", scene->name,
+		ABS(centre.y - player->grid.y),
+		centre.y < player->grid.y ? "north" : "south",
+		ABS(centre.x - player->grid.x),
+		centre.x < player->grid.x ? "west" : "east");
+	player->upkeep->update |= (PU_UPDATE_VIEW | PU_MONSTERS);
 }
 
 

@@ -334,6 +334,30 @@ bool monster_is_obvious(const struct monster *mon)
 }
 
 /**
+ * Monster is under the player's charm
+ */
+bool monster_is_charmed(const struct monster *mon)
+{
+	return mon->m_timed[MON_TMD_CHARM] > 0;
+}
+
+/**
+ * Monster has attacked the player, or been attacked by the player
+ */
+bool monster_quarrels(const struct monster *mon)
+{
+	return mflag_has(mon->mflag, MFLAG_QUARREL);
+}
+
+/**
+ * Monster is one the player knows about and has to be wary of
+ */
+bool monster_is_threat(const struct monster *mon)
+{
+	return monster_is_obvious(mon) && !monster_is_charmed(mon);
+}
+
+/**
  * Monster is currently mimicking an item
  */
 bool monster_is_mimicking(const struct monster *mon)

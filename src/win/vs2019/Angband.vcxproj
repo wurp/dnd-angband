@@ -250,6 +250,7 @@ xcopy $(MSBuildProjectDirectory)\lib\* $(OutDir)lib\ /DESY /exclude:$(MSBuildPro
     <ClCompile Include="src\gen-chunk.c" />
     <ClCompile Include="src\gen-monster.c" />
     <ClCompile Include="src\gen-region.c" />
+    <ClCompile Include="src\gen-scene.c" />
     <ClCompile Include="src\gen-room.c" />
     <ClCompile Include="src\gen-util.c" />
     <ClCompile Include="src\generate.c" />
@@ -259,9 +260,12 @@ xcopy $(MSBuildProjectDirectory)\lib\* $(OutDir)lib\ /DESY /exclude:$(MSBuildPro
     <ClCompile Include="src\load.c" />
     <ClCompile Include="src\main-win.c" />
     <ClCompile Include="src\message.c" />
+    <ClCompile Include="src\mon-ally.c" />
     <ClCompile Include="src\mon-attack.c" />
     <ClCompile Include="src\mon-blows.c" />
+    <ClCompile Include="src\mon-charm.c" />
     <ClCompile Include="src\mon-desc.c" />
+    <ClCompile Include="src\mon-follow.c" />
     <ClCompile Include="src\mon-group.c" />
     <ClCompile Include="src\mon-grudge.c" />
     <ClCompile Include="src\mon-init.c" />
@@ -273,6 +277,7 @@ xcopy $(MSBuildProjectDirectory)\lib\* $(OutDir)lib\ /DESY /exclude:$(MSBuildPro
     <ClCompile Include="src\mon-path.c" />
     <ClCompile Include="src\mon-predicate.c" />
     <ClCompile Include="src\mon-pursue.c" />
+    <ClCompile Include="src\mon-scene.c" />
     <ClCompile Include="src\mon-sense.c" />
     <ClCompile Include="src\mon-spell.c" />
     <ClCompile Include="src\mon-summon.c" />
@@ -467,6 +472,7 @@ xcopy $(MSBuildProjectDirectory)\lib\* $(OutDir)lib\ /DESY /exclude:$(MSBuildPro
     <ClInclude Include="src\game-input.h" />
     <ClInclude Include="src\game-world.h" />
     <ClInclude Include="src\gen-region.h" />
+    <ClInclude Include="src\gen-scene.h" />
     <ClInclude Include="src\generate.h" />
     <ClInclude Include="src\grafmode.h" />
     <ClInclude Include="src\guid.h" />
@@ -505,9 +511,12 @@ xcopy $(MSBuildProjectDirectory)\lib\* $(OutDir)lib\ /DESY /exclude:$(MSBuildPro
     <ClInclude Include="src\list-tvals.h" />
     <ClInclude Include="src\list-ui-entry-renderers.h" />
     <ClInclude Include="src\message.h" />
+    <ClInclude Include="src\mon-ally.h" />
     <ClInclude Include="src\mon-attack.h" />
     <ClInclude Include="src\mon-blows.h" />
+    <ClInclude Include="src\mon-charm.h" />
     <ClInclude Include="src\mon-desc.h" />
+    <ClInclude Include="src\mon-follow.h" />
     <ClInclude Include="src\mon-group.h" />
     <ClInclude Include="src\mon-grudge.h" />
     <ClInclude Include="src\mon-init.h" />
@@ -519,6 +528,7 @@ xcopy $(MSBuildProjectDirectory)\lib\* $(OutDir)lib\ /DESY /exclude:$(MSBuildPro
     <ClInclude Include="src\mon-path.h" />
     <ClInclude Include="src\mon-predicate.h" />
     <ClInclude Include="src\mon-pursue.h" />
+    <ClInclude Include="src\mon-scene.h" />
     <ClInclude Include="src\mon-sense.h" />
     <ClInclude Include="src\mon-spell.h" />
     <ClInclude Include="src\mon-summon.h" />
@@ -738,6 +748,7 @@ xcopy $(MSBuildProjectDirectory)\lib\* $(OutDir)lib\ /DESY /exclude:$(MSBuildPro
     <Text Include="lib\gamedata\quest.txt" />
     <Text Include="lib\gamedata\realm.txt" />
     <Text Include="lib\gamedata\region.txt" />
+    <Text Include="lib\gamedata\scene.txt" />
     <Text Include="lib\gamedata\room_template.txt" />
     <Text Include="lib\gamedata\shape.txt" />
     <Text Include="lib\gamedata\slay.txt" />

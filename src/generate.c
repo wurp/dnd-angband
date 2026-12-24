@@ -34,9 +34,11 @@
 #include "game-input.h"
 #include "game-world.h"
 #include "gen-region.h"
+#include "gen-scene.h"
 #include "generate.h"
 #include "init.h"
 #include "mon-grudge.h"
+#include "mon-follow.h"
 #include "mon-make.h"
 #include "mon-move.h"
 #include "mon-spell.h"
@@ -1198,6 +1200,7 @@ static struct chunk *cave_generate(struct player *p, int height, int width)
 		}
 
 		region_strew_terrain(dun->region, chunk);
+		if (!dun->quest) scene_populate_level(chunk, p->grid);
 
 		/* Ensure quest monsters */
 		if (dun->quest) {
@@ -1427,6 +1430,9 @@ void prepare_next_level(struct player *p)
 	/* Deal with any existing current level */
 	if (character_dungeon) {
 		assert (p->cave);
+
+		/* Charmed monsters stay with the player */
+		followers_gather(p);
 
 		/*
 		 * Mark the dungeon as being unready (to avoid artifact loss,
@@ -1670,6 +1676,8 @@ void prepare_next_level(struct player *p)
 	 */
 	p->noise_grid.x = 0;
 	p->noise_grid.y = 0;
+
+	followers_arrive(p);
 
 	/* The dungeon is ready */
 	character_dungeon = true;

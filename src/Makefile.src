@@ -189,6 +189,7 @@ ANGFILES0 = \
 	gen-chunk.o \
 	gen-monster.o \
 	gen-region.o \
+	gen-scene.o \
 	gen-room.o \
 	gen-util.o \
 	grafmode.o \
@@ -196,9 +197,12 @@ ANGFILES0 = \
 	init.o \
 	load.o \
 	message.o \
+	mon-ally.o \
 	mon-attack.o \
 	mon-blows.o \
+	mon-charm.o \
 	mon-desc.o \
+	mon-follow.o \
 	mon-group.o \
 	mon-grudge.o \
 	mon-init.o \
@@ -210,6 +214,7 @@ ANGFILES0 = \
 	mon-path.o \
 	mon-predicate.o \
 	mon-pursue.o \
+	mon-scene.o \
 	mon-sense.o \
 	mon-spell.o \
 	mon-summon.o \

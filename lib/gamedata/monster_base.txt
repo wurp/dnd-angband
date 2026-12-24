@@ -179,7 +179,7 @@ desc:Golem
 name:humanoid
 glyph:h
 pain:1
-flags:OPEN_DOOR | BASH_DOOR | SPIRIT | CLEAR_WEB
+flags:PERSON | OPEN_DOOR | BASH_DOOR | SPIRIT | CLEAR_WEB
 desc:Hobbit/Elf/Dwarf
 
 # Weird legendary stuff, mostly without spells, sometimes with breath
@@ -236,7 +236,7 @@ desc:Killer Beetle
 name:kobold
 glyph:k
 pain:1
-flags:EVIL
+flags:PERSON | EVIL
 flags:OPEN_DOOR | BASH_DOOR | SPIRIT | CLEAR_WEB
 flags:IM_POIS
 desc:Kobold
@@ -331,14 +331,14 @@ desc:Ogre
 name:orc
 glyph:o
 pain:1
-flags:MALE | ORC | EVIL | SPIRIT
+flags:PERSON | MALE | ORC | EVIL | SPIRIT
 flags:OPEN_DOOR | BASH_DOOR | CLEAR_WEB
 desc:Orc
 
 name:person
 glyph:p
 pain:1
-flags:BASH_DOOR | SPIRIT | CLEAR_WEB
+flags:PERSON | BASH_DOOR | SPIRIT | CLEAR_WEB
 desc:Person/Human
 
 # A grab-bag of four-legged things with no real defining quality
@@ -405,7 +405,7 @@ desc:Spider/Scorpion/Tick
 name:townsfolk
 glyph:t
 pain:4
-flags:SPIRIT | CLEAR_WEB
+flags:PERSON | SPIRIT | CLEAR_WEB
 desc:Townsfolk
 
 # High hitpoints and armor class
@@ -476,7 +476,7 @@ desc:Xorn/Xaren
 name:yeek
 glyph:y
 pain:1
-flags:ANIMAL | SPIRIT
+flags:PERSON | ANIMAL | SPIRIT
 flags:OPEN_DOOR | BASH_DOOR | CLEAR_WEB
 flags:IM_ACID
 desc:Yeek
