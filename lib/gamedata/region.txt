@@ -85,3 +85,21 @@ objects:amulet:2
 objects:rod:2
 objects:chest:3
 terrain:PASS_RUBBLE:25:10
+
+name:flooded caves
+text:Cold water drips and pools in the dark.  Something ripples it, not far off.
+depth:28:31:6
+profile:flooded caves
+monsters:Water creatures:20
+monsters:Serpents:14
+monsters:Reptiles:4
+monsters:Cave dwellers:0
+monsters:Wolves:0
+objects:potion:2
+objects:ring:2
+objects:amulet:2
+objects:staff:2
+objects:wand:2
+objects:chest:4
+terrain:WATER:45:120
+terrain:PASS_RUBBLE:5:6
