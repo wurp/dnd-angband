@@ -138,6 +138,7 @@ static const struct command_info game_cmds[] =
 	{ CMD_WIZ_CREATE_ALL_OBJ_FROM_TVAL, "create all objects of a tval", do_cmd_wiz_create_all_obj_from_tval, false, false, 0 },
 	{ CMD_WIZ_CREATE_ARTIFACT, "create artifact", do_cmd_wiz_create_artifact, false, false, 0 },
 	{ CMD_WIZ_CREATE_OBJ, "create object", do_cmd_wiz_create_obj, false, false, 0 },
+	{ CMD_WIZ_CREATE_TERRAIN, "create terrain", do_cmd_wiz_create_terrain, false, false, 0 },
 	{ CMD_WIZ_CREATE_TRAP, "create trap", do_cmd_wiz_create_trap, false, false, 0 },
 	{ CMD_WIZ_CURE_ALL, "cure everything", do_cmd_wiz_cure_all, false, false, 0 },
 	{ CMD_WIZ_CURSE_ITEM, "change a curse on an item", do_cmd_wiz_curse_item, false, false, 0 },

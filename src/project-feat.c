@@ -258,7 +258,7 @@ static void project_feature_handler_MAKE_DOOR(project_feature_handler_context_t 
 	if (square_monster(cave, grid) || square_isplayer(cave, grid)) return;
 
 	/* Require a floor grid */
-	if (!square_isfloor(cave, grid)) return;
+	if (!square_isbarefloor(cave, grid)) return;
 
 	/* Push objects off the grid */
 	if (square_object(cave, grid))
@@ -328,7 +328,7 @@ static void project_feature_handler_FIRE(project_feature_handler_context_t *cont
 
 	/* Can create lava if extremely powerful. */
 	if ((context->dam > randint1(1800) + 600) &&
-		square_isfloor(cave, context->grid)) {
+		square_isbarefloor(cave, context->grid)) {
 		/* Forget the floor, make lava. */
 		square_unmark(cave, context->grid);
 		square_set_feat(cave, context->grid, FEAT_LAVA);
@@ -522,7 +522,7 @@ static void project_feature_handler_PLASMA(project_feature_handler_context_t *co
 
 	/* Can create lava if extremely powerful. */
 	if ((context->dam > randint1(1800) + 600) &&
-		square_isfloor(cave, context->grid)) {
+		square_isbarefloor(cave, context->grid)) {
 		/* Forget the floor, make lava. */
 		square_unmark(cave, context->grid);
 		square_set_feat(cave, context->grid, FEAT_LAVA);

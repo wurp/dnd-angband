@@ -353,3 +353,13 @@ desc:Ends LOS, stops missiles, bolts, and beams, and reduces the radius of ball
 desc: spells.  May dissolve or be tunnelled to normal floor, and can be walked
 desc: through by the player and monsters.
 
+code:WATER
+name:water
+graphics:~:B
+priority:6
+flags:LOS | PROJECT | PASSABLE | FLOOR | OBJECT | EASY | TORCH | NO_SCENT
+flags:WATERY
+look-prefix:some
+look-in-preposition:in
+desc:Cold, ankle-deep water.  Anything can wade through it, and items can lie in
+desc: it, but it is no place for a trap and it washes away your scent.

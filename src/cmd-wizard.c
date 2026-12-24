@@ -904,6 +904,69 @@ void do_cmd_wiz_create_obj(struct command *cmd)
 
 
 /**
+ * Create a patch of terrain around the player (CMD_WIZ_CREATE_TERRAIN).  Can
+ * take the feature to create from the argument, "index", of type number in
+ * cmd.  An index of FEAT_NONE creates webs, which are traps rather than
+ * terrain but are just as useful for trying out what fire does.
+ */
+void do_cmd_wiz_create_terrain(struct command *cmd)
+{
+	const int rad = 2;
+	struct loc grid;
+	int feat;
+
+	if (cmd_get_arg_number(cmd, "index", &feat) != CMD_OK) {
+		char s[80] = "water";
+
+		if (!get_string("Create which terrain (or web)? ", s, sizeof(s)))
+			return;
+		if (my_stricmp(s, "web") == 0) {
+			feat = FEAT_NONE;
+		} else if (!get_int_from_string(s, &feat)) {
+			feat = FEAT_MAX;
+			for (int i = FEAT_NONE + 1; i < FEAT_MAX; i++) {
+				if (my_stricmp(s, f_info[i].name) == 0) {
+					feat = i;
+					break;
+				}
+			}
+		}
+		cmd_set_arg_number(cmd, "index", feat);
+	}
+
+	if (feat < FEAT_NONE || feat >= FEAT_MAX || feat_is_shop(feat)) {
+		msg("Terrain not found.");
+		return;
+	}
+	if (player->depth == 0) {
+		msg("You can't change the terrain in the town!");
+		return;
+	}
+
+	for (grid.y = player->grid.y - rad; grid.y <= player->grid.y + rad;
+			grid.y++) {
+		for (grid.x = player->grid.x - rad;
+				grid.x <= player->grid.x + rad; grid.x++) {
+			if (!square_in_bounds_fully(cave, grid)
+					|| distance(grid, player->grid) > rad
+					|| !square_isfloor(cave, grid)) continue;
+			if (feat == FEAT_NONE) {
+				if (square_iswebbable(cave, grid))
+					square_add_web(cave, grid);
+				continue;
+			}
+			if (!feat_is_passable(feat) && square_isoccupied(cave, grid))
+				continue;
+			square_set_feat(cave, grid, feat);
+			if (square_object(cave, grid) && !feat_is_object_holding(feat))
+				push_object(grid);
+		}
+	}
+	player->upkeep->update |= (PU_UPDATE_VIEW | PU_MONSTERS);
+}
+
+
+/**
  * Create a trap at the player's position (CMD_WIZ_CREATE_TRAP).  Can take
  * the type of trap to generate from the argument, "index", of type number
  * in cmd.

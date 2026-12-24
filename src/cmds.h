@@ -98,6 +98,7 @@ void do_cmd_wiz_create_all_obj(struct command *cmd);
 void do_cmd_wiz_create_all_obj_from_tval(struct command *cmd);
 void do_cmd_wiz_create_artifact(struct command *cmd);
 void do_cmd_wiz_create_obj(struct command *cmd);
+void do_cmd_wiz_create_terrain(struct command *cmd);
 void do_cmd_wiz_create_trap(struct command *cmd);
 void do_cmd_wiz_cure_all(struct command *cmd);
 void do_cmd_wiz_curse_item(struct command *cmd);

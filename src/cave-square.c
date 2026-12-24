@@ -166,6 +166,14 @@ bool feat_is_fiery(int feat)
 }
 
 /**
+ * True if the feature is covered in water.
+ */
+bool feat_is_watery(int feat)
+{
+	return tf_has(f_info[feat].flags, TF_WATERY);
+}
+
+/**
  * True if the feature doesn't carry monster flow information.
  */
 bool feat_is_no_flow(int feat)
@@ -211,6 +219,18 @@ bool feat_is_smooth(int feat)
 bool square_isfloor(struct chunk *c, struct loc grid)
 {
 	return feat_is_floor(square(c, grid)->feat);
+}
+
+/**
+ * True if the square is bare floor, with nothing (like water) covering it.
+ *
+ * Creatures and objects only need a floor; use this for things that need the
+ * ground itself, such as runes and stairs, and for floor that isn't worth
+ * remembering.
+ */
+bool square_isbarefloor(struct chunk *c, struct loc grid)
+{
+	return square_isfloor(c, grid) && !square_iswatery(c, grid);
 }
 
 /**
@@ -642,7 +662,7 @@ bool square_isdiggable(struct chunk *c, struct loc grid) {
  */
 bool square_iswebbable(struct chunk *c, struct loc grid) {
 	if (square_trap(c, grid)) return false;
-	return square_isfloor(c, grid);
+	return square_isbarefloor(c, grid);
 }
 
 /**
@@ -713,6 +733,14 @@ bool square_isbright(struct chunk *c, struct loc grid) {
 bool square_isfiery(struct chunk *c, struct loc grid) {
 	assert(square_in_bounds(c, grid));
 	return feat_is_fiery(square(c, grid)->feat);
+}
+
+/**
+ * True if the cave square is covered in water.
+ */
+bool square_iswatery(struct chunk *c, struct loc grid) {
+	assert(square_in_bounds(c, grid));
+	return feat_is_watery(square(c, grid)->feat);
 }
 
 /**

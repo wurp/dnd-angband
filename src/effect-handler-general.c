@@ -1231,7 +1231,7 @@ bool effect_handler_MAP_AREA(effect_handler_context_t *context)
 				if (!square_in_bounds_fully(cave, grid)) continue;
 
 				/* Memorize normal features */
-				if (!square_isfloor(cave, grid))
+				if (!square_isbarefloor(cave, grid))
 					square_memorize(cave, grid);
 
 				/* Memorize known walls */
@@ -2042,7 +2042,7 @@ bool effect_handler_CREATE_STAIRS(effect_handler_context_t *context)
 	context->ident = true;
 
 	/* Only allow stairs to be created on empty floor */
-	if (!square_isfloor(cave, player->grid)) {
+	if (!square_isbarefloor(cave, player->grid)) {
 		msg("There is no empty floor here.");
 		return false;
 	}
