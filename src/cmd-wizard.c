@@ -21,6 +21,7 @@
 #include "cmds.h"
 #include "effects.h"
 #include "game-input.h"
+#include "gen-region.h"
 #include "generate.h"
 #include "init.h"
 #include "mon-lore.h"
@@ -1444,6 +1445,49 @@ void do_cmd_wiz_jump_level(struct command *cmd)
 	 * or the change level request will not be processed until after
 	 * performing another action that takes energy.
 	 */
+	player->upkeep->energy_use = z_info->move_energy;
+}
+
+
+/**
+ * Jump to the first level of a region (CMD_WIZ_JUMP_REGION).  Can take the
+ * region to jump to, counting from one in the order of region.txt, from the
+ * argument, "choice", of type choice in cmd.
+ *
+ * \param cmd is the command to process.
+ */
+void do_cmd_wiz_jump_region(struct command *cmd)
+{
+	const struct dungeon_region *region;
+	int choice, i;
+
+	if (cmd_get_arg_choice(cmd, "choice", &choice) != CMD_OK) {
+		char prompt[80] = "Region (";
+		char s[80] = "1";
+
+		for (region = regions, i = 1; region; region = region->next, i++) {
+			my_strcat(prompt, format("%s%d %s", i > 1 ? ", " : "", i,
+				region->name), sizeof(prompt));
+		}
+		my_strcat(prompt, "): ", sizeof(prompt));
+		if (!get_string(prompt, s, sizeof(s))) return;
+		if (!get_int_from_string(s, &choice)) return;
+		cmd_set_arg_choice(cmd, "choice", choice);
+	}
+
+	for (region = regions, i = 1; region && i < choice; i++) {
+		region = region->next;
+	}
+	if (!region || choice < 1) {
+		msg("There is no such region.");
+		return;
+	}
+
+	msg("The %s run from dungeon level %d to %d.", region->name,
+		region_first_level(region), region_last_level(region));
+	dungeon_change_level(player, region_first_level(region));
+
+	/* As for do_cmd_wiz_jump_level() */
 	player->upkeep->energy_use = z_info->move_energy;
 }
 

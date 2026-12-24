@@ -44,7 +44,7 @@ static int select_current_level;
  * \param name the pit profile name
  * \return the pit profile
  */
-static struct pit_profile *lookup_pit_profile(const char *name)
+struct pit_profile *lookup_pit_profile(const char *name)
 {
 	struct pit_profile *profile;
 

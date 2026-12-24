@@ -384,6 +384,11 @@ room:3
 alloc:8:35
 mon-base:xorn
 
+name:Wolves
+room:3
+alloc:4:20
+mon-base:canine
+
 name:Elemental creatures
 room:3
 alloc:1:40

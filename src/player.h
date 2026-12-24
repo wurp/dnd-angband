@@ -494,6 +494,8 @@ struct player_upkeep {
 	bool create_down_stair;		/**< Create down stair on next level */
 	bool light_level;		/**< Level is to be lit on creation */
 	bool arena_level;		/**< Current level is an arena */
+	const struct dungeon_region *region;	/**< Region the player was last
+						told they are in */
 
 	int resting;			/**< Resting counter */
 

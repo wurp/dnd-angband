@@ -191,6 +191,7 @@ add_library(OurCoreLib OBJECT
         src/gen-cave.c
         src/gen-chunk.c
         src/gen-monster.c
+        src/gen-region.c
         src/gen-room.c
         src/gen-util.c
         src/generate.c
@@ -862,6 +863,7 @@ set(ANGBAND_TEST_CASE_SOURCES
     effects/terrain.c
     game/basic.c
     game/mage.c
+    game/region.c
     game/status.c
     message/message.c
     monster/attack.c
@@ -907,6 +909,7 @@ set(ANGBAND_TEST_CASE_SOURCES
     parse/r-info.c
     parse/readstore.c
     parse/realm.c
+    parse/region.c
     parse/shape.c
     parse/slay.c
     parse/ui_knowledge.c
