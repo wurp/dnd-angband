@@ -433,10 +433,10 @@ static int test_ready_to_activate(void *state) {
 	require(!obj_is_ready_to_activate(obj));
 
 	/* Only single use tools stack */
-	eq(object_similar(make(TV_TOOL, "Bag of Holding", 1),
-		make(TV_TOOL, "Bag of Holding", 1), OSTACK_PACK), false);
-	eq(object_similar(make(TV_TOOL, "Card of Fate", 1),
-		make(TV_TOOL, "Card of Fate", 1), OSTACK_PACK), true);
+	eq(object_similar(carry(TV_TOOL, "Wax Effigy", 1),
+		carry(TV_TOOL, "Wax Effigy", 1), OSTACK_PACK), false);
+	eq(object_similar(carry(TV_TOOL, "Card of Fate", 1),
+		carry(TV_TOOL, "Card of Fate", 1), OSTACK_PACK), true);
 	ok;
 }
 
