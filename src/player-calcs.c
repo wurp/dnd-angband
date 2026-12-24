@@ -24,6 +24,7 @@
 #include "game-input.h"
 #include "game-world.h"
 #include "init.h"
+#include "magic-jar.h"
 #include "mon-msg.h"
 #include "mon-util.h"
 #include "obj-curse.h"
@@ -2326,6 +2327,9 @@ void calc_bonuses(struct player *p, struct player_state *state, bool known_only,
 
 	/* Movement speed */
 	state->num_moves = extra_moves;
+
+	/* Someone else's body */
+	jar_calc_state(p, state);
 
 	return;
 }

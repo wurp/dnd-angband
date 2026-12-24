@@ -202,6 +202,7 @@ add_library(OurCoreLib OBJECT
         src/guid.c
         src/init.c
         src/load.c
+        src/magic-jar.c
         src/message.c
         src/mon-ally.c
         src/mon-attack.c
@@ -278,6 +279,7 @@ add_library(OurCoreLib OBJECT
         src/telekinesis.c
         src/terrain-react.c
         src/trap.c
+        src/true-name.c
         src/ui-birth.c
         src/ui-command.c
         src/ui-context.c
@@ -875,6 +877,7 @@ set(ANGBAND_TEST_CASE_SOURCES
     effects/earthquake.c
     effects/info.c
     effects/item.c
+    effects/names-vessels.c
     effects/terrain.c
     game/basic.c
     game/mage.c

@@ -530,6 +530,7 @@ int rd_monster_memory(void)
 		struct monster_race *race = &r_info[i];
 		race->max_num = 100;
 		race->grudge = 0;
+		race->true_name = 0;
 		if (rf_has(race->flags, RF_UNIQUE))
 			race->max_num = 1;
 	}
@@ -1360,6 +1361,51 @@ int rd_stash(void)
 		}
 		obj->known = known_obj;
 		stash_add(player, obj);
+	}
+
+	return 0;
+}
+
+/**
+ * Read whose body the player is in, if not their own
+ */
+int rd_magic_jar(void)
+{
+	struct player_jar *jar = &player->jar;
+	char buf[128];
+	uint8_t y, x, disguised;
+
+	rd_string(buf, sizeof(buf));
+	jar->host = buf[0] ? lookup_monster(buf) : NULL;
+	rd_s16b(&jar->hp);
+	rd_s16b(&jar->maxhp);
+	rd_byte(&y);
+	rd_byte(&x);
+	jar->grid = loc(x, y);
+	rd_byte(&disguised);
+	jar->disguised = disguised != 0;
+
+	/* That monster may no longer exist */
+	if (buf[0] && !jar->host) player->shape = lookup_player_shape("normal");
+
+	return 0;
+}
+
+/**
+ * Read whose true names the player has learnt
+ */
+int rd_true_names(void)
+{
+	char buf[128];
+
+	rd_string(buf, sizeof(buf));
+	while (!streq(buf, "No more names")) {
+		struct monster_race *race = lookup_monster(buf);
+		uint8_t true_name;
+
+		rd_byte(&true_name);
+		if (race) race->true_name = true_name;
+		rd_string(buf, sizeof(buf));
 	}
 
 	return 0;

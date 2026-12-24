@@ -27,6 +27,7 @@
 #include "grafmode.h"
 #include "hint.h"
 #include "init.h"
+#include "magic-jar.h"
 #include "mon-lore.h"
 #include "mon-predicate.h"
 #include "mon-util.h"
@@ -1322,12 +1323,27 @@ static size_t prt_unignore(int row, int col)
 }
 
 /**
+ * Print the health of a borrowed body
+ */
+static size_t prt_borrowed_body(int row, int col)
+{
+	const struct player_jar *jar = &player->jar;
+	char buf[30];
+
+	if (!player_is_possessing(player)) return 0;
+	strnfmt(buf, sizeof(buf), "Body %d/%d ", jar->hp, jar->maxhp);
+	c_put_str(jar->hp < jar->maxhp / 3 ? COLOUR_RED : COLOUR_L_GREEN, buf,
+		row, col);
+	return strlen(buf);
+}
+
+/**
  * Descriptive typedef for status handlers
  */
 typedef size_t status_f(int row, int col);
 
 static status_f *status_handlers[] =
-{ prt_level_feeling, prt_region, prt_light, prt_moves, prt_unignore, prt_recall,
+{ prt_borrowed_body, prt_level_feeling, prt_region, prt_light, prt_moves, prt_unignore, prt_recall,
   prt_descent, prt_state, prt_study, prt_tmd, prt_dtrap, prt_terrain };
 
 

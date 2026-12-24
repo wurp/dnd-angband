@@ -23,6 +23,7 @@
 #include "game-world.h"
 #include "generate.h"
 #include "init.h"
+#include "magic-jar.h"
 #include "mon-predicate.h"
 #include "obj-chest.h"
 #include "obj-gear.h"
@@ -226,6 +227,10 @@ void take_hit(struct player *p, int dam, const char *kb_str)
 
 	/* Disturb */
 	disturb(p);
+
+	/* A borrowed body suffers instead */
+	dam = jar_absorb_damage(p, dam);
+	if (dam <= 0) return;
 
 	/* Hurt the player */
 	p->chp -= dam;
@@ -1074,6 +1079,12 @@ bool player_get_resume_normal_shape(struct player *p, struct command *cmd)
  */
 void player_resume_normal_shape(struct player *p)
 {
+	if (player_is_possessing(p)) {
+		msg("You return to your own body.");
+		jar_return(p);
+		return;
+	}
+
 	p->shape = lookup_player_shape("normal");
 	msg("You resume your usual shape.");
 

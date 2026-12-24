@@ -456,6 +456,8 @@ struct monster_race {
 	int cur_num;			/**< Current monster population */
 	uint8_t grudge;			/**< Times the player has driven off
 						this (unique) monster */
+	uint8_t true_name;		/**< Whether the player knows its true
+						name (see true-name.h) */
 
 	struct monster_altmsg *spell_msgs;
 					/**< Linked list of alternate messages

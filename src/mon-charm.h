@@ -32,6 +32,7 @@ int charm_capacity(const struct player *p);
 int charm_load(struct chunk *c);
 int charm_chance(const struct monster *mon, int power);
 int charm_break_chance(const struct monster *mon, const struct player *p);
+bool monster_is_charmable(const struct monster *mon);
 enum charm_result monster_try_charm(struct monster *mon, int power);
 void monster_break_charm(struct monster *mon);
 void monster_strain_charm(struct monster *mon);
