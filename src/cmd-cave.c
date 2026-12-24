@@ -1048,6 +1048,44 @@ void do_cmd_steal(struct command *cmd)
 }
 
 /**
+ * Move the player to an adjacent grid, swapping places with anyone there
+ */
+static void move_player_to(struct loc grid)
+{
+	monster_swap(player->grid, grid);
+	player_handle_post_move(player, true, false);
+	cmdq_push(CMD_AUTOPICKUP);
+	/*
+	 * The autopickup is a side effect of the move: whatever command
+	 * triggered the move will be the target for CMD_REPEAT rather than
+	 * repeating the autopickup, and the autopickup won't trigger bloodlust.
+	 */
+	cmdq_peek()->background_command = 2;
+}
+
+/**
+ * Change places with a charmed monster, if there's nothing to prevent it
+ */
+static void move_player_past_ally(struct monster *mon)
+{
+	if (!square_ispassable(cave, mon->grid) ||
+			square_isdamaging(cave, mon->grid) ||
+			square_isdisarmabletrap(cave, mon->grid) ||
+			rf_has(mon->race->flags, RF_NEVER_MOVE) ||
+			mon->m_timed[MON_TMD_HOLD]) {
+		char m_name[80];
+
+		monster_desc(m_name, sizeof(m_name), mon, MDESC_STANDARD);
+		msg("%s is in your way.", m_name);
+		disturb(player);
+		player->upkeep->energy_use = 0;
+		return;
+	}
+
+	move_player_to(mon->grid);
+}
+
+/**
  * Move player in the given direction.
  *
  * This routine should only be called when energy has been expended.
@@ -1073,6 +1111,8 @@ void move_player(int dir, bool disarm)
 
 			/* Camouflaged monster wakes up and becomes aware */
 			monster_wake(mon, false, 100);
+		} else if (monster_is_charmed(mon)) {
+			move_player_past_ally(mon);
 		} else {
 			py_attack(player, grid);
 		}
@@ -1180,18 +1220,7 @@ void move_player(int dir, bool disarm)
 		}
 
 		if (step) {
-			/* Move player */
-			monster_swap(player->grid, grid);
-			player_handle_post_move(player, true, false);
-			cmdq_push(CMD_AUTOPICKUP);
-			/*
-			 * The autopickup is a side effect of the move:
-			 * whatever command triggered the move will be the
-			 * target for CMD_REPEAT rather than repeating the
-			 * autopickup, and the autopickup won't trigger
-			 * bloodlust.
-			 */
-			cmdq_peek()->background_command = 2;
+			move_player_to(grid);
 		} else {
 			/* No move made so no energy spent. */
 			player->upkeep->energy_use = 0;
@@ -1208,6 +1237,9 @@ static bool do_cmd_walk_test(struct player *p, struct loc grid)
 {
 	int m_idx = square(cave, grid)->mon;
 	struct monster *mon = cave_monster(cave, m_idx);
+
+	/* Allow swapping places with friends */
+	if (m_idx > 0 && monster_is_charmed(mon)) return true;
 
 	/* Allow attack on obvious monsters if unafraid */
 	if (m_idx > 0 && monster_is_obvious(mon)) {

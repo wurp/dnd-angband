@@ -39,6 +39,8 @@ void update_smart_learn(struct monster *mon, struct player *p, int flag,
 bool find_any_nearby_injured_kin(struct chunk *c, const struct monster *mon);
 struct monster *choose_nearby_injured_kin(struct chunk *c, const struct monster *mon);
 void monster_death(struct monster *mon, struct player *p, bool stats);
+void player_gain_kill_exp(struct player *p, const struct monster_race *race,
+		int share);
 bool mon_take_nonplayer_hit(int dam, struct monster *t_mon,
 							enum mon_messages hurt_msg,
 							enum mon_messages die_msg);

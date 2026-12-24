@@ -101,7 +101,8 @@ Movement Commands
 
 Moving (arrow keys, number keys) or (arrow keys, number keys, 'yuhjklbn')
   This causes you to move one step in a given direction. If the square you
-  wish to move into is occupied by a monster, you will attack it. If the
+  wish to move into is occupied by a monster, you will attack it, unless it is
+  charmed, in which case you will change places with it. If the
   square is occupied by a door, you will attempt to open it. If the square
   is occupied by a trap, you will attempt to disarm it unless you are
   immune to traps:  in that case, you simply move there without harm. Preceding

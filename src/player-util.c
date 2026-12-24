@@ -177,6 +177,27 @@ int player_apply_damage_reduction(struct player *p, int dam)
 	return (dam < 0) ? 0 : dam;
 }
 
+/**
+ * Check if the player's stone skin turns a blow or missile, using up some of it
+ *
+ * \param p is the player of interest.
+ * \param attacker is the name of what is hitting the player.
+ * \return true if the attack has no effect.
+ */
+bool player_turns_blow(struct player *p, const char *attacker)
+{
+	if (!p->timed[TMD_STONEWARD]) return false;
+
+	if (p->timed[TMD_STONEWARD] > 1) {
+		msg("%s can't pierce your stone skin (%d left).", attacker,
+			p->timed[TMD_STONEWARD] - 1);
+	} else {
+		msg("%s can't pierce your stone skin.", attacker);
+	}
+	player_dec_timed(p, TMD_STONEWARD, 1, false, true);
+	return true;
+}
+
 
 /**
  * Decreases players hit points and sets death flag if necessary
@@ -1713,7 +1734,8 @@ void search(struct player *p)
 }
 
 /**
- * Test if there are any monsters the player knows about in the field of view.
+ * Test if there are any monsters the player has to be wary of in the field of
+ * view.
  */
 bool player_has_monster_in_view(const struct player *p)
 {
@@ -1722,7 +1744,7 @@ bool player_has_monster_in_view(const struct player *p)
 	for (i = 1; i < n; ++i) {
 		const struct monster *mon = cave_monster(cave, i);
 
-		if (monster_is_obvious(mon) && monster_is_in_view(mon)) {
+		if (monster_is_threat(mon) && monster_is_in_view(mon)) {
 			return true;
 		}
 	}

@@ -22,6 +22,7 @@
 #include "game-input.h"
 #include "init.h"
 #include "mon-desc.h"
+#include "mon-predicate.h"
 #include "mon-util.h"
 #include "monster.h"
 #include "obj-ignore.h"
@@ -84,6 +85,7 @@ void look_mon_desc(char *buf, size_t max, int m_idx)
 	}
 
 	/* Effect status */
+	if (monster_is_charmed(mon)) my_strcat(buf, ", charmed", max);
 	if (mon->m_timed[MON_TMD_SLEEP]) my_strcat(buf, ", asleep", max);
 	if (mon->m_timed[MON_TMD_HOLD]) my_strcat(buf, ", held", max);
 	if (mon->m_timed[MON_TMD_DISEN]) my_strcat(buf, ", disenchanted", max);
@@ -105,12 +107,12 @@ void look_mon_desc(char *buf, size_t max, int m_idx)
  * The player can target any location, or any "target-able" monster.
  *
  * Currently, a monster is "target_able" if it is visible, and if
- * the player can hit it with a projection, and the player is not
- * hallucinating.  This allows use of "use closest target" macros.
+ * the player can hit it with a projection, it isn't a friend, and the player is
+ * not hallucinating.  This allows use of "use closest target" macros.
  */
 bool target_able(struct monster *m)
 {
-	return m && m->race && monster_is_obvious(m) &&
+	return m && m->race && monster_is_threat(m) &&
 		projectable(cave, player->grid, m->grid, PROJECT_NONE) &&
 		!player->timed[TMD_IMAGE];
 }

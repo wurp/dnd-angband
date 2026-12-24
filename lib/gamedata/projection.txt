@@ -696,3 +696,19 @@ blind-desc:something
 obvious:1
 color:White
 
+
+code:CHARM_PERSON
+type:monster
+desc:attempts to charm people and other humanoids
+blind-desc:something
+obvious:0
+wake:1
+color:Light Pink
+
+code:CHARM_MONSTER
+type:monster
+desc:attempts to charm living monsters
+blind-desc:something
+obvious:0
+wake:1
+color:Light Pink

@@ -756,6 +756,16 @@ static int project_player_handler_MON_CRUSH(project_player_handler_context_t *co
 	return 0;
 }
 
+static int project_player_handler_CHARM_PERSON(project_player_handler_context_t *context)
+{
+	return 0;
+}
+
+static int project_player_handler_CHARM_MONSTER(project_player_handler_context_t *context)
+{
+	return 0;
+}
+
 static const project_player_handler_f player_handlers[] = {
 	#define ELEM(a) project_player_handler_##a,
 	#include "list-elements.h"
@@ -880,6 +890,12 @@ bool project_p(struct source origin, struct loc centre, int r, struct loc grid,
 			my_strcpy(killer, "a bug", sizeof(killer));
 			break;
 		}
+	}
+
+	/* Stone skin turns missiles */
+	if (typ == PROJ_ARROW && player_turns_blow(player, "The missile")) {
+		disturb(player);
+		return true;
 	}
 
 	/* Let player know what is going on */

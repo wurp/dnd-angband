@@ -322,6 +322,13 @@ static void decrease_timeouts(void)
 				break;
 			}
 
+			case TMD_STONEWARD:
+			{
+				/* Lasts until it has turned enough blows */
+				decr = 0;
+				break;
+			}
+
 			case TMD_COMMAND:
 			{
 				struct monster *mon = get_commanded_monster();

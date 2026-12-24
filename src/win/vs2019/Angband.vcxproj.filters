@@ -333,13 +333,22 @@
     <ClCompile Include="src\message.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\mon-ally.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="src\mon-attack.c">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\mon-blows.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\mon-charm.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="src\mon-desc.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mon-follow.c">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\mon-group.c">
@@ -1058,13 +1067,22 @@
     <ClInclude Include="src\message.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\mon-ally.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="src\mon-attack.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\mon-blows.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\mon-charm.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="src\mon-desc.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mon-follow.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\mon-group.h">

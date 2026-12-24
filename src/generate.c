@@ -37,6 +37,7 @@
 #include "generate.h"
 #include "init.h"
 #include "mon-grudge.h"
+#include "mon-follow.h"
 #include "mon-make.h"
 #include "mon-move.h"
 #include "mon-spell.h"
@@ -1428,6 +1429,9 @@ void prepare_next_level(struct player *p)
 	if (character_dungeon) {
 		assert (p->cave);
 
+		/* Charmed monsters stay with the player */
+		followers_gather(p);
+
 		/*
 		 * Mark the dungeon as being unready (to avoid artifact loss,
 		 * etc)
@@ -1670,6 +1674,8 @@ void prepare_next_level(struct player *p)
 	 */
 	p->noise_grid.x = 0;
 	p->noise_grid.y = 0;
+
+	followers_arrive(p);
 
 	/* The dungeon is ready */
 	character_dungeon = true;

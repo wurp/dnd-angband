@@ -165,9 +165,9 @@ static bool mon_set_timed(struct monster *mon,
 		flag |= MON_TMD_FLG_NOTIFY;
 		check_resist = false;
 
-		/* When monster command by player (Necromancer power) expires,
-		* don't leave stale monster -> monster target */
-		if (effect_type == MON_TMD_COMMAND) {
+		/* When monster command by player (Necromancer power) or charm
+		* expires, don't leave stale monster -> monster target */
+		if (effect_type == MON_TMD_COMMAND || effect_type == MON_TMD_CHARM) {
 			mon->target.midx = 0;
 		}
 	} else if (old_timer == 0) {

@@ -583,3 +583,12 @@ grade:G:10000:FrAct:Your limbs fill with energy!
 on-end:Your limbs return to normal.
 on-increase:Your limbs feel more energetic!
 flag-synonym:FREE_ACT:1
+
+# The timer is the number of blows the stone skin can still turn; it does not
+# run down with time.
+name:STONEWARD
+desc:turning blows
+grade:G:10000:StoneSkin:Your skin takes on the hardness of stone.
+on-end:Your skin is flesh again.
+msgt:GENERIC
+flags:NONSTACKING

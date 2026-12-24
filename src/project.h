@@ -93,6 +93,7 @@ enum
 	PROJECT_SELF  = 0x4000, /**< may affect the player, even when cast by
 					the player */
 	PROJECT_ROCK  = 0x8000, /**< do not stop at non-initial wall grids */
+	PROJECT_SPARE = 0x10000, /**< pass by charmed monsters */
 };
 
 /** Display attributes for the visual feedback of each projection */

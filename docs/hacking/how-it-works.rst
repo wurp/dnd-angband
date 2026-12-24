@@ -380,6 +380,13 @@ see ``mon-grudge.c``. It then bears a grudge, which is kept in its race and
 saved: it is always awake, roams the level in search of the player, and may turn
 up on later levels.
 
+A monster under the player's charm has the CHARM timed effect; ``mon-charm.c``
+decides who can be charmed and when they break free. ``mon-ally.c`` decides what
+charmed monsters do: they follow the player, and only fight monsters which have
+the QUARREL flag, set when the player and a monster attack one another. It also
+decides when other monsters fight back. Charmed monsters next to the player come
+along to a new level by way of ``mon-follow.c``.
+
 Stats
 -----
 

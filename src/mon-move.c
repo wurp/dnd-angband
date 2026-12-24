@@ -28,7 +28,9 @@
 #include "game-world.h"
 #include "init.h"
 #include "monster.h"
+#include "mon-ally.h"
 #include "mon-attack.h"
+#include "mon-charm.h"
 #include "mon-desc.h"
 #include "mon-group.h"
 #include "mon-grudge.h"
@@ -829,6 +831,14 @@ static bool get_move(struct monster *mon, int *dir, bool *good)
 
 	bool done = false;
 
+	/* Charmed monsters aren't after the player */
+	if (monster_is_charmed(mon)) {
+		*good = false;
+		if (!monster_ally_step(mon, &grid)) return false;
+		*dir = get_move_choose_direction(grid);
+		return true;
+	}
+
 	/* Calculate range */
 	get_move_find_range(mon);
 
@@ -1479,6 +1489,7 @@ static void monster_turn(struct monster *mon)
 	int dir = 0;
 	enum monster_stagger stagger;
 	bool tracking = false;
+	bool charmed = monster_is_charmed(mon);
 	char m_name[80];
 
 	/* Get the monster name */
@@ -1522,21 +1533,27 @@ static void monster_turn(struct monster *mon)
 		}
 	}
 
-	/* Take note of the player, or start to forget them */
-	monster_update_memory(mon);
+	/* Deal with other monsters */
+	if (monster_fight_enemy(mon)) return;
 
-	/* See if it's time to come back for them */
-	monster_update_resolve(mon);
+	/* Deal with the player */
+	if (!charmed) {
+		/* Take note of the player, or start to forget them */
+		monster_update_memory(mon);
 
-	/* Let other group monsters know about the player */
-	monster_group_rouse(cave, mon);
+		/* See if it's time to come back for them */
+		monster_update_resolve(mon);
 
-	/* Try to multiply - this can use up a turn */
-	if (monster_turn_multiply(mon))
-		return;
+		/* Let other group monsters know about the player */
+		monster_group_rouse(cave, mon);
 
-	/* Attempt a ranged attack */
-	if (make_ranged_attack(mon)) return;
+		/* Try to multiply - this can use up a turn */
+		if (monster_turn_multiply(mon))
+			return;
+
+		/* Attempt a ranged attack */
+		if (make_ranged_attack(mon)) return;
+	}
 
 	/* Work out what kind of movement to use - random movement or AI */
 	stagger = monster_turn_should_stagger(mon);
@@ -1566,6 +1583,12 @@ static void monster_turn(struct monster *mon)
 		if (!monster_turn_can_move(mon, m_name, new,
 								   stagger == CONFUSED_STAGGER, &did_something))
 			continue;
+
+		/* Charmed monsters respect the player, and the player's magic */
+		if (charmed && (square_isplayer(cave, new) ||
+				square_iswarded(cave, new) || square_isdecoyed(cave, new))) {
+			continue;
+		}
 
 		/* Try to break the glyph if there is one.  This can happen multiple
 		 * times per turn because failure does not break the loop */
@@ -1613,8 +1636,19 @@ static void monster_turn(struct monster *mon)
 			}
 		}
 
-		/* A monster is in the way, try to push past/kill */
+		/* A monster is in the way, try to fight or push past/kill */
 		if (square_monster(cave, new)) {
+			struct monster *other = square_monster(cave, new);
+
+			if (monster_is_enemy(mon, other) &&
+					!rf_has(mon->race->flags, RF_NEVER_BLOW)) {
+				monster_strike_enemy(mon, other);
+				did_something = true;
+				break;
+			}
+
+			/* Charmed monsters don't pick fights */
+			if (charmed) continue;
 			did_something = monster_turn_try_push(mon, m_name, new);
 		} else {
 			/* Otherwise we can just move */
@@ -1623,7 +1657,7 @@ static void monster_turn(struct monster *mon)
 		}
 
 		/* Scan all objects in the grid, if we reached it */
-		if (mon == square_monster(cave, new)) {
+		if (mon == square_monster(cave, new) && !charmed) {
 			monster_turn_grab_objects(mon, m_name, new);
 		}
 	}
@@ -1633,13 +1667,13 @@ static void monster_turn(struct monster *mon)
 		lore_learn_flag_if_visible(lore, player, mon, RF_NEVER_MOVE);
 
 		/* Possible disturb */
-		if (monster_is_visible(mon) && monster_is_in_view(mon) && 
-			OPT(player, disturb_near))
+		if (monster_is_visible(mon) && monster_is_in_view(mon) &&
+			!charmed && OPT(player, disturb_near))
 			disturb(player);		
 	}
 
 	/* Out of options - monster is paralyzed by fear (unless attacked) */
-	if (!did_something && mon->m_timed[MON_TMD_FEAR]) {
+	if (!did_something && !charmed && mon->m_timed[MON_TMD_FEAR]) {
 		int amount = mon->m_timed[MON_TMD_FEAR];
 		mon_clear_timed(mon, MON_TMD_FEAR, MON_TMD_FLG_NOMESSAGE);
 		mon_inc_timed(mon, MON_TMD_HOLD, amount, MON_TMD_FLG_NOTIFY);
@@ -1661,7 +1695,10 @@ static void monster_turn(struct monster *mon)
  */
 static bool monster_check_active(struct monster *mon)
 {
-	if (monster_best_sense(mon) != SENSE_NONE) {
+	if (monster_is_charmed(mon)) {
+		/* Monster is following the player */
+		mflag_on(mon->mflag, MFLAG_ACTIVE);
+	} else if (monster_best_sense(mon) != SENSE_NONE) {
 		/* Monster can perceive the player */
 		mflag_on(mon->mflag, MFLAG_ACTIVE);
 	} else if ((monster_remembers_player(mon) || monster_bears_grudge(mon)) &&
@@ -1763,6 +1800,9 @@ static bool process_monster_timed(struct monster *mon)
 			mflag_on(mon->mflag, MFLAG_AWARE);
 		}
 	}
+
+	if (mon->m_timed[MON_TMD_CHARM])
+		monster_strain_charm(mon);
 
 	if (mon->m_timed[MON_TMD_FAST])
 		mon_dec_timed(mon, MON_TMD_FAST, 1, 0);

@@ -278,6 +278,11 @@ void grid_data_as_text(struct grid_data *g, int *ap, wchar_t *cp, int *tap,
 
 			/* Store the drawing attr so we can use it elsewhere */
 			mon->attr = a;
+
+			/* Tell friend from foe, unless using tiles */
+			if (monster_is_charmed(mon) && !(a & 0x80)) {
+				a = COLOUR_L_PURPLE;
+			}
 		}
 	} else if (g->is_player) {
 		struct monster_race *race = &r_info[0];

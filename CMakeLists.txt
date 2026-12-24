@@ -200,9 +200,12 @@ add_library(OurCoreLib OBJECT
         src/init.c
         src/load.c
         src/message.c
+        src/mon-ally.c
         src/mon-attack.c
         src/mon-blows.c
+        src/mon-charm.c
         src/mon-desc.c
+        src/mon-follow.c
         src/mon-group.c
         src/mon-grudge.c
         src/mon-init.c
@@ -875,6 +878,7 @@ set(ANGBAND_TEST_CASE_SOURCES
     monster/pursue.c
     monster/tactics.c
     monster/grudge.c
+    monster/charm.c
     object/alloc.c
     object/attack.c
     object/info.c

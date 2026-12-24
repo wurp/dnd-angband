@@ -258,9 +258,12 @@ xcopy $(MSBuildProjectDirectory)\lib\* $(OutDir)lib\ /DESY /exclude:$(MSBuildPro
     <ClCompile Include="src\load.c" />
     <ClCompile Include="src\main-win.c" />
     <ClCompile Include="src\message.c" />
+    <ClCompile Include="src\mon-ally.c" />
     <ClCompile Include="src\mon-attack.c" />
     <ClCompile Include="src\mon-blows.c" />
+    <ClCompile Include="src\mon-charm.c" />
     <ClCompile Include="src\mon-desc.c" />
+    <ClCompile Include="src\mon-follow.c" />
     <ClCompile Include="src\mon-group.c" />
     <ClCompile Include="src\mon-grudge.c" />
     <ClCompile Include="src\mon-init.c" />
@@ -501,9 +504,12 @@ xcopy $(MSBuildProjectDirectory)\lib\* $(OutDir)lib\ /DESY /exclude:$(MSBuildPro
     <ClInclude Include="src\list-tvals.h" />
     <ClInclude Include="src\list-ui-entry-renderers.h" />
     <ClInclude Include="src\message.h" />
+    <ClInclude Include="src\mon-ally.h" />
     <ClInclude Include="src\mon-attack.h" />
     <ClInclude Include="src\mon-blows.h" />
+    <ClInclude Include="src\mon-charm.h" />
     <ClInclude Include="src\mon-desc.h" />
+    <ClInclude Include="src\mon-follow.h" />
     <ClInclude Include="src\mon-group.h" />
     <ClInclude Include="src\mon-grudge.h" />
     <ClInclude Include="src\mon-init.h" />
