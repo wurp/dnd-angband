@@ -374,6 +374,24 @@ void wr_monster_memory(void)
 
 
 
+/**
+ * Write which monsters bear the player a grudge
+ */
+void wr_grudges(void)
+{
+	int i;
+
+	for (i = 0; i < z_info->r_max; i++) {
+		const struct monster_race *race = &r_info[i];
+
+		if (!race->name || !race->grudge) continue;
+		wr_string(race->name);
+		wr_byte(race->grudge);
+	}
+	wr_string("No more grudges");
+}
+
+
 void wr_object_memory(void)
 {
 	int k_idx;

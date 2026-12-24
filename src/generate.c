@@ -35,6 +35,7 @@
 #include "game-world.h"
 #include "generate.h"
 #include "init.h"
+#include "mon-grudge.h"
 #include "mon-make.h"
 #include "mon-move.h"
 #include "mon-spell.h"
@@ -1188,6 +1189,9 @@ static struct chunk *cave_generate(struct player *p, int height, int width)
 				}
 			}
 		}
+
+		/* Someone may have come looking for the player */
+		grudge_stalk_level(chunk, p);
 
 		/* Clear generation flags, add connecting info */
 		for (y = 0; y < chunk->height; y++) {

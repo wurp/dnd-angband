@@ -21,6 +21,7 @@
 #include "game-world.h"
 #include "init.h"
 #include "mon-group.h"
+#include "mon-grudge.h"
 #include "mon-lore.h"
 #include "mon-make.h"
 #include "mon-predicate.h"
@@ -1142,6 +1143,9 @@ static bool place_new_monster_one(struct chunk *c, struct loc grid,
 		int val = race->sleep;
 		mon->m_timed[MON_TMD_SLEEP] = ((val * 2) + randint1(val * 10));
 	}
+
+	/* Old enemies are ready for the player */
+	monster_recall_grudge(mon);
 
 	/* Uniques get a fixed amount of HP */
 	if (rf_has(race->flags, RF_UNIQUE))

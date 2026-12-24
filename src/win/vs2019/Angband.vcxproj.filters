@@ -342,6 +342,9 @@
     <ClCompile Include="src\mon-group.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\mon-grudge.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="src\mon-init.c">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -360,6 +363,9 @@
     <ClCompile Include="src\mon-msg.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\mon-path.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="src\mon-predicate.c">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -373,6 +379,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\mon-summon.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\mon-tactics.c">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\mon-timed.c">
@@ -1052,6 +1061,9 @@
     <ClInclude Include="src\mon-group.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\mon-grudge.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="src\mon-init.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -1070,6 +1082,9 @@
     <ClInclude Include="src\mon-msg.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\mon-path.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="src\mon-predicate.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -1086,6 +1101,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\mon-summon.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\mon-tactics.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\mon-timed.h">
