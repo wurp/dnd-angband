@@ -258,6 +258,7 @@ ANGFILES0 = \
 	source.o \
 	store.o \
 	target.o \
+	terrain-react.o \
 	trap.o \
 	ui-birth.o \
 	ui-command.o \
