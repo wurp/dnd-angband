@@ -421,6 +421,7 @@ void player_init(struct player *p)
 		struct monster_race *race = &r_info[i];
 		struct monster_lore *lore = get_lore(race);
 		race->cur_num = 0;
+		race->grudge = 0;
 		race->max_num = 100;
 		if (rf_has(race->flags, RF_UNIQUE))
 			race->max_num = 1;

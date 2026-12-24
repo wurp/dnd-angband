@@ -528,6 +528,7 @@ int rd_monster_memory(void)
 	for (i = 1; z_info && i < z_info->r_max; i++) {
 		struct monster_race *race = &r_info[i];
 		race->max_num = 100;
+		race->grudge = 0;
 		if (rf_has(race->flags, RF_UNIQUE))
 			race->max_num = 1;
 	}
@@ -550,6 +551,27 @@ int rd_monster_memory(void)
 		l_list[race->ridx].thefts = ntheft;
 
 		/* Look for the next monster */
+		rd_string(buf, sizeof(buf));
+	}
+
+	return 0;
+}
+
+
+/**
+ * Read which monsters bear the player a grudge
+ */
+int rd_grudges(void)
+{
+	char buf[128];
+
+	rd_string(buf, sizeof(buf));
+	while (!streq(buf, "No more grudges")) {
+		struct monster_race *race = lookup_monster(buf);
+		uint8_t grudge;
+
+		rd_byte(&grudge);
+		if (race) race->grudge = grudge;
 		rd_string(buf, sizeof(buf));
 	}
 

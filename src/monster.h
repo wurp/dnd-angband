@@ -454,6 +454,8 @@ struct monster_race {
 
 	uint8_t max_num;		/**< Maximum population allowed */
 	int cur_num;			/**< Current monster population */
+	uint8_t grudge;			/**< Times the player has driven off
+						this (unique) monster */
 
 	struct monster_altmsg *spell_msgs;
 					/**< Linked list of alternate messages
@@ -508,6 +510,7 @@ struct monster_memory {
 	struct loc heading;	/**< Which way the player was going, if known */
 	struct loc goal;	/**< Where the monster is going to look next */
 	bool located;		/**< Was that the player, or just a trail? */
+	bool prowling;		/**< Has it no idea where to look? */
 	uint8_t stage;		/**< Current stage of pursuit */
 	uint8_t steps;		/**< Steps taken along the heading */
 	uint8_t patience;	/**< Turns left before giving up */

@@ -23,4 +23,21 @@ struct chunk *t_build_arena(int height, int width);
  * return it. This function cannot return NULL. */
 struct monster *t_add_monster(struct chunk *c, struct loc g, const char *race);
 
+/* The rest work on the current level, once the game is initialised. */
+
+/* Remove all monsters, and fill the level with granite. */
+void t_clear_level(void);
+
+/* Turn a rectangle into floor. */
+void t_carve(struct loc from, struct loc to);
+
+/* Put the player somewhere, with no trail between there and the last place. */
+void t_move_player(struct loc grid);
+
+/* Like t_add_monster(), but awake and moving at normal speed. */
+struct monster *t_add_awake_monster(struct loc grid, const char *race);
+
+/* Let every monster take exactly one turn. */
+void t_monsters_act(void);
+
 #endif /* TEST_UTIL_H */
