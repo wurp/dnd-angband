@@ -197,6 +197,7 @@ ANGFILES0 = \
 	guid.o \
 	init.o \
 	load.o \
+	magic-jar.o \
 	message.o \
 	mon-ally.o \
 	mon-attack.o \
@@ -273,6 +274,7 @@ ANGFILES0 = \
 	telekinesis.o \
 	terrain-react.o \
 	trap.o \
+	true-name.o \
 	ui-birth.o \
 	ui-command.o \
 	ui-context.o \

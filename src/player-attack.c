@@ -24,6 +24,7 @@
 #include "game-input.h"
 #include "generate.h"
 #include "init.h"
+#include "magic-jar.h"
 #include "mon-ally.h"
 #include "mon-desc.h"
 #include "mon-lore.h"
@@ -998,6 +999,12 @@ void py_attack(struct player *p, struct loc grid)
 
 	/* Hit or miss, this is a fight */
 	monster_start_quarrel(mon);
+
+	/* A borrowed body fights in its own way */
+	if (player_is_possessing(p)) {
+		jar_attack(p, mon);
+		return;
+	}
 
 	/* Initialize the energy used */
 	p->upkeep->energy_use = 0;

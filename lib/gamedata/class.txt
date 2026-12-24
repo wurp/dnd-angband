@@ -201,7 +201,7 @@ title:Warlock
 title:Sorcerer
 title:Arch-Mage
 
-magic:1:300:6
+magic:1:300:7
 
 book:magic book:town:[First Spells]:7:arcane
 book-graphics:?:R
@@ -492,6 +492,30 @@ expr:B:PLAYER_LEVEL:/ 10 + 3
 desc:Changes places with a monster you have targeted.  For a few turns, others
 desc: which can see it take it for you, and forget about you.  Smart monsters
 desc: are not fooled.
+
+book:magic book:dungeon:[Names and Vessels]:2:arcane
+book-graphics:?:v
+book-properties:20000:20:30 to 100
+
+spell:Name of the Thing:25:18:50:40
+effect:TRUE_NAME
+dice:$B
+expr:B:PLAYER_LEVEL:/ 2 + 5
+desc:Teaches you the true name of a unique monster you have targeted.  Cast it
+desc: on them again and you take command of them for a while, as long as you
+desc: can see them.
+desc:  You can do that to each of them only once, and they will hate you
+desc: forever: they never sleep, never run and follow you from level to level.
+
+spell:Magic Jar:30:25:55:60
+effect:MAGIC_JAR
+desc:Leaves your body behind and takes over that of a monster you have
+desc: targeted, unless it is a unique, mindless or not alive.  Powerful
+desc: monsters may resist.
+desc:  You move, fight and are hurt as it is, and other monsters take you for
+desc: it until you attack someone.  You can't use items or cast spells.
+desc:  You return to your own body when it dies or you choose to, by trying to
+desc: cast a spell.  Leave the level and your own body comes with you.
 
 
 ############### DRUID ###############

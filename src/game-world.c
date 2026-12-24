@@ -23,6 +23,7 @@
 #include "gen-region.h"
 #include "generate.h"
 #include "init.h"
+#include "magic-jar.h"
 #include "mon-make.h"
 #include "mon-move.h"
 #include "mon-util.h"
@@ -874,6 +875,9 @@ void process_player(void)
 	/* Check for interrupts */
 	player_resting_complete_special(player);
 	event_signal(EVENT_CHECK_INTERRUPT);
+
+	/* Return to life if a borrowed body has died */
+	jar_settle(player);
 
 	/* Repeat until energy is reduced */
 	do {

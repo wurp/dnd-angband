@@ -131,6 +131,15 @@ void monster_update_resolve(struct monster *mon)
 }
 
 /**
+ * Have a monster bear a grudge so great that it will never run from the player
+ */
+void monster_bear_lasting_grudge(struct monster *mon)
+{
+	monster_true_race(mon)->grudge = GRUDGE_MAX;
+	mflag_off(mon->mflag, MFLAG_RETREATING);
+}
+
+/**
  * Set up a newly created monster which has met the player before
  */
 void monster_recall_grudge(struct monster *mon)
