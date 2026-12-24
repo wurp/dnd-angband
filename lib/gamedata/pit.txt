@@ -389,6 +389,11 @@ room:3
 alloc:4:20
 mon-base:canine
 
+name:Water creatures
+room:3
+alloc:8:35
+flags-req:IM_WATER
+
 name:Elemental creatures
 room:3
 alloc:1:40
