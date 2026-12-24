@@ -286,3 +286,29 @@ room:simple room:0:11:33:1:0:0:100
 
 # Staircase rooms - rarity 99 to prevent random occurrence
 room:staircase room:0:3:3:1:0:99:0
+
+## Flooded caves - broad, ragged caves, wide open to one another
+name:flooded caves
+builder:modified
+params:1:50:250:2
+tunnel:20:40:10:0:0
+streamer:5:2:3:60:3:30
+alloc:-1
+
+# Really big rooms only have rarity 0 but they have other checks
+room:huge room:0:44:66:25:0:0:100
+
+# Very rare rooms (rarity = 2)
+room:monster nest:0:11:33:5:1:2:15
+room:Lesser vault (new):0:22:33:20:0:2:25
+room:Medium vault (new):0:22:33:30:0:2:35
+
+# Unusual rooms (rarity = 1)
+room:burrow:0:9:16:1:0:1:80
+room:Interesting room:0:44:55:0:0:1:90
+
+# Normal rooms (rarity = 0)
+room:moria room:0:11:33:1:0:0:100
+
+# Staircase rooms - rarity 99 to prevent random occurrence
+room:staircase room:0:3:3:1:0:99:0

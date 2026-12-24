@@ -431,7 +431,7 @@ void wiz_light(struct chunk *c, struct player *p, bool full)
 					sqinfo_on(square(c, a_grid)->info, SQUARE_GLOW);
 
 					/* Memorize normal features */
-					if (!square_isfloor(c, a_grid) || 
+					if (!square_isbarefloor(c, a_grid) || 
 						square_isvisibletrap(c, a_grid)) {
 						square_memorize(c, a_grid);
 						square_mark(c, a_grid);
@@ -502,7 +502,7 @@ void wiz_dark(struct chunk *c, struct player *p, bool full)
 					sqinfo_off(square(c, a_grid)->info, SQUARE_GLOW);
 
 					/* Memorize normal features */
-					if (!square_isfloor(c, a_grid) || 
+					if (!square_isbarefloor(c, a_grid) || 
 						square_isvisibletrap(c, a_grid)) {
 						square_memorize(c, a_grid);
 						square_mark(c, a_grid);
