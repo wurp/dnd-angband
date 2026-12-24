@@ -109,6 +109,11 @@ Stage a scene ``N``
   it as near to you as there is room for, though not right beside you.  It says
   which way to go.  Enter ? for a list.  This works at any depth but the town.
 
+Stage an objective ``O``
+  Prompts for an objective, by name (see lib/gamedata/objective.txt), and sets
+  it near you in place of any there is on the level.  It says which way to go.
+  This works at any depth but the town.
+
 Stage a clash ``K``
   Sets monsters from factions at feud (see lib/gamedata/faction.txt) against
   each other near you, and says which way to go.  Prompts for who:  "orcs fight

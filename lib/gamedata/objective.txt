@@ -1,0 +1,119 @@
+# File: objective.txt
+
+# Objectives are things to do on a level besides exploring it:  rescuing a
+# captive, hunting down a leader with a price on their head, or raiding a
+# strongroom.  They are always optional, and leaving the level gives up on them.
+# A level never has more than one.
+
+# To add a variation on one of these, add an entry here.  If it needs monsters
+# to be doing something new, add that to scene.txt.  Neither needs changes to
+# the source code; a new kind of objective does.
+
+# === Understanding objective.txt ===
+
+# name: objective name
+# kind: RESCUE, HUNT or RAID
+# depth: shallowest level : deepest level
+# rarity: rarity
+# scene: scene name
+# person: name
+# arrival: message
+# status: text
+# success: message
+# failure: message
+
+# 'name' starts a new entry.  It is shown by debugging commands, and saved in
+# savefiles.
+
+# 'kind' is what the player has to do:
+# RESCUE is to free a captive and bring them to a staircase.
+# HUNT is to kill a leader.
+# RAID is to empty a strongroom.  Help arrives some time after the guards raise
+# the alarm or the first of the hoard is taken.
+
+# 'depth' is the range of dungeon levels where the objective can be found.
+
+# 'rarity' makes an objective less common than others:  one with a rarity of 2
+# turns up half as often as one with a rarity of 1.  Few levels have room for a
+# strongroom, so raids are rarer than this suggests.
+
+# 'scene' is what the monsters involved may be doing, from scene.txt.  A scene
+# is only used at the depths it is meant for.
+# As many 'scene' lines as are necessary may be used.
+
+# 'person' is who it may be about.  For RESCUE, that is a race from monster.txt,
+# and which are used depends on their level.  For HUNT, it is a name for the
+# leader, whose race depends on the scene.  RAID doesn't use this.
+# As many 'person' lines as are necessary may be used.
+
+# 'arrival' is shown when the player arrives on the level.  {name} in any
+# message stands for who it is about.
+
+# 'status' is shown on the status line while there is still something to do.
+
+# 'success' is shown when the player succeeds, and 'failure' when that is no
+# longer possible.
+
+name:rescue
+kind:RESCUE
+depth:3:50
+rarity:2
+scene:feast
+scene:party
+scene:sleeping camp
+scene:dark rite
+scene:drinking bout
+person:woodland hunter
+person:Gondorian scout
+person:dwarven miner
+person:elven minstrel
+person:Dunadan ranger
+person:Noldorin lore-master
+arrival:Somewhere on this level {name} is being held captive.
+status:Rescue
+success:The captive thanks you, leaves you a gift, and slips away by the staircase.
+failure:The captive is beyond your help now.
+
+name:hunt
+kind:HUNT
+depth:4:50
+rarity:2
+scene:feast
+scene:party
+scene:sleeping camp
+scene:drinking bout
+person:Ashgar
+person:Balcmeg
+person:Druzhk
+person:Garshuk
+person:Ghashrak
+person:Gorfang
+person:Hurgoth
+person:Karzug
+person:Krimdur
+person:Lagdush
+person:Lurzag
+person:Mograt
+person:Narzul
+person:Orgbash
+person:Radbug
+person:Skarnak
+person:Snorgil
+person:Thrakash
+person:Ufgrim
+person:Varghul
+person:Yazneg
+arrival:There is a price on the head of {name}, who leads a band here.
+status:Hunt
+success:{name} is dead, and the bounty is yours.
+failure:{name} is gone, and the bounty with them.
+
+name:raid
+kind:RAID
+depth:5:50
+rarity:1
+scene:strongroom guard
+arrival:Someone keeps a hoard locked up on this level, and has set a guard on it.
+status:Raid
+success:You have picked the strongroom clean!
+failure:There is nothing left to raid.

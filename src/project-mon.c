@@ -1278,8 +1278,12 @@ static void project_m_apply_side_effects(project_monster_handler_context_t *cont
 		struct monster_race *old;
 		struct monster_race *new;
 
-		/* Uniques cannot be polymorphed; nor can an arena monster */
-		if (monster_is_unique(mon) || player->upkeep->arena_level) {
+		/*
+		 * Uniques cannot be polymorphed; nor can an arena monster, or one an
+		 * objective is about
+		 */
+		if (monster_is_unique(mon) || monster_is_objective(mon) ||
+				player->upkeep->arena_level) {
 			if (context->seen) add_monster_message(mon, hurt_msg, false);
 			return;
 		}

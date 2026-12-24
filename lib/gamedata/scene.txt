@@ -32,7 +32,8 @@
 # 'depth' is the range of dungeon levels where the scene can be found.
 
 # 'rarity' makes a scene less common than others:  one with a rarity of 2 turns
-# up half as often as one with a rarity of 1.
+# up half as often as one with a rarity of 1.  One with a rarity of 0 only turns
+# up where an objective (see objective.txt) calls for it.
 
 # 'monsters' allows the monsters in an entry in pit.txt to take part.  All of
 # those in any one scene have the same base (orcs, say) and most have the same
@@ -181,3 +182,25 @@ antic:drains a barrel in one go.
 antic:arm-wrestles a neighbour.
 antic:pounds the floor with a fist and calls for more.
 alarm:lurches upright with a roar!
+
+name:strongroom guard
+depth:5:50
+rarity:0
+monsters:Cave dwellers
+monsters:Dark dwarves
+monsters:Warriors
+monsters:Ogres
+monsters:Troll
+monsters:Giant
+guests:2:4
+sentries:1
+alertness:5
+drowsy:400
+text:Guards are dicing outside a heavy door.
+sound:You hear the rattle of dice, and an argument.
+pose:playing dice
+antic:shakes the dice and mutters over them.
+antic:accuses a neighbour of cheating.
+antic:tries the door, and finds it still locked.
+antic:yawns.
+alarm:kicks over the dice and shouts for help!

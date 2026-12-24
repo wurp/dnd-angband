@@ -231,6 +231,15 @@ scene.txt
   of this file is configured in gen-scene.c:  look for init_parse_scene() and
   scene_parser.
 
+objective.txt
+  Objectives are optional things to do on a level:  rescuing a captive, hunting
+  a leader, or raiding a strongroom.  This file says at what depths they are
+  found, which scenes from scene.txt the monsters are taken from, and who they
+  may be about, so variations need no changes to the source code.  In the source
+  code, the parsing of this file is configured in gen-objective.c:  look for
+  init_parse_objective() and objective_parser.  A new kind of objective needs an
+  entry in objective_kinds there, and its progress followed in objective.c.
+
 world.txt
   This defines how the levels of the dungeon are linked.  It is very much a
   stub.  If what you want is much like Angband with a single dungeon and a

@@ -320,6 +320,7 @@ struct monster_race *get_mon_num(int generated_level, int current_level)
 void delete_monster_idx(struct chunk *c, int m_idx)
 {
 	struct monster *mon = cave_monster(c, m_idx);
+	bool wanted = monster_is_objective(mon);
 	struct loc grid;
 
 	assert(m_idx > 0);
@@ -400,6 +401,8 @@ void delete_monster_idx(struct chunk *c, int m_idx)
 
 	/* Visual update */
 	square_light_spot(c, grid);
+
+	if (wanted) objective_note_loss(c);
 }
 
 
@@ -527,6 +530,9 @@ void compact_monsters(struct chunk *c, int num_to_compact)
 
 			/* Try not to compact Unique Monsters */
 			if (monster_is_unique(mon)) chance = 99;
+
+			/* Never compact what an objective is about */
+			if (monster_is_objective(mon)) chance = 100;
 
 			/* All monsters get a saving throw */
 			if (randint0(100) < chance) continue;

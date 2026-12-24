@@ -1862,7 +1862,9 @@ static bool process_monster_timed(struct monster *mon)
 
 	/* Always miss turn if held or commanded, one in STUN_MISS_CHANCE chance
 	 * of missing if stunned,  */
-	if (mon->m_timed[MON_TMD_HOLD] || mon->m_timed[MON_TMD_COMMAND]) {
+	if (monster_is_bound(mon)) {
+		return true;
+	} else if (mon->m_timed[MON_TMD_HOLD] || mon->m_timed[MON_TMD_COMMAND]) {
 		return true;
 	} else if (mon->m_timed[MON_TMD_STUN]) {
 		return one_in_(STUN_MISS_CHANCE);

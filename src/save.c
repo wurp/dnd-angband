@@ -23,6 +23,7 @@
 #include "mon-group.h"
 #include "mon-lore.h"
 #include "mon-make.h"
+#include "gen-objective.h"
 #include "gen-scene.h"
 #include "monster.h"
 #include "object.h"
@@ -1140,6 +1141,28 @@ void wr_scenes(void)
 		wr_byte(mon->part.seen ? 1 : 0);
 	}
 	wr_u16b(0);
+}
+
+
+/**
+ * Write what there is to do on the current level
+ */
+void wr_objective(void)
+{
+	const struct objective *obj;
+
+	if (player->is_dead)
+		return;
+
+	obj = &cave->objective;
+	wr_string(obj->type ? obj->type->name : "");
+	if (!obj->type) return;
+	wr_string(obj->name);
+	wr_byte(obj->grid.y);
+	wr_byte(obj->grid.x);
+	wr_u16b(obj->hoard);
+	wr_s16b(obj->help);
+	wr_string(obj->guard ? obj->guard->name : "");
 }
 
 

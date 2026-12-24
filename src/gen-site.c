@@ -13,7 +13,8 @@
  *    and not for profit purposes provided that this copyright and statement
  *    are included in all such copies.  Other copyrights may also apply.
  *
- * This serves both scenes (gen-scene.c) and clashes (gen-clash.c).
+ * This serves scenes (gen-scene.c), clashes (gen-clash.c) and objectives
+ * (gen-objective.c).
  */
 
 #include "angband.h"
@@ -38,7 +39,7 @@ bool race_gathers(const struct monster_race *race)
 /**
  * Check if a grid is free for monsters to gather on.
  */
-static bool square_suits_site(struct chunk *c, struct loc grid)
+bool square_suits_site(struct chunk *c, struct loc grid)
 {
 	return square_in_bounds_fully(c, grid) && square_isempty(c, grid)
 		&& !square_isvault(c, grid) && !square_ismon_restrict(c, grid)
@@ -97,10 +98,11 @@ static bool site_fits(struct chunk *c, struct loc centre, int needed)
 }
 
 /**
- * Find a site.
+ * Find a site which passes some test.
  *
  * \param c is the chunk
- * \param needed is how many free grids it needs around the centre
+ * \param fits is the test for whether a site can be centred on a grid
+ * \param needed is passed on to that
  * \param avoid is the grid to keep away from
  * \param dist is how far to keep away from it
  * \param nearest is whether to get as near to avoid as that allows; otherwise,
@@ -108,8 +110,10 @@ static bool site_fits(struct chunk *c, struct loc centre, int needed)
  * \param centre is set to the centre of the site
  * \return true if there is somewhere
  */
-bool site_find(struct chunk *c, int needed, struct loc avoid,
-		int dist, bool nearest, struct loc *centre)
+bool site_find_where(struct chunk *c,
+		bool (*fits)(struct chunk *c, struct loc centre, int needed),
+		int needed, struct loc avoid, int dist, bool nearest,
+		struct loc *centre)
 {
 	struct loc grid;
 	int count = 0, best = 0;
@@ -120,7 +124,7 @@ bool site_find(struct chunk *c, int needed, struct loc avoid,
 
 			if (d < dist) continue;
 			if (nearest && count && d >= best) continue;
-			if (!site_fits(c, grid, needed)) continue;
+			if (!fits(c, grid, needed)) continue;
 			count++;
 			if (nearest || one_in_(count)) {
 				best = d;
@@ -129,4 +133,15 @@ bool site_find(struct chunk *c, int needed, struct loc avoid,
 		}
 	}
 	return count > 0;
+}
+
+/**
+ * Find a site with a number of free grids around the centre.  The rest is as
+ * for site_find_where().
+ */
+bool site_find(struct chunk *c, int needed, struct loc avoid,
+		int dist, bool nearest, struct loc *centre)
+{
+	return site_find_where(c, site_fits, needed, avoid, dist, nearest,
+		centre);
 }

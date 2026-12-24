@@ -255,6 +255,7 @@ xcopy $(MSBuildProjectDirectory)\lib\* $(OutDir)lib\ /DESY /exclude:$(MSBuildPro
     <ClCompile Include="src\gen-region.c" />
     <ClCompile Include="src\gen-clash.c" />
     <ClCompile Include="src\gen-site.c" />
+    <ClCompile Include="src\gen-objective.c" />
     <ClCompile Include="src\gen-scene.c" />
     <ClCompile Include="src\gen-room.c" />
     <ClCompile Include="src\gen-util.c" />
@@ -309,6 +310,7 @@ xcopy $(MSBuildProjectDirectory)\lib\* $(OutDir)lib\ /DESY /exclude:$(MSBuildPro
     <ClCompile Include="src\obj-stash.c" />
     <ClCompile Include="src\obj-tval.c" />
     <ClCompile Include="src\obj-util.c" />
+    <ClCompile Include="src\objective.c" />
     <ClCompile Include="src\option.c" />
     <ClCompile Include="src\parser.c" />
     <ClCompile Include="src\player-attack.c" />
@@ -484,6 +486,7 @@ xcopy $(MSBuildProjectDirectory)\lib\* $(OutDir)lib\ /DESY /exclude:$(MSBuildPro
     <ClInclude Include="src\gen-region.h" />
     <ClInclude Include="src\gen-clash.h" />
     <ClInclude Include="src\gen-site.h" />
+    <ClInclude Include="src\gen-objective.h" />
     <ClInclude Include="src\gen-scene.h" />
     <ClInclude Include="src\generate.h" />
     <ClInclude Include="src\grafmode.h" />
@@ -568,6 +571,7 @@ xcopy $(MSBuildProjectDirectory)\lib\* $(OutDir)lib\ /DESY /exclude:$(MSBuildPro
     <ClInclude Include="src\obj-stash.h" />
     <ClInclude Include="src\obj-tval.h" />
     <ClInclude Include="src\obj-util.h" />
+    <ClInclude Include="src\objective.h" />
     <ClInclude Include="src\object.h" />
     <ClInclude Include="src\option.h" />
     <ClInclude Include="src\parser.h" />
@@ -763,6 +767,7 @@ xcopy $(MSBuildProjectDirectory)\lib\* $(OutDir)lib\ /DESY /exclude:$(MSBuildPro
     <Text Include="lib\gamedata\realm.txt" />
     <Text Include="lib\gamedata\region.txt" />
     <Text Include="lib\gamedata\faction.txt" />
+    <Text Include="lib\gamedata\objective.txt" />
     <Text Include="lib\gamedata\scene.txt" />
     <Text Include="lib\gamedata\room_template.txt" />
     <Text Include="lib\gamedata\shape.txt" />

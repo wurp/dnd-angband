@@ -330,6 +330,14 @@ placed:  any rivals which notice each other fight.  Who fights whom, and whether
 the player matters more, is up to mon-feud.c;  mon-ally.c does the fighting, as
 it does for charmed monsters.
 
+Before either of those, objective_populate_level() in gen-objective.c may set an
+objective from lib/gamedata/objective.txt, in which case the level gets no scene
+or clash.  It uses a scene for the monsters involved, and records what there is
+to do in the objective member of struct chunk.  objective.c follows how that
+goes, by way of calls from where monsters die or raise the alarm, the player
+moves, and time passes.  The monster an objective is about has MFLAG_OBJECTIVE
+set.  Objectives end when the player leaves the level.
+
 Three of the level layout functions, classic_gen(), modified_gen(), and
 moria_gen() follow the same basic procedure.  They divide the level into a
 grid of rectangular blocks where, in general, each block can only contain

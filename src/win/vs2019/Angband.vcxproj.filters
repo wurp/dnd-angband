@@ -324,6 +324,9 @@
     <ClCompile Include="src\gen-site.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\gen-objective.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="src\gen-scene.c">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -753,6 +756,9 @@
     <ClCompile Include="src\obj-util.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\objective.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="src\ui-entry.c">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -1005,6 +1011,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\gen-site.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\gen-objective.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\gen-scene.h">
@@ -1260,6 +1269,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\obj-util.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\objective.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\option.h">
@@ -1826,6 +1838,9 @@
       <Filter>Resource Files\gamedata</Filter>
     </Text>
     <Text Include="lib\gamedata\faction.txt">
+      <Filter>Resource Files\gamedata</Filter>
+    </Text>
+    <Text Include="lib\gamedata\objective.txt">
       <Filter>Resource Files\gamedata</Filter>
     </Text>
     <Text Include="lib\gamedata\scene.txt">

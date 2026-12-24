@@ -27,6 +27,7 @@
 #include "mon-make.h"
 #include "mon-spell.h"
 #include "mon-util.h"
+#include "gen-objective.h"
 #include "gen-scene.h"
 #include "monster.h"
 #include "obj-curse.h"
@@ -1870,6 +1871,36 @@ int rd_scenes(void)
 		}
 		rd_u16b(&idx);
 	}
+	return 0;
+}
+
+/**
+ * Read what there is to do on the current level
+ */
+int rd_objective(void)
+{
+	struct objective obj;
+	char name[80];
+	uint8_t y, x;
+
+	if (player->is_dead)
+		return 0;
+
+	memset(&obj, 0, sizeof(obj));
+	rd_string(name, sizeof(name));
+	if (!name[0]) return 0;
+	obj.type = lookup_objective_type(name);
+	rd_string(obj.name, sizeof(obj.name));
+	rd_byte(&y);
+	rd_byte(&x);
+	obj.grid = loc(x, y);
+	rd_u16b(&obj.hoard);
+	rd_s16b(&obj.help);
+	rd_string(name, sizeof(name));
+	if (name[0]) obj.guard = lookup_monster(name);
+
+	/* If the type has gone from objective.txt, there is nothing to do */
+	if (obj.type) cave->objective = obj;
 	return 0;
 }
 

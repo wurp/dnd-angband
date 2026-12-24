@@ -23,83 +23,86 @@ depgen:
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h borrowed-door.h cave.h list-square-flags.h \
- list-terrain-flags.h list-terrain.h trap.h list-trap-flags.h
+ list-player-flags.h borrowed-door.h cave.h objective.h \
+ list-square-flags.h list-terrain-flags.h list-terrain.h trap.h \
+ list-trap-flags.h
 ./cave.o: cave.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
  z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
  list-message.h player.h guid.h obj-properties.h z-file.h list-tvals.h \
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h cmds.h cmd-core.h game-world.h generate.h monster.h \
- target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
- list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
- list-room-flags.h init.h datafile.h parser.h list-parser-errors.h \
- mon-group.h obj-ignore.h list-ignore-types.h obj-pile.h obj-tval.h \
- obj-util.h player-timed.h list-player-timed.h trap.h list-trap-flags.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h cmds.h cmd-core.h game-world.h \
+ generate.h monster.h target.h mon-predicate.h mon-timed.h \
+ list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
+ list-mon-spells.h list-room-flags.h init.h datafile.h parser.h \
+ list-parser-errors.h mon-group.h obj-ignore.h list-ignore-types.h \
+ obj-pile.h obj-tval.h obj-util.h player-timed.h list-player-timed.h \
+ trap.h list-trap-flags.h
 ./cave-map.o: cave-map.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
  z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
  list-message.h player.h guid.h obj-properties.h z-file.h list-tvals.h \
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h init.h datafile.h parser.h list-parser-errors.h monster.h \
- target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
- list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h mon-util.h \
- mon-msg.h list-mon-message.h obj-ignore.h list-ignore-types.h obj-pile.h \
- obj-tval.h obj-util.h player-calcs.h player-timed.h list-player-timed.h \
- trap.h list-trap-flags.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h init.h datafile.h parser.h \
+ list-parser-errors.h monster.h target.h mon-predicate.h mon-timed.h \
+ list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
+ list-mon-spells.h mon-util.h mon-msg.h list-mon-message.h obj-ignore.h \
+ list-ignore-types.h obj-pile.h obj-tval.h obj-util.h player-calcs.h \
+ player-timed.h list-player-timed.h trap.h list-trap-flags.h
 ./cave-square.o: cave-square.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h game-world.h init.h datafile.h parser.h \
- list-parser-errors.h monster.h target.h mon-predicate.h mon-timed.h \
- list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h obj-knowledge.h obj-pile.h obj-util.h player-timed.h \
- list-player-timed.h trap.h list-trap-flags.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h game-world.h init.h datafile.h \
+ parser.h list-parser-errors.h monster.h target.h mon-predicate.h \
+ mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
+ list-mon-race-flags.h list-mon-spells.h obj-knowledge.h obj-pile.h \
+ obj-util.h player-timed.h list-player-timed.h trap.h list-trap-flags.h
 ./cave-view.o: cave-view.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h cmds.h cmd-core.h init.h datafile.h parser.h \
- list-parser-errors.h game-world.h monster.h target.h mon-predicate.h \
- mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
- list-mon-race-flags.h list-mon-spells.h player-calcs.h player-timed.h \
- list-player-timed.h trap.h list-trap-flags.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h cmds.h cmd-core.h init.h datafile.h \
+ parser.h list-parser-errors.h game-world.h monster.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
+ player-calcs.h player-timed.h list-player-timed.h trap.h \
+ list-trap-flags.h
 ./cmd-cave.o: cmd-cave.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
  z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
  list-message.h player.h guid.h obj-properties.h z-file.h list-tvals.h \
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h borrowed-door.h cave.h list-square-flags.h \
- list-terrain-flags.h list-terrain.h cmd-core.h cmds.h game-input.h \
- game-world.h generate.h monster.h target.h mon-predicate.h mon-timed.h \
- list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h list-room-flags.h init.h datafile.h parser.h \
- list-parser-errors.h mon-attack.h mon-desc.h mon-lore.h z-textblock.h \
- mon-spell.h mon-util.h mon-msg.h list-mon-message.h obj-chest.h \
- obj-desc.h obj-gear.h list-equip-slots.h obj-ignore.h \
- list-ignore-types.h obj-knowledge.h obj-pile.h obj-util.h \
- player-attack.h player-calcs.h player-path.h player-quest.h \
- player-timed.h list-player-timed.h player-util.h project.h source.h \
- list-projections.h store.h trap.h list-trap-flags.h
+ list-player-flags.h borrowed-door.h cave.h objective.h \
+ list-square-flags.h list-terrain-flags.h list-terrain.h cmd-core.h \
+ cmds.h game-input.h game-world.h generate.h monster.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
+ list-room-flags.h init.h datafile.h parser.h list-parser-errors.h \
+ mon-attack.h mon-desc.h mon-lore.h z-textblock.h mon-spell.h mon-util.h \
+ mon-msg.h list-mon-message.h obj-chest.h obj-desc.h obj-gear.h \
+ list-equip-slots.h obj-ignore.h list-ignore-types.h obj-knowledge.h \
+ obj-pile.h obj-util.h player-attack.h player-calcs.h player-path.h \
+ player-quest.h player-timed.h list-player-timed.h player-util.h \
+ project.h source.h list-projections.h store.h trap.h list-trap-flags.h
 ./cmd-core.o: cmd-core.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
  z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
  list-message.h player.h guid.h obj-properties.h z-file.h list-tvals.h \
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cmds.h cave.h list-square-flags.h \
+ list-player-flags.h cmds.h cave.h objective.h list-square-flags.h \
  list-terrain-flags.h list-terrain.h cmd-core.h effects-info.h \
  z-textblock.h game-input.h game-world.h obj-chest.h obj-desc.h \
  obj-tval.h obj-util.h player-attack.h player-birth.h player-calcs.h \
@@ -111,7 +114,7 @@ depgen:
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h buildid.h cave.h list-square-flags.h \
+ list-player-flags.h buildid.h cave.h objective.h list-square-flags.h \
  list-terrain-flags.h list-terrain.h cmd-core.h cmds.h game-input.h \
  init.h datafile.h parser.h list-parser-errors.h mon-lore.h z-textblock.h \
  monster.h target.h mon-predicate.h mon-timed.h list-mon-timed.h \
@@ -124,9 +127,9 @@ depgen:
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h cmd-core.h cmds.h effects.h source.h player-attack.h \
- list-effects.h game-input.h init.h datafile.h parser.h \
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h cmd-core.h cmds.h effects.h source.h \
+ player-attack.h list-effects.h game-input.h init.h datafile.h parser.h \
  list-parser-errors.h obj-desc.h obj-gear.h list-equip-slots.h \
  obj-ignore.h list-ignore-types.h obj-info.h z-textblock.h \
  obj-knowledge.h obj-make.h obj-pile.h obj-tval.h obj-util.h \
@@ -138,13 +141,13 @@ depgen:
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h cmds.h cmd-core.h game-input.h generate.h monster.h \
- target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
- list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
- list-room-flags.h init.h datafile.h parser.h list-parser-errors.h \
- mon-lore.h z-textblock.h mon-util.h mon-msg.h list-mon-message.h \
- obj-desc.h obj-gear.h list-equip-slots.h obj-ignore.h \
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h cmds.h cmd-core.h game-input.h \
+ generate.h monster.h target.h mon-predicate.h mon-timed.h \
+ list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
+ list-mon-spells.h list-room-flags.h init.h datafile.h parser.h \
+ list-parser-errors.h mon-lore.h z-textblock.h mon-util.h mon-msg.h \
+ list-mon-message.h obj-desc.h obj-gear.h list-equip-slots.h obj-ignore.h \
  list-ignore-types.h obj-pile.h obj-tval.h obj-util.h player-attack.h \
  player-calcs.h player-history.h list-history-types.h player-util.h \
  trap.h list-trap-flags.h
@@ -154,7 +157,7 @@ depgen:
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cmds.h cave.h list-square-flags.h \
+ list-player-flags.h cmds.h cave.h objective.h list-square-flags.h \
  list-terrain-flags.h list-terrain.h cmd-core.h wizard.h
 ./cmd-wizard.o: cmd-wizard.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
@@ -162,19 +165,19 @@ depgen:
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cmds.h cave.h list-square-flags.h \
+ list-player-flags.h cmds.h cave.h objective.h list-square-flags.h \
  list-terrain-flags.h list-terrain.h cmd-core.h effects.h source.h \
  player-attack.h list-effects.h game-input.h gen-region.h gen-clash.h \
- gen-scene.h generate.h monster.h target.h mon-predicate.h mon-timed.h \
- list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h list-room-flags.h init.h datafile.h parser.h \
- list-parser-errors.h mon-faction.h mon-lore.h z-textblock.h mon-make.h \
- mon-util.h mon-msg.h list-mon-message.h obj-curse.h obj-desc.h \
- obj-gear.h list-equip-slots.h obj-knowledge.h obj-make.h obj-pile.h \
- obj-power.h obj-tval.h obj-util.h player-calcs.h player-timed.h \
- list-player-timed.h player-util.h project.h list-projections.h trap.h \
- list-trap-flags.h ui-input.h ui-event.h ui-term.h ui-map.h ui-output.h \
- wizard.h
+ gen-objective.h gen-scene.h generate.h monster.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
+ list-room-flags.h init.h datafile.h parser.h list-parser-errors.h \
+ mon-faction.h mon-lore.h z-textblock.h mon-make.h mon-util.h mon-msg.h \
+ list-mon-message.h obj-curse.h obj-desc.h obj-gear.h list-equip-slots.h \
+ obj-knowledge.h obj-make.h obj-pile.h obj-power.h obj-tval.h obj-util.h \
+ player-calcs.h player-timed.h list-player-timed.h player-util.h \
+ project.h list-projections.h trap.h list-trap-flags.h ui-input.h \
+ ui-event.h ui-term.h ui-map.h ui-output.h wizard.h
 ./datafile.o: datafile.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
  z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
  list-message.h player.h guid.h obj-properties.h z-file.h list-tvals.h \
@@ -182,7 +185,7 @@ depgen:
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
  list-player-flags.h datafile.h parser.h list-parser-errors.h \
- game-world.h cave.h list-square-flags.h list-terrain-flags.h \
+ game-world.h cave.h objective.h list-square-flags.h list-terrain-flags.h \
  list-terrain.h init.h
 ./debug.o: debug.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
  z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
@@ -196,28 +199,28 @@ depgen:
  z-form.h z-virt.h z-dice.h z-rand.h z-expression.h obj-properties.h \
  z-file.h list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h list-elements.h list-origins.h player-attack.h \
- cmd-core.h cmds.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h list-effects.h game-input.h player.h guid.h option.h \
- list-options.h list-player-flags.h init.h z-util.h datafile.h parser.h \
- list-parser-errors.h mon-desc.h monster.h target.h mon-predicate.h \
- mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
- list-mon-race-flags.h list-mon-spells.h mon-make.h mon-spell.h \
- mon-util.h mon-msg.h list-mon-message.h obj-desc.h obj-knowledge.h \
- angband.h z-color.h config.h game-event.h message.h list-message.h \
- obj-util.h player-calcs.h player-history.h list-history-types.h \
- player-timed.h list-player-timed.h player-util.h project.h \
- list-projections.h trap.h list-trap-flags.h
+ cmd-core.h cmds.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h list-effects.h game-input.h player.h \
+ guid.h option.h list-options.h list-player-flags.h init.h z-util.h \
+ datafile.h parser.h list-parser-errors.h mon-desc.h monster.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h mon-make.h \
+ mon-spell.h mon-util.h mon-msg.h list-mon-message.h obj-desc.h \
+ obj-knowledge.h angband.h z-color.h config.h game-event.h message.h \
+ list-message.h obj-util.h player-calcs.h player-history.h \
+ list-history-types.h player-timed.h list-player-timed.h player-util.h \
+ project.h list-projections.h trap.h list-trap-flags.h
 ./effect-handler-general.o: effect-handler-general.c borrowed-door.h cave.h \
- z-type.h h-basic.h z-bitflag.h z-form.h z-virt.h list-square-flags.h \
- list-terrain-flags.h list-terrain.h effect-handler.h effects.h source.h \
- object.h z-quark.h z-dice.h z-rand.h z-expression.h obj-properties.h \
- z-file.h list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
- list-object-modifiers.h list-elements.h list-origins.h player-attack.h \
- cmd-core.h cmds.h list-effects.h game-input.h player.h guid.h option.h \
- list-options.h list-player-flags.h game-world.h generate.h monster.h \
- target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
- list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
- list-room-flags.h init.h z-util.h datafile.h parser.h \
+ z-type.h h-basic.h z-bitflag.h z-form.h z-virt.h objective.h \
+ list-square-flags.h list-terrain-flags.h list-terrain.h effect-handler.h \
+ effects.h source.h object.h z-quark.h z-dice.h z-rand.h z-expression.h \
+ obj-properties.h z-file.h list-tvals.h list-object-flags.h \
+ list-kind-flags.h list-stats.h list-object-modifiers.h list-elements.h \
+ list-origins.h player-attack.h cmd-core.h cmds.h list-effects.h \
+ game-input.h player.h guid.h option.h list-options.h list-player-flags.h \
+ game-world.h generate.h monster.h target.h mon-predicate.h mon-timed.h \
+ list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
+ list-mon-spells.h list-room-flags.h init.h z-util.h datafile.h parser.h \
  list-parser-errors.h magic-jar.h mon-ally.h mon-desc.h mon-lore.h \
  z-textblock.h mon-make.h mon-scene.h mon-summon.h mon-util.h mon-msg.h \
  list-mon-message.h obj-chest.h obj-curse.h obj-desc.h obj-gear.h \
@@ -233,31 +236,31 @@ depgen:
  obj-properties.h z-file.h list-tvals.h list-object-flags.h \
  list-kind-flags.h list-stats.h list-object-modifiers.h object.h \
  z-quark.h z-dice.h z-expression.h list-elements.h list-origins.h \
- option.h list-options.h list-player-flags.h cave.h list-square-flags.h \
- list-terrain-flags.h list-terrain.h effect-handler.h effects.h source.h \
- player-attack.h cmd-core.h cmds.h list-effects.h game-input.h init.h \
- datafile.h parser.h list-parser-errors.h obj-desc.h obj-gear.h \
- list-equip-slots.h obj-pile.h obj-stash.h obj-util.h project.h \
- list-projections.h target.h mon-predicate.h telekinesis.h \
+ option.h list-options.h list-player-flags.h cave.h objective.h \
+ list-square-flags.h list-terrain-flags.h list-terrain.h effect-handler.h \
+ effects.h source.h player-attack.h cmd-core.h cmds.h list-effects.h \
+ game-input.h init.h datafile.h parser.h list-parser-errors.h obj-desc.h \
+ obj-gear.h list-equip-slots.h obj-pile.h obj-stash.h obj-util.h \
+ project.h list-projections.h target.h mon-predicate.h telekinesis.h \
  terrain-react.h
 ./effects-info.o: effects-info.c effects-info.h z-dice.h h-basic.h z-rand.h \
  z-expression.h z-textblock.h z-file.h effects.h source.h object.h \
  z-type.h z-quark.h z-bitflag.h z-form.h z-virt.h obj-properties.h \
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h list-elements.h list-origins.h player-attack.h \
- cmd-core.h cmds.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h list-effects.h init.h z-util.h datafile.h parser.h \
- list-parser-errors.h message.h list-message.h mon-summon.h monster.h \
- target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
- player.h guid.h option.h list-options.h list-player-flags.h \
- list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h obj-info.h \
- player-timed.h list-player-timed.h project.h list-projections.h \
- z-color.h
+ cmd-core.h cmds.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h list-effects.h init.h z-util.h \
+ datafile.h parser.h list-parser-errors.h message.h list-message.h \
+ mon-summon.h monster.h target.h mon-predicate.h mon-timed.h \
+ list-mon-timed.h mon-blows.h player.h guid.h option.h list-options.h \
+ list-player-flags.h list-mon-temp-flags.h list-mon-race-flags.h \
+ list-mon-spells.h obj-info.h player-timed.h list-player-timed.h \
+ project.h list-projections.h z-color.h
 ./effects.o: effects.c effects.h source.h object.h z-type.h h-basic.h \
  z-quark.h z-bitflag.h z-form.h z-virt.h z-dice.h z-rand.h z-expression.h \
  obj-properties.h z-file.h list-tvals.h list-object-flags.h \
  list-kind-flags.h list-stats.h list-object-modifiers.h list-elements.h \
- list-origins.h player-attack.h cmd-core.h cmds.h cave.h \
+ list-origins.h player-attack.h cmd-core.h cmds.h cave.h objective.h \
  list-square-flags.h list-terrain-flags.h list-terrain.h list-effects.h \
  effect-handler.h game-input.h player.h guid.h option.h list-options.h \
  list-player-flags.h init.h z-util.h datafile.h parser.h \
@@ -285,7 +288,7 @@ depgen:
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cmds.h cave.h list-square-flags.h \
+ list-player-flags.h cmds.h cave.h objective.h list-square-flags.h \
  list-terrain-flags.h list-terrain.h cmd-core.h effects.h source.h \
  player-attack.h list-effects.h game-world.h gen-region.h generate.h \
  monster.h target.h mon-predicate.h mon-timed.h list-mon-timed.h \
@@ -302,38 +305,39 @@ depgen:
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h datafile.h parser.h list-parser-errors.h game-input.h \
- cmd-core.h game-world.h gen-clash.h gen-region.h gen-scene.h generate.h \
- monster.h target.h mon-predicate.h mon-timed.h list-mon-timed.h \
- mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h list-room-flags.h init.h magic-jar.h mon-grudge.h \
- mon-follow.h mon-make.h mon-move.h mon-spell.h obj-pile.h obj-tval.h \
- obj-util.h player-history.h list-history-types.h player-quest.h \
- player-util.h trap.h list-trap-flags.h z-queue.h list-dun-profiles.h \
- list-rooms.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h datafile.h parser.h \
+ list-parser-errors.h game-input.h cmd-core.h game-world.h gen-clash.h \
+ gen-region.h gen-objective.h gen-scene.h generate.h monster.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
+ list-room-flags.h init.h magic-jar.h mon-grudge.h mon-follow.h \
+ mon-make.h mon-move.h mon-spell.h obj-pile.h obj-tval.h obj-util.h \
+ player-history.h list-history-types.h player-quest.h player-util.h \
+ trap.h list-trap-flags.h z-queue.h list-dun-profiles.h list-rooms.h
 ./gen-cave.o: gen-cave.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
  z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
  list-message.h player.h guid.h obj-properties.h z-file.h list-tvals.h \
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h datafile.h parser.h list-parser-errors.h game-world.h \
- generate.h monster.h target.h mon-predicate.h mon-timed.h \
- list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h list-room-flags.h init.h mon-group.h mon-make.h \
- mon-spell.h mon-util.h mon-msg.h list-mon-message.h player-util.h \
- cmd-core.h store.h trap.h list-trap-flags.h z-queue.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h datafile.h parser.h \
+ list-parser-errors.h game-world.h generate.h monster.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
+ list-room-flags.h init.h mon-group.h mon-make.h mon-spell.h mon-util.h \
+ mon-msg.h list-mon-message.h player-util.h cmd-core.h store.h trap.h \
+ list-trap-flags.h z-queue.h
 ./gen-chunk.o: gen-chunk.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h game-world.h generate.h monster.h target.h \
- mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h game-world.h generate.h monster.h \
+ target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
  list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
  list-room-flags.h init.h datafile.h parser.h list-parser-errors.h \
  mon-group.h mon-make.h obj-util.h trap.h list-trap-flags.h
@@ -343,81 +347,98 @@ depgen:
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h generate.h monster.h target.h mon-predicate.h mon-timed.h \
- list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h list-room-flags.h init.h datafile.h parser.h \
- list-parser-errors.h mon-make.h mon-spell.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h generate.h monster.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
+ list-room-flags.h init.h datafile.h parser.h list-parser-errors.h \
+ mon-make.h mon-spell.h
 ./gen-region.o: gen-region.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h datafile.h parser.h list-parser-errors.h game-world.h \
- gen-region.h generate.h monster.h target.h mon-predicate.h mon-timed.h \
- list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h list-room-flags.h init.h obj-tval.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h datafile.h parser.h \
+ list-parser-errors.h game-world.h gen-region.h generate.h monster.h \
+ target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
+ list-room-flags.h init.h obj-tval.h
 ./gen-clash.o: gen-clash.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h gen-clash.h gen-site.h generate.h monster.h target.h \
- mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
- list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
- list-room-flags.h init.h datafile.h parser.h list-parser-errors.h \
- mon-faction.h mon-group.h mon-make.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h gen-clash.h gen-site.h generate.h \
+ monster.h target.h mon-predicate.h mon-timed.h list-mon-timed.h \
+ mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
+ list-mon-spells.h list-room-flags.h init.h datafile.h parser.h \
+ list-parser-errors.h mon-faction.h mon-group.h mon-make.h
 ./gen-site.o: gen-site.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
  z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
  list-message.h player.h guid.h obj-properties.h z-file.h list-tvals.h \
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h gen-site.h monster.h target.h mon-predicate.h mon-timed.h \
- list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h gen-site.h monster.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h
+./gen-objective.o: gen-objective.c angband.h h-basic.h z-bitflag.h z-form.h \
+ z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
+ message.h list-message.h player.h guid.h obj-properties.h z-file.h \
+ list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
+ list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
+ list-elements.h list-origins.h option.h list-options.h \
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h datafile.h parser.h \
+ list-parser-errors.h gen-objective.h gen-scene.h gen-site.h generate.h \
+ monster.h target.h mon-predicate.h mon-timed.h list-mon-timed.h \
+ mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
+ list-mon-spells.h list-room-flags.h init.h mon-make.h mon-util.h \
+ mon-msg.h list-mon-message.h trap.h list-trap-flags.h
 ./gen-scene.o: gen-scene.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h datafile.h parser.h list-parser-errors.h gen-scene.h \
- gen-site.h generate.h monster.h target.h mon-predicate.h mon-timed.h \
- list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h list-room-flags.h init.h mon-group.h mon-make.h \
- mon-scene.h obj-tval.h obj-util.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h datafile.h parser.h \
+ list-parser-errors.h gen-scene.h gen-site.h generate.h monster.h \
+ target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
+ list-room-flags.h init.h mon-group.h mon-make.h mon-scene.h obj-tval.h \
+ obj-util.h
 ./gen-room.o: gen-room.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
  z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
  list-message.h player.h guid.h obj-properties.h z-file.h list-tvals.h \
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h datafile.h parser.h list-parser-errors.h gen-region.h \
- generate.h monster.h target.h mon-predicate.h mon-timed.h \
- list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h list-room-flags.h init.h mon-group.h mon-make.h \
- mon-spell.h obj-tval.h trap.h list-trap-flags.h z-queue.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h datafile.h parser.h \
+ list-parser-errors.h gen-region.h generate.h monster.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
+ list-room-flags.h init.h mon-group.h mon-make.h mon-spell.h obj-tval.h \
+ trap.h list-trap-flags.h z-queue.h
 ./gen-util.o: gen-util.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
  z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
  list-message.h player.h guid.h obj-properties.h z-file.h list-tvals.h \
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h datafile.h parser.h list-parser-errors.h generate.h \
- monster.h target.h mon-predicate.h mon-timed.h list-mon-timed.h \
- mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h list-room-flags.h init.h mon-make.h mon-spell.h \
- obj-make.h obj-pile.h obj-tval.h obj-util.h player-util.h cmd-core.h \
- trap.h list-trap-flags.h z-queue.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h datafile.h parser.h \
+ list-parser-errors.h generate.h monster.h target.h mon-predicate.h \
+ mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
+ list-mon-race-flags.h list-mon-spells.h list-room-flags.h init.h \
+ mon-make.h mon-spell.h obj-make.h obj-pile.h obj-tval.h obj-util.h \
+ player-util.h cmd-core.h trap.h list-trap-flags.h z-queue.h
 ./grafmode.o: grafmode.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
  z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
  list-message.h player.h guid.h obj-properties.h z-file.h list-tvals.h \
@@ -433,7 +454,7 @@ depgen:
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h buildid.h cave.h list-square-flags.h \
+ list-player-flags.h buildid.h cave.h objective.h list-square-flags.h \
  list-terrain-flags.h list-terrain.h cmds.h cmd-core.h datafile.h \
  parser.h list-parser-errors.h effects.h source.h player-attack.h \
  list-effects.h game-world.h generate.h monster.h target.h \
@@ -454,34 +475,35 @@ depgen:
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h effects.h source.h player-attack.h cmd-core.h cmds.h \
- list-effects.h game-world.h generate.h monster.h target.h \
- mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h effects.h source.h player-attack.h \
+ cmd-core.h cmds.h list-effects.h game-world.h generate.h monster.h \
+ target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
  list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
  list-room-flags.h init.h datafile.h parser.h list-parser-errors.h \
  mon-group.h mon-lore.h z-textblock.h mon-make.h mon-spell.h mon-util.h \
- mon-msg.h list-mon-message.h gen-scene.h obj-curse.h obj-gear.h \
- list-equip-slots.h obj-ignore.h list-ignore-types.h obj-init.h \
- obj-knowledge.h obj-make.h obj-pile.h obj-stash.h obj-randart.h \
- list-randart-properties.h obj-slays.h obj-tval.h obj-util.h \
- player-calcs.h player-history.h list-history-types.h player-quest.h \
- player-spell.h player-timed.h list-player-timed.h player-util.h \
- savefile.h store.h trap.h list-trap-flags.h ui-term.h ui-event.h
+ mon-msg.h list-mon-message.h gen-objective.h gen-scene.h obj-curse.h \
+ obj-gear.h list-equip-slots.h obj-ignore.h list-ignore-types.h \
+ obj-init.h obj-knowledge.h obj-make.h obj-pile.h obj-stash.h \
+ obj-randart.h list-randart-properties.h obj-slays.h obj-tval.h \
+ obj-util.h player-calcs.h player-history.h list-history-types.h \
+ player-quest.h player-spell.h player-timed.h list-player-timed.h \
+ player-util.h savefile.h store.h trap.h list-trap-flags.h ui-term.h \
+ ui-event.h
 ./magic-jar.o: magic-jar.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h init.h datafile.h parser.h list-parser-errors.h \
- magic-jar.h monster.h target.h mon-predicate.h mon-timed.h \
- list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h mon-attack.h mon-ally.h mon-charm.h mon-desc.h \
- mon-group.h mon-make.h mon-util.h mon-msg.h list-mon-message.h \
- obj-pile.h obj-util.h player-attack.h cmd-core.h player-calcs.h \
- player-util.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h init.h datafile.h parser.h \
+ list-parser-errors.h magic-jar.h monster.h target.h mon-predicate.h \
+ mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
+ list-mon-race-flags.h list-mon-spells.h mon-attack.h mon-ally.h \
+ mon-charm.h mon-desc.h mon-group.h mon-make.h mon-util.h mon-msg.h \
+ list-mon-message.h obj-pile.h obj-util.h player-attack.h cmd-core.h \
+ player-calcs.h player-util.h
 ./message.o: message.c z-virt.h h-basic.h z-color.h z-util.h message.h \
  list-message.h game-event.h z-type.h option.h z-file.h list-options.h \
  init.h z-bitflag.h z-form.h z-rand.h datafile.h object.h z-quark.h \
@@ -495,11 +517,11 @@ depgen:
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h magic-jar.h monster.h target.h mon-predicate.h \
- mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
- list-mon-race-flags.h list-mon-spells.h mon-ally.h mon-attack.h \
- mon-charm.h mon-feud.h mon-lore.h z-textblock.h mon-msg.h \
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h magic-jar.h monster.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h mon-ally.h \
+ mon-attack.h mon-charm.h mon-feud.h mon-lore.h z-textblock.h mon-msg.h \
  list-mon-message.h mon-path.h mon-scene.h mon-spell.h mon-util.h \
  player-timed.h list-player-timed.h project.h source.h list-projections.h
 ./mon-attack.o: mon-attack.c angband.h h-basic.h z-bitflag.h z-form.h \
@@ -508,15 +530,15 @@ depgen:
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h effects.h source.h player-attack.h cmd-core.h cmds.h \
- list-effects.h init.h datafile.h parser.h list-parser-errors.h \
- magic-jar.h monster.h target.h mon-predicate.h mon-timed.h \
- list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h mon-ally.h mon-attack.h mon-desc.h mon-lore.h \
- z-textblock.h mon-spell.h mon-util.h mon-msg.h list-mon-message.h \
- obj-knowledge.h player-calcs.h player-timed.h list-player-timed.h \
- player-util.h project.h list-projections.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h effects.h source.h player-attack.h \
+ cmd-core.h cmds.h list-effects.h init.h datafile.h parser.h \
+ list-parser-errors.h magic-jar.h monster.h target.h mon-predicate.h \
+ mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
+ list-mon-race-flags.h list-mon-spells.h mon-ally.h mon-attack.h \
+ mon-desc.h mon-lore.h z-textblock.h mon-spell.h mon-util.h mon-msg.h \
+ list-mon-message.h obj-knowledge.h player-calcs.h player-timed.h \
+ list-player-timed.h player-util.h project.h list-projections.h
 ./mon-blows.o: mon-blows.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
@@ -524,27 +546,27 @@ depgen:
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
  list-player-flags.h effects.h source.h player-attack.h cmd-core.h cmds.h \
- cave.h list-square-flags.h list-terrain-flags.h list-terrain.h \
- list-effects.h init.h datafile.h parser.h list-parser-errors.h monster.h \
- target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
- list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
- mon-attack.h mon-desc.h mon-lore.h z-textblock.h mon-make.h mon-msg.h \
- list-mon-message.h mon-util.h obj-desc.h obj-gear.h list-equip-slots.h \
- obj-make.h obj-pile.h obj-slays.h obj-tval.h obj-util.h player-calcs.h \
- player-timed.h list-player-timed.h player-util.h project.h \
- list-projections.h
+ cave.h objective.h list-square-flags.h list-terrain-flags.h \
+ list-terrain.h list-effects.h init.h datafile.h parser.h \
+ list-parser-errors.h monster.h target.h mon-predicate.h mon-timed.h \
+ list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
+ list-mon-spells.h mon-attack.h mon-desc.h mon-lore.h z-textblock.h \
+ mon-make.h mon-msg.h list-mon-message.h mon-util.h obj-desc.h obj-gear.h \
+ list-equip-slots.h obj-make.h obj-pile.h obj-slays.h obj-tval.h \
+ obj-util.h player-calcs.h player-timed.h list-player-timed.h \
+ player-util.h project.h list-projections.h
 ./mon-charm.o: mon-charm.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h mon-charm.h monster.h target.h mon-predicate.h \
- mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
- list-mon-race-flags.h list-mon-spells.h mon-group.h mon-pursue.h \
- mon-scene.h mon-util.h mon-msg.h list-mon-message.h player-util.h \
- cmd-core.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h mon-charm.h monster.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
+ mon-group.h mon-pursue.h mon-scene.h mon-util.h mon-msg.h \
+ list-mon-message.h player-util.h cmd-core.h
 ./mon-desc.o: mon-desc.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
  z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
  list-message.h player.h guid.h obj-properties.h z-file.h list-tvals.h \
@@ -552,8 +574,8 @@ depgen:
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
  list-player-flags.h game-input.h cmd-core.h mon-desc.h monster.h cave.h \
- list-square-flags.h list-terrain-flags.h list-terrain.h target.h \
- mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ objective.h list-square-flags.h list-terrain-flags.h list-terrain.h \
+ target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
  list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h
 ./mon-follow.o: mon-follow.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
@@ -561,9 +583,9 @@ depgen:
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h mon-follow.h mon-make.h monster.h target.h \
- mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h mon-follow.h mon-make.h monster.h \
+ target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
  list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h
 ./mon-group.o: mon-group.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
@@ -571,24 +593,25 @@ depgen:
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h init.h datafile.h parser.h list-parser-errors.h \
- mon-group.h monster.h target.h mon-predicate.h mon-timed.h \
- list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h mon-make.h mon-util.h mon-msg.h list-mon-message.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h init.h datafile.h parser.h \
+ list-parser-errors.h mon-group.h monster.h target.h mon-predicate.h \
+ mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
+ list-mon-race-flags.h list-mon-spells.h mon-make.h mon-util.h mon-msg.h \
+ list-mon-message.h
 ./mon-grudge.o: mon-grudge.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h generate.h monster.h target.h mon-predicate.h mon-timed.h \
- list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h list-room-flags.h init.h datafile.h parser.h \
- list-parser-errors.h mon-desc.h mon-grudge.h mon-make.h mon-msg.h \
- list-mon-message.h mon-pursue.h mon-sense.h mon-util.h player-util.h \
- cmd-core.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h generate.h monster.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
+ list-room-flags.h init.h datafile.h parser.h list-parser-errors.h \
+ mon-desc.h mon-grudge.h mon-make.h mon-msg.h list-mon-message.h \
+ mon-pursue.h mon-sense.h mon-util.h player-util.h cmd-core.h
 ./mon-init.o: mon-init.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
  z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
  list-message.h player.h guid.h obj-properties.h z-file.h list-tvals.h \
@@ -596,15 +619,16 @@ depgen:
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
  list-player-flags.h datafile.h parser.h list-parser-errors.h effects.h \
- source.h player-attack.h cmd-core.h cmds.h cave.h list-square-flags.h \
- list-terrain-flags.h list-terrain.h list-effects.h generate.h monster.h \
- target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
- list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
- list-room-flags.h init.h mon-init.h mon-lore.h z-textblock.h mon-msg.h \
- list-mon-message.h mon-spell.h mon-util.h obj-tval.h obj-util.h \
- player-spell.h project.h list-projections.h visuals.h
+ source.h player-attack.h cmd-core.h cmds.h cave.h objective.h \
+ list-square-flags.h list-terrain-flags.h list-terrain.h list-effects.h \
+ generate.h monster.h target.h mon-predicate.h mon-timed.h \
+ list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
+ list-mon-spells.h list-room-flags.h init.h mon-init.h mon-lore.h \
+ z-textblock.h mon-msg.h list-mon-message.h mon-spell.h mon-util.h \
+ obj-tval.h obj-util.h player-spell.h project.h list-projections.h \
+ visuals.h
 ./mon-list.o: mon-list.c game-world.h cave.h z-type.h h-basic.h z-bitflag.h \
- z-form.h z-virt.h list-square-flags.h list-terrain-flags.h \
+ z-form.h z-virt.h objective.h list-square-flags.h list-terrain-flags.h \
  list-terrain.h mon-desc.h monster.h z-rand.h target.h mon-predicate.h \
  mon-timed.h list-mon-timed.h mon-blows.h player.h guid.h \
  obj-properties.h z-file.h list-tvals.h list-object-flags.h \
@@ -621,8 +645,8 @@ depgen:
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
  list-player-flags.h effects.h source.h player-attack.h cmd-core.h cmds.h \
- cave.h list-square-flags.h list-terrain-flags.h list-terrain.h \
- list-effects.h game-world.h init.h datafile.h parser.h \
+ cave.h objective.h list-square-flags.h list-terrain-flags.h \
+ list-terrain.h list-effects.h game-world.h init.h datafile.h parser.h \
  list-parser-errors.h mon-attack.h monster.h target.h mon-predicate.h \
  mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
  list-mon-race-flags.h list-mon-spells.h mon-init.h mon-lore.h \
@@ -636,10 +660,10 @@ depgen:
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h alloc.h game-world.h cave.h list-square-flags.h \
- list-terrain-flags.h list-terrain.h gen-region.h init.h datafile.h \
- parser.h list-parser-errors.h mon-group.h monster.h target.h \
- mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-player-flags.h alloc.h game-world.h cave.h objective.h \
+ list-square-flags.h list-terrain-flags.h list-terrain.h gen-region.h \
+ init.h datafile.h parser.h list-parser-errors.h mon-group.h monster.h \
+ target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
  list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
  mon-grudge.h mon-lore.h z-textblock.h mon-make.h mon-util.h mon-msg.h \
  list-mon-message.h obj-knowledge.h obj-make.h obj-pile.h obj-tval.h \
@@ -650,62 +674,64 @@ depgen:
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h borrowed-door.h cave.h list-square-flags.h \
- list-terrain-flags.h list-terrain.h game-input.h cmd-core.h game-world.h \
- init.h datafile.h parser.h list-parser-errors.h magic-jar.h monster.h \
- target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
- list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h mon-ally.h \
- mon-attack.h mon-charm.h mon-desc.h mon-feud.h mon-group.h mon-grudge.h \
- mon-lore.h z-textblock.h mon-make.h mon-move.h mon-pursue.h mon-scene.h \
- mon-sense.h mon-spell.h mon-tactics.h mon-util.h mon-msg.h \
- list-mon-message.h obj-desc.h obj-ignore.h list-ignore-types.h \
- obj-knowledge.h obj-pile.h obj-slays.h obj-tval.h obj-util.h \
- player-calcs.h player-timed.h list-player-timed.h player-util.h \
- project.h source.h list-projections.h trap.h list-trap-flags.h
+ list-player-flags.h borrowed-door.h cave.h objective.h \
+ list-square-flags.h list-terrain-flags.h list-terrain.h game-input.h \
+ cmd-core.h game-world.h init.h datafile.h parser.h list-parser-errors.h \
+ magic-jar.h monster.h target.h mon-predicate.h mon-timed.h \
+ list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
+ list-mon-spells.h mon-ally.h mon-attack.h mon-charm.h mon-desc.h \
+ mon-feud.h mon-group.h mon-grudge.h mon-lore.h z-textblock.h mon-make.h \
+ mon-move.h mon-pursue.h mon-scene.h mon-sense.h mon-spell.h \
+ mon-tactics.h mon-util.h mon-msg.h list-mon-message.h obj-desc.h \
+ obj-ignore.h list-ignore-types.h obj-knowledge.h obj-pile.h obj-slays.h \
+ obj-tval.h obj-util.h player-calcs.h player-timed.h list-player-timed.h \
+ player-util.h project.h source.h list-projections.h trap.h \
+ list-trap-flags.h
 ./mon-msg.o: mon-msg.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
  z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
  list-message.h player.h guid.h obj-properties.h z-file.h list-tvals.h \
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h mon-desc.h monster.h cave.h list-square-flags.h \
- list-terrain-flags.h list-terrain.h target.h mon-predicate.h mon-timed.h \
- list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h mon-msg.h list-mon-message.h mon-util.h game-input.h \
- cmd-core.h player-calcs.h
+ list-player-flags.h mon-desc.h monster.h cave.h objective.h \
+ list-square-flags.h list-terrain-flags.h list-terrain.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h mon-msg.h \
+ list-mon-message.h mon-util.h game-input.h cmd-core.h player-calcs.h
 ./mon-path.o: mon-path.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
  z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
  list-message.h player.h guid.h obj-properties.h z-file.h list-tvals.h \
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h generate.h monster.h target.h mon-predicate.h mon-timed.h \
- list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h list-room-flags.h mon-path.h mon-util.h mon-msg.h \
- list-mon-message.h z-queue.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h generate.h monster.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
+ list-room-flags.h mon-path.h mon-util.h mon-msg.h list-mon-message.h \
+ z-queue.h
 ./mon-predicate.o: mon-predicate.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h mon-group.h monster.h target.h mon-predicate.h \
- mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
- list-mon-race-flags.h list-mon-spells.h mon-spell.h mon-util.h mon-msg.h \
- list-mon-message.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h mon-group.h monster.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
+ mon-spell.h mon-util.h mon-msg.h list-mon-message.h
 ./mon-pursue.o: mon-pursue.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h mon-path.h monster.h target.h mon-predicate.h mon-timed.h \
- list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h mon-pursue.h mon-sense.h mon-util.h mon-msg.h \
- list-mon-message.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h mon-path.h monster.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
+ mon-pursue.h mon-sense.h mon-util.h mon-msg.h list-mon-message.h
 ./mon-faction.o: mon-faction.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
@@ -713,44 +739,47 @@ depgen:
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
  list-player-flags.h datafile.h parser.h list-parser-errors.h init.h \
- mon-faction.h mon-util.h monster.h cave.h list-square-flags.h \
- list-terrain-flags.h list-terrain.h target.h mon-predicate.h mon-timed.h \
- list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h mon-msg.h list-mon-message.h
+ mon-faction.h mon-util.h monster.h cave.h objective.h \
+ list-square-flags.h list-terrain-flags.h list-terrain.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h mon-msg.h \
+ list-mon-message.h
 ./mon-feud.o: mon-feud.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
  z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
  list-message.h player.h guid.h obj-properties.h z-file.h list-tvals.h \
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h mon-desc.h monster.h target.h mon-predicate.h mon-timed.h \
- list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h mon-faction.h mon-feud.h mon-scene.h mon-sense.h \
- player-util.h cmd-core.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h mon-desc.h monster.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
+ mon-faction.h mon-feud.h mon-scene.h mon-sense.h player-util.h \
+ cmd-core.h
 ./mon-scene.o: mon-scene.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h gen-scene.h mon-desc.h monster.h target.h mon-predicate.h \
- mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
- list-mon-race-flags.h list-mon-spells.h mon-scene.h mon-sense.h \
- mon-util.h mon-msg.h list-mon-message.h player-calcs.h player-util.h \
- cmd-core.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h gen-scene.h mon-desc.h monster.h \
+ target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
+ mon-scene.h mon-sense.h mon-util.h mon-msg.h list-mon-message.h \
+ player-calcs.h player-util.h cmd-core.h
 ./mon-sense.o: mon-sense.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h init.h datafile.h parser.h list-parser-errors.h \
- magic-jar.h monster.h target.h mon-predicate.h mon-timed.h \
- list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h mon-sense.h player-timed.h list-player-timed.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h init.h datafile.h parser.h \
+ list-parser-errors.h magic-jar.h monster.h target.h mon-predicate.h \
+ mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
+ list-mon-race-flags.h list-mon-spells.h mon-sense.h player-timed.h \
+ list-player-timed.h
 ./mon-spell.o: mon-spell.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
@@ -758,37 +787,37 @@ depgen:
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
  list-player-flags.h effects.h source.h player-attack.h cmd-core.h cmds.h \
- cave.h list-square-flags.h list-terrain-flags.h list-terrain.h \
- list-effects.h init.h datafile.h parser.h list-parser-errors.h \
- mon-attack.h monster.h target.h mon-predicate.h mon-timed.h \
- list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h mon-desc.h mon-lore.h z-textblock.h mon-msg.h \
- list-mon-message.h mon-make.h mon-spell.h mon-util.h obj-knowledge.h \
- player-timed.h list-player-timed.h player-util.h project.h \
- list-projections.h
+ cave.h objective.h list-square-flags.h list-terrain-flags.h \
+ list-terrain.h list-effects.h init.h datafile.h parser.h \
+ list-parser-errors.h mon-attack.h monster.h target.h mon-predicate.h \
+ mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
+ list-mon-race-flags.h list-mon-spells.h mon-desc.h mon-lore.h \
+ z-textblock.h mon-msg.h list-mon-message.h mon-make.h mon-spell.h \
+ mon-util.h obj-knowledge.h player-timed.h list-player-timed.h \
+ player-util.h project.h list-projections.h
 ./mon-summon.o: mon-summon.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h datafile.h parser.h list-parser-errors.h game-world.h \
- init.h mon-group.h monster.h target.h mon-predicate.h mon-timed.h \
- list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h mon-make.h mon-summon.h mon-util.h mon-msg.h \
- list-mon-message.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h datafile.h parser.h \
+ list-parser-errors.h game-world.h init.h mon-group.h monster.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h mon-make.h \
+ mon-summon.h mon-util.h mon-msg.h list-mon-message.h
 ./mon-tactics.o: mon-tactics.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h mon-group.h monster.h target.h mon-predicate.h \
- mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
- list-mon-race-flags.h list-mon-spells.h mon-path.h mon-tactics.h \
- mon-util.h mon-msg.h list-mon-message.h player-timed.h \
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h mon-group.h monster.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h mon-path.h \
+ mon-tactics.h mon-util.h mon-msg.h list-mon-message.h player-timed.h \
  list-player-timed.h project.h source.h list-projections.h
 ./mon-timed.o: mon-timed.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
@@ -796,11 +825,12 @@ depgen:
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h mon-desc.h monster.h cave.h list-square-flags.h \
- list-terrain-flags.h list-terrain.h target.h mon-predicate.h mon-timed.h \
- list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h mon-lore.h z-textblock.h mon-msg.h list-mon-message.h \
- mon-spell.h mon-util.h player-calcs.h
+ list-player-flags.h mon-desc.h monster.h cave.h objective.h \
+ list-square-flags.h list-terrain-flags.h list-terrain.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h mon-lore.h \
+ z-textblock.h mon-msg.h list-mon-message.h mon-spell.h mon-util.h \
+ player-calcs.h
 ./mon-util.o: mon-util.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
  z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
  list-message.h player.h guid.h obj-properties.h z-file.h list-tvals.h \
@@ -808,8 +838,8 @@ depgen:
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
  list-player-flags.h cmd-core.h effects.h source.h player-attack.h cmds.h \
- cave.h list-square-flags.h list-terrain-flags.h list-terrain.h \
- list-effects.h game-world.h init.h datafile.h parser.h \
+ cave.h objective.h list-square-flags.h list-terrain-flags.h \
+ list-terrain.h list-effects.h game-world.h init.h datafile.h parser.h \
  list-parser-errors.h mon-ally.h monster.h target.h mon-predicate.h \
  mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
  list-mon-race-flags.h list-mon-spells.h mon-desc.h mon-grudge.h \
@@ -826,15 +856,15 @@ depgen:
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h effects.h source.h player-attack.h cmd-core.h cmds.h \
- list-effects.h init.h datafile.h parser.h list-parser-errors.h \
- mon-lore.h z-textblock.h monster.h target.h mon-predicate.h mon-timed.h \
- list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h obj-chest.h obj-ignore.h list-ignore-types.h \
- obj-knowledge.h obj-make.h obj-pile.h obj-tval.h obj-util.h \
- player-calcs.h player-spell.h player-timed.h list-player-timed.h \
- player-util.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h effects.h source.h player-attack.h \
+ cmd-core.h cmds.h list-effects.h init.h datafile.h parser.h \
+ list-parser-errors.h mon-lore.h z-textblock.h monster.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
+ obj-chest.h obj-ignore.h list-ignore-types.h obj-knowledge.h obj-make.h \
+ obj-pile.h obj-tval.h obj-util.h player-calcs.h player-spell.h \
+ player-timed.h list-player-timed.h player-util.h
 ./obj-curse.o: obj-curse.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
@@ -842,10 +872,11 @@ depgen:
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
  list-player-flags.h effects.h source.h player-attack.h cmd-core.h cmds.h \
- cave.h list-square-flags.h list-terrain-flags.h list-terrain.h \
- list-effects.h init.h datafile.h parser.h list-parser-errors.h \
- obj-curse.h obj-gear.h list-equip-slots.h obj-knowledge.h obj-pile.h \
- obj-util.h player-timed.h list-player-timed.h player-util.h
+ cave.h objective.h list-square-flags.h list-terrain-flags.h \
+ list-terrain.h list-effects.h init.h datafile.h parser.h \
+ list-parser-errors.h obj-curse.h obj-gear.h list-equip-slots.h \
+ obj-knowledge.h obj-pile.h obj-util.h player-timed.h list-player-timed.h \
+ player-util.h
 ./obj-desc.o: obj-desc.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
  z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
  list-message.h player.h guid.h obj-properties.h z-file.h list-tvals.h \
@@ -863,15 +894,15 @@ depgen:
  list-player-flags.h cmd-core.h init.h datafile.h parser.h \
  list-parser-errors.h obj-desc.h obj-gear.h list-equip-slots.h \
  obj-ignore.h list-ignore-types.h obj-knowledge.h obj-pile.h cave.h \
- list-square-flags.h list-terrain-flags.h list-terrain.h obj-tval.h \
- obj-util.h player-calcs.h player-util.h
+ objective.h list-square-flags.h list-terrain-flags.h list-terrain.h \
+ obj-tval.h obj-util.h player-calcs.h player-util.h
 ./obj-ignore.o: obj-ignore.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cmds.h cave.h list-square-flags.h \
+ list-player-flags.h cmds.h cave.h objective.h list-square-flags.h \
  list-terrain-flags.h list-terrain.h cmd-core.h init.h datafile.h \
  parser.h list-parser-errors.h obj-desc.h obj-gear.h list-equip-slots.h \
  obj-ignore.h list-ignore-types.h obj-knowledge.h obj-pile.h obj-tval.h \
@@ -882,7 +913,7 @@ depgen:
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cmds.h cave.h list-square-flags.h \
+ list-player-flags.h cmds.h cave.h objective.h list-square-flags.h \
  list-terrain-flags.h list-terrain.h cmd-core.h effects.h source.h \
  player-attack.h list-effects.h effects-info.h z-textblock.h game-world.h \
  init.h datafile.h parser.h list-parser-errors.h monster.h target.h \
@@ -898,7 +929,7 @@ depgen:
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
  list-player-flags.h buildid.h datafile.h parser.h list-parser-errors.h \
- effects.h source.h player-attack.h cmd-core.h cmds.h cave.h \
+ effects.h source.h player-attack.h cmd-core.h cmds.h cave.h objective.h \
  list-square-flags.h list-terrain-flags.h list-terrain.h list-effects.h \
  init.h mon-util.h monster.h target.h mon-predicate.h mon-timed.h \
  list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
@@ -912,21 +943,22 @@ depgen:
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h init.h datafile.h parser.h list-parser-errors.h \
- obj-curse.h obj-desc.h obj-gear.h list-equip-slots.h obj-ignore.h \
- list-ignore-types.h obj-knowledge.h obj-pile.h obj-slays.h monster.h \
- target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
- list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h obj-tval.h \
- obj-util.h player-calcs.h player-history.h list-history-types.h \
- player-util.h cmd-core.h project.h source.h list-projections.h store.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h init.h datafile.h parser.h \
+ list-parser-errors.h obj-curse.h obj-desc.h obj-gear.h \
+ list-equip-slots.h obj-ignore.h list-ignore-types.h obj-knowledge.h \
+ obj-pile.h obj-slays.h monster.h target.h mon-predicate.h mon-timed.h \
+ list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
+ list-mon-spells.h obj-tval.h obj-util.h player-calcs.h player-history.h \
+ list-history-types.h player-util.h cmd-core.h project.h source.h \
+ list-projections.h store.h
 ./obj-list.o: obj-list.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
  z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
  list-message.h player.h guid.h obj-properties.h z-file.h list-tvals.h \
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h game-world.h cave.h list-square-flags.h \
+ list-player-flags.h game-world.h cave.h objective.h list-square-flags.h \
  list-terrain-flags.h list-terrain.h obj-desc.h obj-ignore.h \
  list-ignore-types.h obj-knowledge.h obj-list.h obj-pile.h obj-tval.h \
  obj-util.h project.h source.h list-projections.h
@@ -936,7 +968,7 @@ depgen:
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h alloc.h cave.h list-square-flags.h \
+ list-player-flags.h alloc.h cave.h objective.h list-square-flags.h \
  list-terrain-flags.h list-terrain.h effects.h source.h player-attack.h \
  cmd-core.h cmds.h list-effects.h gen-region.h init.h datafile.h parser.h \
  list-parser-errors.h obj-chest.h obj-curse.h obj-gear.h \
@@ -950,10 +982,10 @@ depgen:
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h effects.h source.h player-attack.h cmd-core.h cmds.h \
- list-effects.h game-input.h generate.h monster.h target.h \
- mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h effects.h source.h player-attack.h \
+ cmd-core.h cmds.h list-effects.h game-input.h generate.h monster.h \
+ target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
  list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
  list-room-flags.h grafmode.h init.h datafile.h parser.h \
  list-parser-errors.h mon-make.h mon-util.h mon-msg.h list-mon-message.h \
@@ -969,7 +1001,7 @@ depgen:
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
  list-player-flags.h obj-curse.h obj-gear.h list-equip-slots.h \
- obj-knowledge.h obj-pile.h cave.h list-square-flags.h \
+ obj-knowledge.h obj-pile.h cave.h objective.h list-square-flags.h \
  list-terrain-flags.h list-terrain.h obj-power.h obj-slays.h monster.h \
  target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
  list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h obj-tval.h \
@@ -989,12 +1021,12 @@ depgen:
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
  list-player-flags.h datafile.h parser.h list-parser-errors.h effects.h \
- source.h player-attack.h cmd-core.h cmds.h cave.h list-square-flags.h \
- list-terrain-flags.h list-terrain.h list-effects.h effects-info.h \
- z-textblock.h init.h obj-curse.h obj-desc.h obj-make.h obj-pile.h \
- obj-power.h obj-randart.h list-randart-properties.h obj-slays.h \
- monster.h target.h mon-predicate.h mon-timed.h list-mon-timed.h \
- mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
+ source.h player-attack.h cmd-core.h cmds.h cave.h objective.h \
+ list-square-flags.h list-terrain-flags.h list-terrain.h list-effects.h \
+ effects-info.h z-textblock.h init.h obj-curse.h obj-desc.h obj-make.h \
+ obj-pile.h obj-power.h obj-randart.h list-randart-properties.h \
+ obj-slays.h monster.h target.h mon-predicate.h mon-timed.h \
+ list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
  list-mon-spells.h obj-tval.h obj-util.h project.h list-projections.h \
  randname.h
 ./obj-slays.o: obj-slays.c angband.h h-basic.h z-bitflag.h z-form.h \
@@ -1004,12 +1036,12 @@ depgen:
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
  list-player-flags.h init.h datafile.h parser.h list-parser-errors.h \
- mon-lore.h z-textblock.h monster.h cave.h list-square-flags.h \
- list-terrain-flags.h list-terrain.h target.h mon-predicate.h mon-timed.h \
- list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h obj-desc.h obj-gear.h list-equip-slots.h obj-init.h \
- obj-knowledge.h obj-slays.h obj-tval.h obj-util.h player-timed.h \
- list-player-timed.h
+ mon-lore.h z-textblock.h monster.h cave.h objective.h \
+ list-square-flags.h list-terrain-flags.h list-terrain.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h obj-desc.h \
+ obj-gear.h list-equip-slots.h obj-init.h obj-knowledge.h obj-slays.h \
+ obj-tval.h obj-util.h player-timed.h list-player-timed.h
 ./obj-stash.o: obj-stash.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
@@ -1017,9 +1049,9 @@ depgen:
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
  list-player-flags.h effects.h source.h player-attack.h cmd-core.h cmds.h \
- cave.h list-square-flags.h list-terrain-flags.h list-terrain.h \
- list-effects.h obj-gear.h list-equip-slots.h obj-pile.h obj-stash.h \
- obj-util.h
+ cave.h objective.h list-square-flags.h list-terrain-flags.h \
+ list-terrain.h list-effects.h obj-gear.h list-equip-slots.h obj-pile.h \
+ obj-stash.h obj-util.h
 ./obj-tval.o: obj-tval.c init.h h-basic.h z-bitflag.h z-form.h z-virt.h \
  z-file.h z-rand.h z-util.h datafile.h object.h z-type.h z-quark.h \
  z-dice.h z-expression.h obj-properties.h list-tvals.h \
@@ -1032,16 +1064,31 @@ depgen:
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h cmd-core.h effects.h source.h player-attack.h cmds.h \
- list-effects.h game-input.h game-world.h generate.h monster.h target.h \
- mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h cmd-core.h effects.h source.h \
+ player-attack.h cmds.h list-effects.h game-input.h game-world.h \
+ generate.h monster.h target.h mon-predicate.h mon-timed.h \
+ list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
+ list-mon-spells.h list-room-flags.h grafmode.h init.h datafile.h \
+ parser.h list-parser-errors.h mon-make.h obj-curse.h obj-desc.h \
+ obj-gear.h list-equip-slots.h obj-ignore.h list-ignore-types.h \
+ obj-knowledge.h obj-make.h obj-pile.h obj-slays.h obj-tval.h obj-util.h \
+ player-history.h list-history-types.h player-spell.h player-util.h \
+ randname.h z-queue.h
+./objective.o: objective.c angband.h h-basic.h z-bitflag.h z-form.h \
+ z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
+ message.h list-message.h player.h guid.h obj-properties.h z-file.h \
+ list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
+ list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
+ list-elements.h list-origins.h option.h list-options.h \
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h gen-objective.h generate.h monster.h \
+ target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
  list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
- list-room-flags.h grafmode.h init.h datafile.h parser.h \
- list-parser-errors.h mon-make.h obj-curse.h obj-desc.h obj-gear.h \
- list-equip-slots.h obj-ignore.h list-ignore-types.h obj-knowledge.h \
- obj-make.h obj-pile.h obj-slays.h obj-tval.h obj-util.h player-history.h \
- list-history-types.h player-spell.h player-util.h randname.h z-queue.h
+ list-room-flags.h init.h datafile.h parser.h list-parser-errors.h \
+ mon-desc.h mon-group.h mon-make.h mon-pursue.h mon-scene.h mon-util.h \
+ mon-msg.h list-mon-message.h obj-make.h player-calcs.h player-util.h \
+ cmd-core.h
 ./option.o: option.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
  z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
  list-message.h player.h guid.h obj-properties.h z-file.h list-tvals.h \
@@ -1055,9 +1102,9 @@ depgen:
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h list-elements.h list-origins.h parser.h \
  list-parser-errors.h game-event.h message.h list-message.h mon-util.h \
- monster.h cave.h list-square-flags.h list-terrain-flags.h list-terrain.h \
- target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
- player.h guid.h option.h list-options.h list-player-flags.h \
+ monster.h cave.h objective.h list-square-flags.h list-terrain-flags.h \
+ list-terrain.h target.h mon-predicate.h mon-timed.h list-mon-timed.h \
+ mon-blows.h player.h guid.h option.h list-options.h list-player-flags.h \
  list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h mon-msg.h \
  list-mon-message.h
 ./player-attack.o: player-attack.c angband.h h-basic.h z-bitflag.h z-form.h \
@@ -1066,10 +1113,10 @@ depgen:
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h cmds.h cmd-core.h effects.h source.h player-attack.h \
- list-effects.h game-input.h generate.h monster.h target.h \
- mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h cmds.h cmd-core.h effects.h source.h \
+ player-attack.h list-effects.h game-input.h generate.h monster.h \
+ target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
  list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
  list-room-flags.h init.h datafile.h parser.h list-parser-errors.h \
  magic-jar.h mon-ally.h mon-desc.h mon-lore.h z-textblock.h mon-make.h \
@@ -1083,12 +1130,12 @@ depgen:
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cmd-core.h cmds.h cave.h list-square-flags.h \
- list-terrain-flags.h list-terrain.h game-world.h init.h datafile.h \
- parser.h list-parser-errors.h mon-lore.h z-textblock.h monster.h \
- target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
- list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
- obj-curse.h obj-gear.h list-equip-slots.h obj-ignore.h \
+ list-player-flags.h cmd-core.h cmds.h cave.h objective.h \
+ list-square-flags.h list-terrain-flags.h list-terrain.h game-world.h \
+ init.h datafile.h parser.h list-parser-errors.h mon-lore.h z-textblock.h \
+ monster.h target.h mon-predicate.h mon-timed.h list-mon-timed.h \
+ mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
+ list-mon-spells.h obj-curse.h obj-gear.h list-equip-slots.h obj-ignore.h \
  list-ignore-types.h obj-init.h obj-knowledge.h obj-make.h obj-pile.h \
  obj-power.h obj-randart.h list-randart-properties.h obj-tval.h \
  obj-util.h player-birth.h player-calcs.h player-history.h \
@@ -1100,10 +1147,10 @@ depgen:
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h game-input.h cmd-core.h game-world.h init.h datafile.h \
- parser.h list-parser-errors.h magic-jar.h monster.h target.h \
- mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h game-input.h cmd-core.h game-world.h \
+ init.h datafile.h parser.h list-parser-errors.h magic-jar.h monster.h \
+ target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
  list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h mon-msg.h \
  list-mon-message.h mon-util.h obj-curse.h obj-gear.h list-equip-slots.h \
  obj-ignore.h list-ignore-types.h obj-knowledge.h obj-pile.h obj-power.h \
@@ -1120,23 +1167,24 @@ depgen:
  z-file.h list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h game-world.h obj-desc.h obj-make.h obj-pile.h obj-util.h \
- player-history.h list-history-types.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h game-world.h obj-desc.h obj-make.h \
+ obj-pile.h obj-util.h player-history.h list-history-types.h
 ./player-path.o: player-path.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h cmds.h cmd-core.h generate.h monster.h target.h \
- mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
- list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
- list-room-flags.h init.h datafile.h parser.h list-parser-errors.h \
- obj-gear.h list-equip-slots.h obj-ignore.h list-ignore-types.h \
- obj-util.h player-calcs.h player-path.h player-timed.h \
- list-player-timed.h player-util.h trap.h list-trap-flags.h z-queue.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h cmds.h cmd-core.h generate.h \
+ monster.h target.h mon-predicate.h mon-timed.h list-mon-timed.h \
+ mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
+ list-mon-spells.h list-room-flags.h init.h datafile.h parser.h \
+ list-parser-errors.h obj-gear.h list-equip-slots.h obj-ignore.h \
+ list-ignore-types.h obj-util.h player-calcs.h player-path.h \
+ player-timed.h list-player-timed.h player-util.h trap.h \
+ list-trap-flags.h z-queue.h
 ./player-properties.o: player-properties.c angband.h h-basic.h z-bitflag.h \
  z-form.h z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h \
  z-type.h message.h list-message.h player.h guid.h obj-properties.h \
@@ -1151,9 +1199,9 @@ depgen:
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
  list-player-flags.h datafile.h parser.h list-parser-errors.h init.h \
- mon-util.h monster.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h target.h mon-predicate.h mon-timed.h list-mon-timed.h \
- mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
+ mon-util.h monster.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h target.h mon-predicate.h mon-timed.h \
+ list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
  list-mon-spells.h mon-msg.h list-mon-message.h obj-pile.h obj-util.h \
  player-calcs.h player-quest.h
 ./player-race.o: player-race.c player.h guid.h obj-properties.h z-file.h \
@@ -1167,50 +1215,52 @@ depgen:
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h cmd-core.h effects.h source.h player-attack.h cmds.h \
- list-effects.h init.h datafile.h parser.h list-parser-errors.h monster.h \
- target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
- list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h obj-tval.h \
- obj-util.h player-calcs.h player-spell.h player-timed.h \
- list-player-timed.h player-util.h project.h list-projections.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h cmd-core.h effects.h source.h \
+ player-attack.h cmds.h list-effects.h init.h datafile.h parser.h \
+ list-parser-errors.h monster.h target.h mon-predicate.h mon-timed.h \
+ list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
+ list-mon-spells.h obj-tval.h obj-util.h player-calcs.h player-spell.h \
+ player-timed.h list-player-timed.h player-util.h project.h \
+ list-projections.h
 ./player-timed.o: player-timed.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h datafile.h parser.h list-parser-errors.h effects.h \
- source.h player-attack.h cmd-core.h cmds.h list-effects.h init.h \
- mon-util.h monster.h target.h mon-predicate.h mon-timed.h \
- list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h mon-msg.h list-mon-message.h obj-gear.h \
- list-equip-slots.h obj-knowledge.h obj-slays.h obj-util.h player-calcs.h \
- player-timed.h list-player-timed.h player-util.h project.h \
- list-projections.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h datafile.h parser.h \
+ list-parser-errors.h effects.h source.h player-attack.h cmd-core.h \
+ cmds.h list-effects.h init.h mon-util.h monster.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h mon-msg.h \
+ list-mon-message.h obj-gear.h list-equip-slots.h obj-knowledge.h \
+ obj-slays.h obj-util.h player-calcs.h player-timed.h list-player-timed.h \
+ player-util.h project.h list-projections.h
 ./player-util.o: player-util.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h cmd-core.h game-input.h game-world.h generate.h monster.h \
- target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
- list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
- list-room-flags.h init.h datafile.h parser.h list-parser-errors.h \
- magic-jar.h obj-chest.h obj-gear.h list-equip-slots.h obj-ignore.h \
- list-ignore-types.h obj-knowledge.h obj-pile.h obj-tval.h obj-util.h \
- player-attack.h player-calcs.h player-history.h list-history-types.h \
- player-quest.h player-spell.h player-timed.h list-player-timed.h \
- player-util.h project.h source.h list-projections.h score.h store.h \
- trap.h list-trap-flags.h ui-input.h ui-event.h ui-term.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h cmd-core.h game-input.h game-world.h \
+ generate.h monster.h target.h mon-predicate.h mon-timed.h \
+ list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
+ list-mon-spells.h list-room-flags.h init.h datafile.h parser.h \
+ list-parser-errors.h magic-jar.h obj-chest.h obj-gear.h \
+ list-equip-slots.h obj-ignore.h list-ignore-types.h obj-knowledge.h \
+ obj-pile.h obj-tval.h obj-util.h player-attack.h player-calcs.h \
+ player-history.h list-history-types.h player-quest.h player-spell.h \
+ player-timed.h list-player-timed.h player-util.h project.h source.h \
+ list-projections.h score.h store.h trap.h list-trap-flags.h ui-input.h \
+ ui-event.h ui-term.h
 ./player.o: player.c effects.h source.h object.h z-type.h h-basic.h \
  z-quark.h z-bitflag.h z-form.h z-virt.h z-dice.h z-rand.h z-expression.h \
  obj-properties.h z-file.h list-tvals.h list-object-flags.h \
  list-kind-flags.h list-stats.h list-object-modifiers.h list-elements.h \
- list-origins.h player-attack.h cmd-core.h cmds.h cave.h \
+ list-origins.h player-attack.h cmd-core.h cmds.h cave.h objective.h \
  list-square-flags.h list-terrain-flags.h list-terrain.h list-effects.h \
  init.h z-util.h datafile.h parser.h list-parser-errors.h obj-pile.h \
  player.h guid.h option.h list-options.h list-player-flags.h obj-stash.h \
@@ -1224,9 +1274,9 @@ depgen:
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h game-world.h generate.h monster.h target.h \
- mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h game-world.h generate.h monster.h \
+ target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
  list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
  list-room-flags.h obj-ignore.h list-ignore-types.h obj-pile.h obj-util.h \
  player-calcs.h player-timed.h list-player-timed.h project.h source.h \
@@ -1237,56 +1287,56 @@ depgen:
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h effects.h source.h player-attack.h cmd-core.h cmds.h \
- list-effects.h generate.h monster.h target.h mon-predicate.h mon-timed.h \
- list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h list-room-flags.h mon-charm.h mon-desc.h mon-lore.h \
- z-textblock.h mon-make.h mon-move.h mon-msg.h list-mon-message.h \
- mon-spell.h mon-util.h player-calcs.h player-util.h project.h \
- list-projections.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h effects.h source.h player-attack.h \
+ cmd-core.h cmds.h list-effects.h generate.h monster.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
+ list-room-flags.h mon-charm.h mon-desc.h mon-lore.h z-textblock.h \
+ mon-make.h mon-move.h mon-msg.h list-mon-message.h mon-spell.h \
+ mon-util.h player-calcs.h player-util.h project.h list-projections.h
 ./project-obj.o: project-obj.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h cmd-core.h mon-util.h monster.h target.h mon-predicate.h \
- mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
- list-mon-race-flags.h list-mon-spells.h mon-msg.h list-mon-message.h \
- obj-chest.h obj-desc.h obj-gear.h list-equip-slots.h obj-ignore.h \
- list-ignore-types.h obj-pile.h obj-tval.h obj-util.h player-calcs.h \
- project.h source.h list-projections.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h cmd-core.h mon-util.h monster.h \
+ target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h mon-msg.h \
+ list-mon-message.h obj-chest.h obj-desc.h obj-gear.h list-equip-slots.h \
+ obj-ignore.h list-ignore-types.h obj-pile.h obj-tval.h obj-util.h \
+ player-calcs.h project.h source.h list-projections.h
 ./project-player.o: project-player.c angband.h h-basic.h z-bitflag.h \
  z-form.h z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h \
  z-type.h message.h list-message.h player.h guid.h obj-properties.h \
  z-file.h list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h effects.h source.h player-attack.h cmd-core.h cmds.h \
- list-effects.h init.h datafile.h parser.h list-parser-errors.h \
- mon-desc.h monster.h target.h mon-predicate.h mon-timed.h \
- list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h mon-util.h mon-msg.h list-mon-message.h obj-desc.h \
- obj-gear.h list-equip-slots.h obj-knowledge.h player-calcs.h \
- player-timed.h list-player-timed.h player-util.h project.h \
- list-projections.h trap.h list-trap-flags.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h effects.h source.h player-attack.h \
+ cmd-core.h cmds.h list-effects.h init.h datafile.h parser.h \
+ list-parser-errors.h mon-desc.h monster.h target.h mon-predicate.h \
+ mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
+ list-mon-race-flags.h list-mon-spells.h mon-util.h mon-msg.h \
+ list-mon-message.h obj-desc.h obj-gear.h list-equip-slots.h \
+ obj-knowledge.h player-calcs.h player-timed.h list-player-timed.h \
+ player-util.h project.h list-projections.h trap.h list-trap-flags.h
 ./project.o: project.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
  z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
  list-message.h player.h guid.h obj-properties.h z-file.h list-tvals.h \
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h game-input.h cmd-core.h generate.h monster.h target.h \
- mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
- list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
- list-room-flags.h init.h datafile.h parser.h list-parser-errors.h \
- mon-util.h mon-msg.h list-mon-message.h player-calcs.h player-timed.h \
- list-player-timed.h project.h source.h list-projections.h \
- terrain-react.h trap.h list-trap-flags.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h game-input.h cmd-core.h generate.h \
+ monster.h target.h mon-predicate.h mon-timed.h list-mon-timed.h \
+ mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
+ list-mon-spells.h list-room-flags.h init.h datafile.h parser.h \
+ list-parser-errors.h mon-util.h mon-msg.h list-mon-message.h \
+ player-calcs.h player-timed.h list-player-timed.h project.h source.h \
+ list-projections.h terrain-react.h trap.h list-trap-flags.h
 ./randname.o: randname.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
  z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
  list-message.h player.h guid.h obj-properties.h z-file.h list-tvals.h \
@@ -1307,23 +1357,23 @@ depgen:
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h game-world.h init.h datafile.h parser.h \
- list-parser-errors.h mon-group.h monster.h target.h mon-predicate.h \
- mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
- list-mon-race-flags.h list-mon-spells.h mon-lore.h z-textblock.h \
- mon-make.h gen-scene.h obj-desc.h obj-knowledge.h obj-pile.h obj-stash.h \
- obj-gear.h list-equip-slots.h obj-ignore.h list-ignore-types.h \
- obj-tval.h obj-util.h savefile.h store.h cmd-core.h player-history.h \
- list-history-types.h player-timed.h list-player-timed.h trap.h \
- list-trap-flags.h ui-term.h ui-event.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h game-world.h init.h datafile.h \
+ parser.h list-parser-errors.h mon-group.h monster.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h mon-lore.h \
+ z-textblock.h mon-make.h gen-objective.h gen-scene.h obj-desc.h \
+ obj-knowledge.h obj-pile.h obj-stash.h obj-gear.h list-equip-slots.h \
+ obj-ignore.h list-ignore-types.h obj-tval.h obj-util.h savefile.h \
+ store.h cmd-core.h player-history.h list-history-types.h player-timed.h \
+ list-player-timed.h trap.h list-trap-flags.h ui-term.h ui-event.h
 ./savefile.o: savefile.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
  z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
  list-message.h player.h guid.h obj-properties.h z-file.h list-tvals.h \
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h game-world.h cave.h list-square-flags.h \
+ list-player-flags.h game-world.h cave.h objective.h list-square-flags.h \
  list-terrain-flags.h list-terrain.h init.h datafile.h parser.h \
  list-parser-errors.h obj-knowledge.h savefile.h save-charoutput.h
 ./score-util.o: score-util.c score.h
@@ -1333,9 +1383,9 @@ depgen:
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h buildid.h game-world.h cave.h list-square-flags.h \
- list-terrain-flags.h list-terrain.h init.h datafile.h parser.h \
- list-parser-errors.h score.h
+ list-player-flags.h buildid.h game-world.h cave.h objective.h \
+ list-square-flags.h list-terrain-flags.h list-terrain.h init.h \
+ datafile.h parser.h list-parser-errors.h score.h
 ./sound-core.o: sound-core.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
@@ -1343,7 +1393,7 @@ depgen:
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
  list-player-flags.h init.h datafile.h parser.h list-parser-errors.h \
- sound.h main.h ui-term.h ui-event.h ui-prefs.h cave.h \
+ sound.h main.h ui-term.h ui-event.h ui-prefs.h cave.h objective.h \
  list-square-flags.h list-terrain-flags.h list-terrain.h ui-keymap.h
 ./source.o: source.c source.h
 ./store.o: store.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
@@ -1352,70 +1402,70 @@ depgen:
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h cmds.h cmd-core.h game-world.h hint.h init.h datafile.h \
- parser.h list-parser-errors.h monster.h target.h mon-predicate.h \
- mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
- list-mon-race-flags.h list-mon-spells.h obj-desc.h obj-gear.h \
- list-equip-slots.h obj-ignore.h list-ignore-types.h obj-info.h \
- z-textblock.h obj-knowledge.h obj-make.h obj-pile.h obj-power.h \
- obj-slays.h obj-tval.h obj-util.h player-calcs.h player-history.h \
- list-history-types.h player-spell.h store.h debug.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h cmds.h cmd-core.h game-world.h \
+ hint.h init.h datafile.h parser.h list-parser-errors.h monster.h \
+ target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h obj-desc.h \
+ obj-gear.h list-equip-slots.h obj-ignore.h list-ignore-types.h \
+ obj-info.h z-textblock.h obj-knowledge.h obj-make.h obj-pile.h \
+ obj-power.h obj-slays.h obj-tval.h obj-util.h player-calcs.h \
+ player-history.h list-history-types.h player-spell.h store.h debug.h
 ./target.o: target.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
  z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
  list-message.h player.h guid.h obj-properties.h z-file.h list-tvals.h \
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h cmd-core.h game-input.h init.h datafile.h parser.h \
- list-parser-errors.h mon-desc.h monster.h target.h mon-predicate.h \
- mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
- list-mon-race-flags.h list-mon-spells.h mon-feud.h mon-scene.h \
- mon-util.h mon-msg.h list-mon-message.h obj-ignore.h list-ignore-types.h \
- player-calcs.h player-timed.h list-player-timed.h project.h source.h \
- list-projections.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h cmd-core.h game-input.h init.h \
+ datafile.h parser.h list-parser-errors.h mon-desc.h monster.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h mon-feud.h \
+ mon-scene.h mon-util.h mon-msg.h list-mon-message.h obj-ignore.h \
+ list-ignore-types.h player-calcs.h player-timed.h list-player-timed.h \
+ project.h source.h list-projections.h
 ./telekinesis.o: telekinesis.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h cmds.h cmd-core.h init.h datafile.h parser.h \
- list-parser-errors.h mon-desc.h monster.h target.h mon-predicate.h \
- mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
- list-mon-race-flags.h list-mon-spells.h mon-util.h mon-msg.h \
- list-mon-message.h obj-desc.h obj-gear.h list-equip-slots.h obj-ignore.h \
- list-ignore-types.h obj-pile.h obj-tval.h obj-util.h player-calcs.h \
- project.h source.h list-projections.h telekinesis.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h cmds.h cmd-core.h init.h datafile.h \
+ parser.h list-parser-errors.h mon-desc.h monster.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h mon-util.h \
+ mon-msg.h list-mon-message.h obj-desc.h obj-gear.h list-equip-slots.h \
+ obj-ignore.h list-ignore-types.h obj-pile.h obj-tval.h obj-util.h \
+ player-calcs.h project.h source.h list-projections.h telekinesis.h
 ./terrain-react.o: terrain-react.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h game-world.h mon-msg.h monster.h target.h mon-predicate.h \
- mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
- list-mon-race-flags.h list-mon-spells.h list-mon-message.h mon-util.h \
- obj-pile.h player-calcs.h player-timed.h list-player-timed.h \
- player-util.h cmd-core.h project.h source.h list-projections.h \
- terrain-react.h trap.h list-trap-flags.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h game-world.h mon-msg.h monster.h \
+ target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
+ list-mon-message.h mon-util.h obj-pile.h player-calcs.h player-timed.h \
+ list-player-timed.h player-util.h cmd-core.h project.h source.h \
+ list-projections.h terrain-react.h trap.h list-trap-flags.h
 ./trap.o: trap.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
  z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
  list-message.h player.h guid.h obj-properties.h z-file.h list-tvals.h \
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h effects.h source.h player-attack.h cmd-core.h cmds.h \
- list-effects.h init.h datafile.h parser.h list-parser-errors.h \
- mon-attack.h monster.h target.h mon-predicate.h mon-timed.h \
- list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h mon-util.h mon-msg.h list-mon-message.h \
- obj-knowledge.h player-quest.h player-timed.h list-player-timed.h \
- player-util.h trap.h list-trap-flags.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h effects.h source.h player-attack.h \
+ cmd-core.h cmds.h list-effects.h init.h datafile.h parser.h \
+ list-parser-errors.h mon-attack.h monster.h target.h mon-predicate.h \
+ mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
+ list-mon-race-flags.h list-mon-spells.h mon-util.h mon-msg.h \
+ list-mon-message.h obj-knowledge.h player-quest.h player-timed.h \
+ list-player-timed.h player-util.h trap.h list-trap-flags.h
 ./true-name.o: true-name.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
@@ -1423,9 +1473,9 @@ depgen:
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
  list-player-flags.h init.h datafile.h parser.h list-parser-errors.h \
- mon-grudge.h monster.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h target.h mon-predicate.h mon-timed.h list-mon-timed.h \
- mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
+ mon-grudge.h monster.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h target.h mon-predicate.h mon-timed.h \
+ list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
  list-mon-spells.h mon-scene.h mon-util.h mon-msg.h list-mon-message.h \
  mon-ally.h player-timed.h list-player-timed.h randname.h true-name.h
 ./ui-birth.o: ui-birth.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
@@ -1434,7 +1484,7 @@ depgen:
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cmds.h cave.h list-square-flags.h \
+ list-player-flags.h cmds.h cave.h objective.h list-square-flags.h \
  list-terrain-flags.h list-terrain.h cmd-core.h game-input.h obj-tval.h \
  player-birth.h player-spell.h ui-birth.h ui-display.h ui-game.h \
  ui-help.h ui-input.h ui-event.h ui-term.h ui-menu.h ui-output.h \
@@ -1447,7 +1497,7 @@ depgen:
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h buildid.h cave.h list-square-flags.h \
+ list-player-flags.h buildid.h cave.h objective.h list-square-flags.h \
  list-terrain-flags.h list-terrain.h cmd-core.h cmds.h game-input.h \
  game-world.h init.h datafile.h parser.h list-parser-errors.h monster.h \
  target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
@@ -1463,18 +1513,18 @@ depgen:
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h cmd-core.h cmds.h game-input.h mon-desc.h monster.h \
- target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
- list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h mon-lore.h \
- z-textblock.h mon-util.h mon-msg.h list-mon-message.h obj-chest.h \
- obj-desc.h obj-gear.h list-equip-slots.h obj-ignore.h \
- list-ignore-types.h obj-info.h obj-tval.h obj-util.h player-calcs.h \
- player-timed.h list-player-timed.h player-util.h store.h datafile.h \
- parser.h list-parser-errors.h ui-context.h ui-input.h ui-event.h \
- ui-term.h ui-game.h ui-keymap.h ui-knowledge.h ui-menu.h ui-output.h \
- ui-mon-lore.h ui-object.h ui-player.h ui-spell.h ui-store.h ui-target.h \
- wizard.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h cmd-core.h cmds.h game-input.h \
+ mon-desc.h monster.h target.h mon-predicate.h mon-timed.h \
+ list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
+ list-mon-spells.h mon-lore.h z-textblock.h mon-util.h mon-msg.h \
+ list-mon-message.h obj-chest.h obj-desc.h obj-gear.h list-equip-slots.h \
+ obj-ignore.h list-ignore-types.h obj-info.h obj-tval.h obj-util.h \
+ player-calcs.h player-timed.h list-player-timed.h player-util.h store.h \
+ datafile.h parser.h list-parser-errors.h ui-context.h ui-input.h \
+ ui-event.h ui-term.h ui-game.h ui-keymap.h ui-knowledge.h ui-menu.h \
+ ui-output.h ui-mon-lore.h ui-object.h ui-player.h ui-spell.h ui-store.h \
+ ui-target.h wizard.h
 ./ui-curse.o: ui-curse.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
  z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
  list-message.h player.h guid.h obj-properties.h z-file.h list-tvals.h \
@@ -1490,7 +1540,7 @@ depgen:
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cmds.h cave.h list-square-flags.h \
+ list-player-flags.h cmds.h cave.h objective.h list-square-flags.h \
  list-terrain-flags.h list-terrain.h cmd-core.h game-input.h init.h \
  datafile.h parser.h list-parser-errors.h obj-desc.h obj-info.h \
  z-textblock.h savefile.h store.h ui-death.h ui-history.h ui-input.h \
@@ -1504,7 +1554,7 @@ depgen:
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h buildid.h cave.h list-square-flags.h \
+ list-player-flags.h buildid.h cave.h objective.h list-square-flags.h \
  list-terrain-flags.h list-terrain.h cmd-core.h game-world.h gen-region.h \
  grafmode.h hint.h init.h datafile.h parser.h list-parser-errors.h \
  magic-jar.h monster.h target.h mon-predicate.h mon-timed.h \
@@ -1545,7 +1595,7 @@ depgen:
  obj-util.h player-timed.h list-player-timed.h ui-entry.h \
  ui-entry-combiner.h ui-entry-init.h ui-entry-renderers.h
 ./ui-equip-cmp.o: ui-equip-cmp.c cave.h z-type.h h-basic.h z-bitflag.h \
- z-form.h z-virt.h list-square-flags.h list-terrain-flags.h \
+ z-form.h z-virt.h objective.h list-square-flags.h list-terrain-flags.h \
  list-terrain.h game-input.h cmd-core.h object.h z-quark.h z-dice.h \
  z-rand.h z-expression.h obj-properties.h z-file.h list-tvals.h \
  list-object-flags.h list-kind-flags.h list-stats.h \
@@ -1569,7 +1619,7 @@ depgen:
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cmds.h cave.h list-square-flags.h \
+ list-player-flags.h cmds.h cave.h objective.h list-square-flags.h \
  list-terrain-flags.h list-terrain.h cmd-core.h datafile.h parser.h \
  list-parser-errors.h game-input.h game-world.h generate.h monster.h \
  target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
@@ -1607,18 +1657,18 @@ depgen:
  list-player-flags.h game-input.h cmd-core.h init.h datafile.h parser.h \
  list-parser-errors.h ui-display.h ui-equip-cmp.h ui-game.h ui-init.h \
  ui-input.h ui-event.h ui-term.h ui-keymap.h ui-knowledge.h monster.h \
- cave.h list-square-flags.h list-terrain-flags.h list-terrain.h target.h \
- mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
- list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
- ui-options.h obj-ignore.h list-ignore-types.h ui-output.h z-textblock.h \
- ui-player.h ui-prefs.h
+ cave.h objective.h list-square-flags.h list-terrain-flags.h \
+ list-terrain.h target.h mon-predicate.h mon-timed.h list-mon-timed.h \
+ mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
+ list-mon-spells.h ui-options.h obj-ignore.h list-ignore-types.h \
+ ui-output.h z-textblock.h ui-player.h ui-prefs.h
 ./ui-input.o: ui-input.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
  z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
  list-message.h player.h guid.h obj-properties.h z-file.h list-tvals.h \
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cmds.h cave.h list-square-flags.h \
+ list-player-flags.h cmds.h cave.h objective.h list-square-flags.h \
  list-terrain-flags.h list-terrain.h cmd-core.h game-input.h game-world.h \
  init.h datafile.h parser.h list-parser-errors.h obj-gear.h \
  list-equip-slots.h obj-util.h player-calcs.h player-path.h savefile.h \
@@ -1642,11 +1692,11 @@ depgen:
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h cmds.h cmd-core.h effects.h source.h player-attack.h \
- list-effects.h effects-info.h z-textblock.h game-input.h game-world.h \
- grafmode.h init.h datafile.h parser.h list-parser-errors.h mon-init.h \
- mon-lore.h monster.h target.h mon-predicate.h mon-timed.h \
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h cmds.h cmd-core.h effects.h source.h \
+ player-attack.h list-effects.h effects-info.h z-textblock.h game-input.h \
+ game-world.h grafmode.h init.h datafile.h parser.h list-parser-errors.h \
+ mon-init.h mon-lore.h monster.h target.h mon-predicate.h mon-timed.h \
  list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
  list-mon-spells.h mon-util.h mon-msg.h list-mon-message.h obj-desc.h \
  obj-ignore.h list-ignore-types.h obj-knowledge.h obj-info.h obj-make.h \
@@ -1662,10 +1712,10 @@ depgen:
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h grafmode.h init.h datafile.h parser.h \
- list-parser-errors.h mon-predicate.h mon-util.h monster.h target.h \
- mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h grafmode.h init.h datafile.h \
+ parser.h list-parser-errors.h mon-predicate.h mon-util.h monster.h \
+ target.h mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
  list-mon-race-flags.h list-mon-spells.h mon-msg.h list-mon-message.h \
  obj-tval.h obj-util.h player-timed.h list-player-timed.h trap.h \
  list-trap-flags.h ui-input.h cmd-core.h ui-event.h ui-term.h ui-map.h \
@@ -1676,20 +1726,20 @@ depgen:
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h ui-target.h ui-event.h ui-input.h cmd-core.h ui-term.h \
- ui-menu.h ui-output.h z-textblock.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h ui-target.h ui-event.h ui-input.h \
+ cmd-core.h ui-term.h ui-menu.h ui-output.h z-textblock.h
 ./ui-mon-list.o: ui-mon-list.c mon-desc.h monster.h h-basic.h z-bitflag.h \
- z-form.h z-virt.h z-rand.h cave.h z-type.h list-square-flags.h \
- list-terrain-flags.h list-terrain.h target.h mon-predicate.h mon-timed.h \
- list-mon-timed.h mon-blows.h player.h guid.h obj-properties.h z-file.h \
- list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
- list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
- list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h mon-list.h angband.h z-color.h z-util.h config.h \
- game-event.h message.h list-message.h mon-lore.h z-textblock.h \
- mon-util.h mon-msg.h list-mon-message.h player-timed.h \
+ z-form.h z-virt.h z-rand.h cave.h z-type.h objective.h \
+ list-square-flags.h list-terrain-flags.h list-terrain.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h player.h guid.h \
+ obj-properties.h z-file.h list-tvals.h list-object-flags.h \
+ list-kind-flags.h list-stats.h list-object-modifiers.h object.h \
+ z-quark.h z-dice.h z-expression.h list-elements.h list-origins.h \
+ option.h list-options.h list-player-flags.h list-mon-temp-flags.h \
+ list-mon-race-flags.h list-mon-spells.h mon-list.h angband.h z-color.h \
+ z-util.h config.h game-event.h message.h list-message.h mon-lore.h \
+ z-textblock.h mon-util.h mon-msg.h list-mon-message.h player-timed.h \
  list-player-timed.h ui-mon-list.h ui-output.h ui-event.h ui-term.h \
  ui-prefs.h datafile.h parser.h list-parser-errors.h ui-keymap.h
 ./ui-mon-lore.o: ui-mon-lore.c angband.h h-basic.h z-bitflag.h z-form.h \
@@ -1699,11 +1749,11 @@ depgen:
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
  list-player-flags.h init.h datafile.h parser.h list-parser-errors.h \
- mon-lore.h z-textblock.h monster.h cave.h list-square-flags.h \
- list-terrain-flags.h list-terrain.h target.h mon-predicate.h mon-timed.h \
- list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
- list-mon-spells.h ui-mon-lore.h ui-output.h ui-event.h ui-term.h \
- ui-prefs.h ui-keymap.h
+ mon-lore.h z-textblock.h monster.h cave.h objective.h \
+ list-square-flags.h list-terrain-flags.h list-terrain.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
+ ui-mon-lore.h ui-output.h ui-event.h ui-term.h ui-prefs.h ui-keymap.h
 ./ui-obj-list.o: ui-obj-list.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
@@ -1719,9 +1769,9 @@ depgen:
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h cmd-core.h cmds.h effects.h source.h player-attack.h \
- list-effects.h game-input.h init.h datafile.h parser.h \
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h cmd-core.h cmds.h effects.h source.h \
+ player-attack.h list-effects.h game-input.h init.h datafile.h parser.h \
  list-parser-errors.h obj-desc.h obj-gear.h list-equip-slots.h \
  obj-ignore.h list-ignore-types.h obj-info.h z-textblock.h \
  obj-knowledge.h obj-make.h obj-pile.h obj-tval.h obj-util.h \
@@ -1735,7 +1785,7 @@ depgen:
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cmds.h cave.h list-square-flags.h \
+ list-player-flags.h cmds.h cave.h objective.h list-square-flags.h \
  list-terrain-flags.h list-terrain.h cmd-core.h game-input.h init.h \
  datafile.h parser.h list-parser-errors.h obj-desc.h obj-ignore.h \
  list-ignore-types.h obj-tval.h obj-util.h player-calcs.h ui-birth.h \
@@ -1750,9 +1800,9 @@ depgen:
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h player-calcs.h ui-input.h cmd-core.h ui-event.h ui-term.h \
- ui-output.h z-textblock.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h player-calcs.h ui-input.h cmd-core.h \
+ ui-event.h ui-term.h ui-output.h z-textblock.h
 ./ui-player-properties.o: ui-player-properties.c angband.h h-basic.h \
  z-bitflag.h z-form.h z-virt.h z-color.h z-util.h z-rand.h config.h \
  game-event.h z-type.h message.h list-message.h player.h guid.h \
@@ -1768,12 +1818,12 @@ depgen:
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h buildid.h game-world.h cave.h list-square-flags.h \
- list-terrain-flags.h list-terrain.h init.h datafile.h parser.h \
- list-parser-errors.h obj-curse.h obj-desc.h obj-gear.h \
- list-equip-slots.h obj-info.h z-textblock.h obj-knowledge.h obj-util.h \
- player-calcs.h player-timed.h list-player-timed.h player-util.h \
- cmd-core.h store.h ui-birth.h ui-display.h ui-entry.h \
+ list-player-flags.h buildid.h game-world.h cave.h objective.h \
+ list-square-flags.h list-terrain-flags.h list-terrain.h init.h \
+ datafile.h parser.h list-parser-errors.h obj-curse.h obj-desc.h \
+ obj-gear.h list-equip-slots.h obj-info.h z-textblock.h obj-knowledge.h \
+ obj-util.h player-calcs.h player-timed.h list-player-timed.h \
+ player-util.h cmd-core.h store.h ui-birth.h ui-display.h ui-entry.h \
  ui-entry-renderers.h ui-entry-combiner.h ui-history.h ui-input.h \
  ui-event.h ui-term.h ui-menu.h ui-output.h ui-object.h ui-player.h
 ./ui-prefs.o: ui-prefs.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
@@ -1782,10 +1832,10 @@ depgen:
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h game-input.h cmd-core.h grafmode.h init.h datafile.h \
- parser.h list-parser-errors.h mon-util.h monster.h target.h \
- mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h game-input.h cmd-core.h grafmode.h \
+ init.h datafile.h parser.h list-parser-errors.h mon-util.h monster.h \
+ target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
  list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h mon-msg.h \
  list-mon-message.h obj-ignore.h list-ignore-types.h obj-tval.h \
  obj-util.h project.h source.h list-projections.h trap.h \
@@ -1797,16 +1847,17 @@ depgen:
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h buildid.h game-world.h cave.h list-square-flags.h \
- list-terrain-flags.h list-terrain.h score.h ui-input.h cmd-core.h \
- ui-event.h ui-term.h ui-output.h z-textblock.h ui-score.h
+ list-player-flags.h buildid.h game-world.h cave.h objective.h \
+ list-square-flags.h list-terrain-flags.h list-terrain.h score.h \
+ ui-input.h cmd-core.h ui-event.h ui-term.h ui-output.h z-textblock.h \
+ ui-score.h
 ./ui-signals.o: ui-signals.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h game-world.h cave.h list-square-flags.h \
+ list-player-flags.h game-world.h cave.h objective.h list-square-flags.h \
  list-terrain-flags.h list-terrain.h savefile.h ui-game.h cmd-core.h \
  ui-signals.h ui-term.h ui-event.h
 ./ui-spell.o: ui-spell.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
@@ -1815,11 +1866,11 @@ depgen:
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h cmds.h cmd-core.h effects.h source.h player-attack.h \
- list-effects.h effects-info.h z-textblock.h game-input.h obj-tval.h \
- obj-util.h player-calcs.h player-spell.h ui-menu.h ui-output.h \
- ui-event.h ui-term.h ui-spell.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h cmds.h cmd-core.h effects.h source.h \
+ player-attack.h list-effects.h effects-info.h z-textblock.h game-input.h \
+ obj-tval.h obj-util.h player-calcs.h player-spell.h ui-menu.h \
+ ui-output.h ui-event.h ui-term.h ui-spell.h
 ./ui-stash.o: ui-stash.c angband.h h-basic.h z-bitflag.h z-form.h z-virt.h \
  z-color.h z-util.h z-rand.h config.h game-event.h z-type.h message.h \
  list-message.h player.h guid.h obj-properties.h z-file.h list-tvals.h \
@@ -1842,33 +1893,33 @@ depgen:
  list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h cmds.h cmd-core.h game-input.h hint.h init.h datafile.h \
- parser.h list-parser-errors.h monster.h target.h mon-predicate.h \
- mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
- list-mon-race-flags.h list-mon-spells.h obj-desc.h obj-gear.h \
- list-equip-slots.h obj-ignore.h list-ignore-types.h obj-info.h \
- z-textblock.h obj-knowledge.h obj-make.h obj-pile.h obj-tval.h \
- obj-util.h player-calcs.h player-history.h list-history-types.h \
- player-util.h store.h ui-display.h ui-input.h ui-event.h ui-term.h \
- ui-menu.h ui-output.h ui-object.h ui-options.h ui-knowledge.h \
- ui-player.h ui-spell.h ui-command.h ui-store.h z-debug.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h cmds.h cmd-core.h game-input.h \
+ hint.h init.h datafile.h parser.h list-parser-errors.h monster.h \
+ target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h obj-desc.h \
+ obj-gear.h list-equip-slots.h obj-ignore.h list-ignore-types.h \
+ obj-info.h z-textblock.h obj-knowledge.h obj-make.h obj-pile.h \
+ obj-tval.h obj-util.h player-calcs.h player-history.h \
+ list-history-types.h player-util.h store.h ui-display.h ui-input.h \
+ ui-event.h ui-term.h ui-menu.h ui-output.h ui-object.h ui-options.h \
+ ui-knowledge.h ui-player.h ui-spell.h ui-command.h ui-store.h z-debug.h
 ./ui-target.o: ui-target.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h game-input.h cmd-core.h init.h datafile.h parser.h \
- list-parser-errors.h mon-desc.h monster.h target.h mon-predicate.h \
- mon-timed.h list-mon-timed.h mon-blows.h list-mon-temp-flags.h \
- list-mon-race-flags.h list-mon-spells.h mon-lore.h z-textblock.h \
- obj-desc.h obj-pile.h obj-util.h player-attack.h player-calcs.h \
- player-path.h player-timed.h list-player-timed.h project.h source.h \
- list-projections.h trap.h list-trap-flags.h ui-display.h ui-game.h \
- ui-input.h ui-event.h ui-term.h ui-keymap.h ui-map.h ui-mon-lore.h \
- ui-object.h ui-output.h ui-target.h
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h game-input.h cmd-core.h init.h \
+ datafile.h parser.h list-parser-errors.h mon-desc.h monster.h target.h \
+ mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h mon-lore.h \
+ z-textblock.h obj-desc.h obj-pile.h obj-util.h player-attack.h \
+ player-calcs.h player-path.h player-timed.h list-player-timed.h \
+ project.h source.h list-projections.h trap.h list-trap-flags.h \
+ ui-display.h ui-game.h ui-input.h ui-event.h ui-term.h ui-keymap.h \
+ ui-map.h ui-mon-lore.h ui-object.h ui-output.h ui-target.h
 ./ui-term.o: ui-term.c buildid.h h-basic.h ui-term.h ui-event.h z-color.h \
  z-util.h z-virt.h
 ./ui-wizard.o: ui-wizard.c angband.h h-basic.h z-bitflag.h z-form.h \
@@ -1877,7 +1928,7 @@ depgen:
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cmds.h cave.h list-square-flags.h \
+ list-player-flags.h cmds.h cave.h objective.h list-square-flags.h \
  list-terrain-flags.h list-terrain.h cmd-core.h game-input.h grafmode.h \
  init.h datafile.h parser.h list-parser-errors.h obj-desc.h obj-make.h \
  obj-pile.h obj-util.h player-calcs.h project.h source.h \
@@ -1890,9 +1941,10 @@ depgen:
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
  list-player-flags.h init.h datafile.h parser.h list-parser-errors.h \
- monster.h cave.h list-square-flags.h list-terrain-flags.h list-terrain.h \
- target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
- list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h visuals.h
+ monster.h cave.h objective.h list-square-flags.h list-terrain-flags.h \
+ list-terrain.h target.h mon-predicate.h mon-timed.h list-mon-timed.h \
+ mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
+ list-mon-spells.h visuals.h
 ./wiz-debug.o: wiz-debug.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
@@ -1900,19 +1952,19 @@ depgen:
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
  list-player-flags.h player-timed.h list-player-timed.h player-util.h \
- cmd-core.h wizard.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h
+ cmd-core.h wizard.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h
 ./wiz-spoil.o: wiz-spoil.c angband.h h-basic.h z-bitflag.h z-form.h \
  z-virt.h z-color.h z-util.h z-rand.h config.h game-event.h z-type.h \
  message.h list-message.h player.h guid.h obj-properties.h z-file.h \
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h buildid.h cmds.h cave.h list-square-flags.h \
- list-terrain-flags.h list-terrain.h cmd-core.h game-world.h init.h \
- datafile.h parser.h list-parser-errors.h mon-lore.h z-textblock.h \
- monster.h target.h mon-predicate.h mon-timed.h list-mon-timed.h \
- mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
+ list-player-flags.h buildid.h cmds.h cave.h objective.h \
+ list-square-flags.h list-terrain-flags.h list-terrain.h cmd-core.h \
+ game-world.h init.h datafile.h parser.h list-parser-errors.h mon-lore.h \
+ z-textblock.h monster.h target.h mon-predicate.h mon-timed.h \
+ list-mon-timed.h mon-blows.h list-mon-temp-flags.h list-mon-race-flags.h \
  list-mon-spells.h obj-desc.h obj-info.h obj-make.h obj-pile.h \
  obj-power.h obj-tval.h obj-util.h ui-knowledge.h ui-mon-lore.h wizard.h
 ./wiz-stats.o: wiz-stats.c angband.h h-basic.h z-bitflag.h z-form.h \
@@ -1921,10 +1973,10 @@ depgen:
  list-tvals.h list-object-flags.h list-kind-flags.h list-stats.h \
  list-object-modifiers.h object.h z-quark.h z-dice.h z-expression.h \
  list-elements.h list-origins.h option.h list-options.h \
- list-player-flags.h cave.h list-square-flags.h list-terrain-flags.h \
- list-terrain.h cmds.h cmd-core.h effects.h source.h player-attack.h \
- list-effects.h game-input.h generate.h monster.h target.h \
- mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
+ list-player-flags.h cave.h objective.h list-square-flags.h \
+ list-terrain-flags.h list-terrain.h cmds.h cmd-core.h effects.h source.h \
+ player-attack.h list-effects.h game-input.h generate.h monster.h \
+ target.h mon-predicate.h mon-timed.h list-mon-timed.h mon-blows.h \
  list-mon-temp-flags.h list-mon-race-flags.h list-mon-spells.h \
  list-room-flags.h init.h datafile.h parser.h list-parser-errors.h \
  mon-make.h obj-init.h obj-pile.h obj-randart.h list-randart-properties.h \
@@ -1944,13 +1996,13 @@ depgen:
  borg/../list-player-flags.h borg/borg-cave-view.h borg/borg-cave.h \
  borg/borg-danger.h borg/borg-fight-attack.h borg/borg-magic.h \
  borg/borg-flow-kill.h borg/../mon-spell.h borg/../monster.h \
- borg/../cave.h borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../list-mon-temp-flags.h borg/../list-mon-race-flags.h \
- borg/../list-mon-spells.h borg/borg.h borg/../obj-ignore.h \
- borg/../list-ignore-types.h borg/borg-trait.h borg/borg-item.h \
- borg/../init.h borg/../datafile.h borg/../parser.h \
+ borg/../cave.h borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../list-mon-temp-flags.h \
+ borg/../list-mon-race-flags.h borg/../list-mon-spells.h borg/borg.h \
+ borg/../obj-ignore.h borg/../list-ignore-types.h borg/borg-trait.h \
+ borg/borg-item.h borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/borg-trait-swap.h \
  borg/borg-flow.h borg/borg-io.h borg/../ui-event.h \
  borg/borg-think-dungeon-util.h
@@ -1969,7 +2021,7 @@ depgen:
  borg/borg-cave-util.h borg/borg-cave.h borg/borg-cave-view.h \
  borg/borg-danger.h borg/borg-escape.h borg/borg-fight-defend.h \
  borg/borg-flow-glyph.h borg/borg-flow.h borg/borg-flow-kill.h \
- borg/../mon-spell.h borg/../monster.h borg/../cave.h \
+ borg/../mon-spell.h borg/../monster.h borg/../cave.h borg/../objective.h \
  borg/../list-square-flags.h borg/../list-terrain-flags.h \
  borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
  borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
@@ -1999,10 +2051,10 @@ depgen:
  borg/../obj-ignore.h borg/../list-ignore-types.h borg/borg-trait.h \
  borg/borg-item.h borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/../cave.h \
- borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../monster.h borg/../list-mon-temp-flags.h \
+ borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../monster.h borg/../list-mon-temp-flags.h \
  borg/../list-mon-race-flags.h borg/../list-mon-spells.h \
  borg/borg-trait-swap.h borg/borg-cave-util.h borg/borg-cave.h \
  borg/borg-cave-view.h
@@ -2017,8 +2069,9 @@ depgen:
  borg/../z-quark.h borg/../z-dice.h borg/../z-expression.h \
  borg/../list-elements.h borg/../list-origins.h borg/../option.h \
  borg/../list-options.h borg/../list-player-flags.h borg/borg-cave.h \
- borg/../cave.h borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../ui-term.h borg/../ui-event.h
+ borg/../cave.h borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../ui-term.h \
+ borg/../ui-event.h
 ./borg/borg-cave-view.o: borg/borg-cave-view.c borg/borg-cave-view.h \
  borg/../angband.h borg/../h-basic.h borg/../z-bitflag.h borg/../z-form.h \
  borg/../z-virt.h borg/../z-color.h borg/../z-util.h borg/../z-rand.h \
@@ -2030,16 +2083,16 @@ depgen:
  borg/../z-quark.h borg/../z-dice.h borg/../z-expression.h \
  borg/../list-elements.h borg/../list-origins.h borg/../option.h \
  borg/../list-options.h borg/../list-player-flags.h borg/../cave.h \
- borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../init.h borg/../datafile.h \
- borg/../parser.h borg/../list-parser-errors.h borg/borg.h \
- borg/../obj-ignore.h borg/../list-ignore-types.h borg/borg-trait.h \
- borg/borg-item.h borg/../monster.h borg/../cave.h borg/../target.h \
- borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
- borg/../mon-blows.h borg/../monster.h borg/../list-mon-temp-flags.h \
- borg/../list-mon-race-flags.h borg/../list-mon-spells.h \
- borg/borg-trait-swap.h borg/borg-cave-util.h borg/borg-cave.h \
- borg/borg-projection.h borg/../z-type.h
+ borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../init.h \
+ borg/../datafile.h borg/../parser.h borg/../list-parser-errors.h \
+ borg/borg.h borg/../obj-ignore.h borg/../list-ignore-types.h \
+ borg/borg-trait.h borg/borg-item.h borg/../monster.h borg/../cave.h \
+ borg/../target.h borg/../mon-predicate.h borg/../mon-timed.h \
+ borg/../list-mon-timed.h borg/../mon-blows.h borg/../monster.h \
+ borg/../list-mon-temp-flags.h borg/../list-mon-race-flags.h \
+ borg/../list-mon-spells.h borg/borg-trait-swap.h borg/borg-cave-util.h \
+ borg/borg-cave.h borg/borg-projection.h borg/../z-type.h
 ./borg/borg-cave.o: borg/borg-cave.c borg/borg-cave.h borg/../angband.h \
  borg/../h-basic.h borg/../z-bitflag.h borg/../z-form.h borg/../z-virt.h \
  borg/../z-color.h borg/../z-util.h borg/../z-rand.h borg/../config.h \
@@ -2067,10 +2120,10 @@ depgen:
  borg/../list-ignore-types.h borg/borg-trait.h borg/borg-item.h \
  borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/../cave.h \
- borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../monster.h borg/../list-mon-temp-flags.h \
+ borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../monster.h borg/../list-mon-temp-flags.h \
  borg/../list-mon-race-flags.h borg/../list-mon-spells.h \
  borg/borg-trait-swap.h borg/../game-input.h borg/../cmd-core.h \
  borg/../project.h borg/../source.h borg/../list-projections.h \
@@ -2098,17 +2151,17 @@ depgen:
  borg/../z-quark.h borg/../z-dice.h borg/../z-expression.h \
  borg/../list-elements.h borg/../list-origins.h borg/../option.h \
  borg/../list-options.h borg/../list-player-flags.h borg/borg-cave.h \
- borg/../game-world.h borg/../cave.h borg/../list-square-flags.h \
- borg/../list-terrain-flags.h borg/../list-terrain.h \
- borg/../player-calcs.h borg/borg-cave-util.h borg/borg-cave-view.h \
- borg/borg-fight-attack.h borg/borg-magic.h borg/borg-flow-glyph.h \
- borg/borg-flow.h borg/borg-flow-kill.h borg/../mon-spell.h \
- borg/../monster.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../list-mon-temp-flags.h borg/../list-mon-race-flags.h \
- borg/../list-mon-spells.h borg/borg.h borg/../obj-ignore.h \
- borg/../list-ignore-types.h borg/borg-trait.h borg/borg-item.h \
- borg/../init.h borg/../datafile.h borg/../parser.h \
+ borg/../game-world.h borg/../cave.h borg/../objective.h \
+ borg/../list-square-flags.h borg/../list-terrain-flags.h \
+ borg/../list-terrain.h borg/../player-calcs.h borg/borg-cave-util.h \
+ borg/borg-cave-view.h borg/borg-fight-attack.h borg/borg-magic.h \
+ borg/borg-flow-glyph.h borg/borg-flow.h borg/borg-flow-kill.h \
+ borg/../mon-spell.h borg/../monster.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../list-mon-temp-flags.h \
+ borg/../list-mon-race-flags.h borg/../list-mon-spells.h borg/borg.h \
+ borg/../obj-ignore.h borg/../list-ignore-types.h borg/borg-trait.h \
+ borg/borg-item.h borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/borg-trait-swap.h \
  borg/borg-projection.h borg/../z-type.h borg/borg-think-dungeon-util.h
 ./borg/borg-escape.o: borg/borg-escape.c borg/borg-escape.h borg/../angband.h \
@@ -2124,13 +2177,13 @@ depgen:
  borg/../list-options.h borg/../list-player-flags.h borg/../ui-event.h \
  borg/borg-cave-util.h borg/borg-cave.h borg/borg-danger.h \
  borg/borg-flow-kill.h borg/../mon-spell.h borg/../monster.h \
- borg/../cave.h borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../list-mon-temp-flags.h borg/../list-mon-race-flags.h \
- borg/../list-mon-spells.h borg/borg.h borg/../obj-ignore.h \
- borg/../list-ignore-types.h borg/borg-trait.h borg/borg-item.h \
- borg/../init.h borg/../datafile.h borg/../parser.h \
+ borg/../cave.h borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../list-mon-temp-flags.h \
+ borg/../list-mon-race-flags.h borg/../list-mon-spells.h borg/borg.h \
+ borg/../obj-ignore.h borg/../list-ignore-types.h borg/borg-trait.h \
+ borg/borg-item.h borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/borg-trait-swap.h \
  borg/borg-flow.h borg/borg-flow-stairs.h borg/borg-io.h \
  borg/borg-item-activation.h borg/borg-item-use.h borg/borg-item-val.h \
@@ -2147,7 +2200,7 @@ depgen:
  borg/../z-quark.h borg/../z-dice.h borg/../z-expression.h \
  borg/../list-elements.h borg/../list-origins.h borg/../option.h \
  borg/../list-options.h borg/../list-player-flags.h borg/borg-magic.h \
- borg/../generate.h borg/../monster.h borg/../cave.h \
+ borg/../generate.h borg/../monster.h borg/../cave.h borg/../objective.h \
  borg/../list-square-flags.h borg/../list-terrain-flags.h \
  borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
  borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
@@ -2182,13 +2235,14 @@ depgen:
  borg/borg-cave-view.h borg/borg-danger.h borg/borg-escape.h \
  borg/borg-fight-attack.h borg/borg-magic.h borg/borg-flow-glyph.h \
  borg/borg-flow.h borg/borg-flow-kill.h borg/../mon-spell.h \
- borg/../monster.h borg/../cave.h borg/../list-square-flags.h \
- borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
- borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
- borg/../mon-blows.h borg/../list-mon-temp-flags.h \
- borg/../list-mon-race-flags.h borg/../list-mon-spells.h borg/borg.h \
- borg/../obj-ignore.h borg/../list-ignore-types.h borg/borg-trait.h \
- borg/borg-item.h borg/../init.h borg/../datafile.h borg/../parser.h \
+ borg/../monster.h borg/../cave.h borg/../objective.h \
+ borg/../list-square-flags.h borg/../list-terrain-flags.h \
+ borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
+ borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
+ borg/../list-mon-temp-flags.h borg/../list-mon-race-flags.h \
+ borg/../list-mon-spells.h borg/borg.h borg/../obj-ignore.h \
+ borg/../list-ignore-types.h borg/borg-trait.h borg/borg-item.h \
+ borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/borg-trait-swap.h \
  borg/borg-inventory.h borg/borg-io.h borg/../ui-event.h \
  borg/borg-item-activation.h borg/borg-item-use.h borg/borg-item-val.h \
@@ -2208,10 +2262,10 @@ depgen:
  borg/../obj-ignore.h borg/../list-ignore-types.h borg/borg-trait.h \
  borg/borg-item.h borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/../cave.h \
- borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../monster.h borg/../list-mon-temp-flags.h \
+ borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../monster.h borg/../list-mon-temp-flags.h \
  borg/../list-mon-race-flags.h borg/../list-mon-spells.h \
  borg/borg-trait-swap.h borg/borg-cave-view.h borg/borg-flow-kill.h \
  borg/../mon-spell.h borg/borg-flow.h borg/borg-cave.h \
@@ -2229,11 +2283,11 @@ depgen:
  borg/../z-quark.h borg/../z-dice.h borg/../z-expression.h \
  borg/../list-elements.h borg/../list-origins.h borg/../option.h \
  borg/../list-options.h borg/../list-player-flags.h borg/borg-flow.h \
- borg/borg-cave.h borg/../cave.h borg/../list-square-flags.h \
- borg/../list-terrain-flags.h borg/../list-terrain.h \
- borg/borg-cave-light.h borg/borg-cave-util.h borg/borg-cave-view.h \
- borg/borg-danger.h borg/borg-flow-kill.h borg/../mon-spell.h \
- borg/../monster.h borg/../cave.h borg/../target.h \
+ borg/borg-cave.h borg/../cave.h borg/../objective.h \
+ borg/../list-square-flags.h borg/../list-terrain-flags.h \
+ borg/../list-terrain.h borg/borg-cave-light.h borg/borg-cave-util.h \
+ borg/borg-cave-view.h borg/borg-danger.h borg/borg-flow-kill.h \
+ borg/../mon-spell.h borg/../monster.h borg/../cave.h borg/../target.h \
  borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
  borg/../mon-blows.h borg/../list-mon-temp-flags.h \
  borg/../list-mon-race-flags.h borg/../list-mon-spells.h borg/borg.h \
@@ -2257,10 +2311,10 @@ depgen:
  borg/../list-ignore-types.h borg/borg-trait.h borg/borg-item.h \
  borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/../cave.h \
- borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../monster.h borg/../list-mon-temp-flags.h \
+ borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../monster.h borg/../list-mon-temp-flags.h \
  borg/../list-mon-race-flags.h borg/../list-mon-spells.h \
  borg/borg-trait-swap.h borg/borg-flow-misc.h borg/borg-io.h \
  borg/../ui-event.h borg/borg-item-activation.h borg/borg-item-use.h \
@@ -2276,13 +2330,14 @@ depgen:
  borg/../z-quark.h borg/../z-dice.h borg/../z-expression.h \
  borg/../list-elements.h borg/../list-origins.h borg/../option.h \
  borg/../list-options.h borg/../list-player-flags.h borg/../mon-spell.h \
- borg/../monster.h borg/../cave.h borg/../list-square-flags.h \
- borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
- borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
- borg/../mon-blows.h borg/../list-mon-temp-flags.h \
- borg/../list-mon-race-flags.h borg/../list-mon-spells.h borg/borg.h \
- borg/../obj-ignore.h borg/../list-ignore-types.h borg/borg-trait.h \
- borg/borg-item.h borg/../init.h borg/../datafile.h borg/../parser.h \
+ borg/../monster.h borg/../cave.h borg/../objective.h \
+ borg/../list-square-flags.h borg/../list-terrain-flags.h \
+ borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
+ borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
+ borg/../list-mon-temp-flags.h borg/../list-mon-race-flags.h \
+ borg/../list-mon-spells.h borg/borg.h borg/../obj-ignore.h \
+ borg/../list-ignore-types.h borg/borg-trait.h borg/borg-item.h \
+ borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/borg-trait-swap.h \
  borg/borg-flow.h borg/borg-cave.h borg/../game-world.h borg/../ui-term.h \
  borg/../ui-event.h borg/borg-cave-util.h borg/borg-cave-view.h \
@@ -2303,22 +2358,23 @@ depgen:
  borg/../z-quark.h borg/../z-dice.h borg/../z-expression.h \
  borg/../list-elements.h borg/../list-origins.h borg/../option.h \
  borg/../list-options.h borg/../list-player-flags.h borg/../cave.h \
- borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../store.h borg/../cave.h borg/../cmd-core.h \
- borg/../datafile.h borg/../parser.h borg/../list-parser-errors.h \
- borg/../ui-term.h borg/../ui-event.h borg/borg-cave-light.h \
- borg/borg-cave-util.h borg/borg-cave.h borg/borg-cave-view.h \
- borg/borg-danger.h borg/borg-escape.h borg/borg-flow-kill.h \
- borg/../mon-spell.h borg/../monster.h borg/../target.h \
- borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
- borg/../mon-blows.h borg/../list-mon-temp-flags.h \
- borg/../list-mon-race-flags.h borg/../list-mon-spells.h borg/borg.h \
- borg/../obj-ignore.h borg/../list-ignore-types.h borg/borg-trait.h \
- borg/borg-item.h borg/../init.h borg/../monster.h borg/borg-trait-swap.h \
- borg/borg-flow.h borg/borg-flow-stairs.h borg/borg-io.h \
- borg/../ui-event.h borg/borg-item-activation.h borg/borg-item-use.h \
- borg/borg-item-val.h borg/borg-magic.h borg/borg-projection.h \
- borg/../z-type.h borg/borg-think-dungeon-util.h borg/borg-update.h
+ borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../store.h \
+ borg/../cave.h borg/../cmd-core.h borg/../datafile.h borg/../parser.h \
+ borg/../list-parser-errors.h borg/../ui-term.h borg/../ui-event.h \
+ borg/borg-cave-light.h borg/borg-cave-util.h borg/borg-cave.h \
+ borg/borg-cave-view.h borg/borg-danger.h borg/borg-escape.h \
+ borg/borg-flow-kill.h borg/../mon-spell.h borg/../monster.h \
+ borg/../target.h borg/../mon-predicate.h borg/../mon-timed.h \
+ borg/../list-mon-timed.h borg/../mon-blows.h \
+ borg/../list-mon-temp-flags.h borg/../list-mon-race-flags.h \
+ borg/../list-mon-spells.h borg/borg.h borg/../obj-ignore.h \
+ borg/../list-ignore-types.h borg/borg-trait.h borg/borg-item.h \
+ borg/../init.h borg/../monster.h borg/borg-trait-swap.h borg/borg-flow.h \
+ borg/borg-flow-stairs.h borg/borg-io.h borg/../ui-event.h \
+ borg/borg-item-activation.h borg/borg-item-use.h borg/borg-item-val.h \
+ borg/borg-magic.h borg/borg-projection.h borg/../z-type.h \
+ borg/borg-think-dungeon-util.h borg/borg-update.h
 ./borg/borg-flow-stairs.o: borg/borg-flow-stairs.c borg/borg-flow-stairs.h \
  borg/../angband.h borg/../h-basic.h borg/../z-bitflag.h borg/../z-form.h \
  borg/../z-virt.h borg/../z-color.h borg/../z-util.h borg/../z-rand.h \
@@ -2334,10 +2390,10 @@ depgen:
  borg/../list-ignore-types.h borg/borg-trait.h borg/borg-item.h \
  borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/../cave.h \
- borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../monster.h borg/../list-mon-temp-flags.h \
+ borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../monster.h borg/../list-mon-temp-flags.h \
  borg/../list-mon-race-flags.h borg/../list-mon-spells.h \
  borg/borg-trait-swap.h borg/borg-flow-kill.h borg/../mon-spell.h \
  borg/borg-io.h borg/../ui-event.h borg/borg-magic.h borg/borg-prepared.h \
@@ -2356,10 +2412,10 @@ depgen:
  borg/../obj-ignore.h borg/../list-ignore-types.h borg/borg-trait.h \
  borg/borg-item.h borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/../cave.h \
- borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../monster.h borg/../list-mon-temp-flags.h \
+ borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../monster.h borg/../list-mon-temp-flags.h \
  borg/../list-mon-race-flags.h borg/../list-mon-spells.h \
  borg/borg-trait-swap.h borg/borg-flow.h borg/borg-cave.h \
  borg/../obj-knowledge.h borg/../angband.h borg/../obj-tval.h \
@@ -2382,13 +2438,13 @@ depgen:
  borg/../ui-input.h borg/../cmd-core.h borg/../ui-event.h \
  borg/../ui-term.h borg/borg-danger.h borg/borg-flow-glyph.h \
  borg/borg-flow-kill.h borg/../mon-spell.h borg/../monster.h \
- borg/../cave.h borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../list-mon-temp-flags.h borg/../list-mon-race-flags.h \
- borg/../list-mon-spells.h borg/borg.h borg/../obj-ignore.h \
- borg/../list-ignore-types.h borg/borg-trait.h borg/borg-item.h \
- borg/../init.h borg/../datafile.h borg/../parser.h \
+ borg/../cave.h borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../list-mon-temp-flags.h \
+ borg/../list-mon-race-flags.h borg/../list-mon-spells.h borg/borg.h \
+ borg/../obj-ignore.h borg/../list-ignore-types.h borg/borg-trait.h \
+ borg/borg-item.h borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/borg-trait-swap.h \
  borg/borg-flow-misc.h borg/borg-flow-stairs.h borg/borg-flow-take.h \
  borg/borg-io.h borg/../ui-event.h borg/borg-item-activation.h \
@@ -2407,10 +2463,10 @@ depgen:
  borg/../list-options.h borg/../list-player-flags.h borg/borg-trait.h \
  borg/borg-item.h borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/../cave.h \
- borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../monster.h borg/../list-mon-temp-flags.h \
+ borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../monster.h borg/../list-mon-temp-flags.h \
  borg/../list-mon-race-flags.h borg/../list-mon-spells.h \
  borg/borg-trait-swap.h borg/../list-tvals.h borg/../cmd-core.h \
  borg/../obj-util.h borg/../player-spell.h borg/../z-type.h \
@@ -2431,10 +2487,10 @@ depgen:
  borg/../list-options.h borg/../list-player-flags.h borg/borg-trait.h \
  borg/borg-item.h borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/../cave.h \
- borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../monster.h borg/../list-mon-temp-flags.h \
+ borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../monster.h borg/../list-mon-temp-flags.h \
  borg/../list-mon-race-flags.h borg/../list-mon-spells.h \
  borg/borg-trait-swap.h borg/borg-formulas.h borg/../list-tvals.h \
  borg/borg-io.h borg/../ui-event.h
@@ -2451,10 +2507,10 @@ depgen:
  borg/../list-options.h borg/../list-player-flags.h borg/borg-item.h \
  borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/../cave.h \
- borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../monster.h borg/../list-mon-temp-flags.h \
+ borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../monster.h borg/../list-mon-temp-flags.h \
  borg/../list-mon-race-flags.h borg/../list-mon-spells.h \
  borg/../obj-util.h borg/borg.h borg/../obj-ignore.h \
  borg/../list-ignore-types.h borg/borg-trait.h borg/borg-trait-swap.h \
@@ -2475,10 +2531,10 @@ depgen:
  borg/../obj-ignore.h borg/../list-ignore-types.h borg/borg-trait.h \
  borg/borg-item.h borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/../cave.h \
- borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../monster.h borg/../list-mon-temp-flags.h \
+ borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../monster.h borg/../list-mon-temp-flags.h \
  borg/../list-mon-race-flags.h borg/../list-mon-spells.h \
  borg/borg-trait-swap.h borg/borg-home-notice.h borg/borg-magic.h
 ./borg/borg-init.o: borg/borg-init.c borg/borg-init.h borg/../angband.h \
@@ -2495,12 +2551,12 @@ depgen:
  borg/../list-ignore-types.h borg/../player-calcs.h borg/../ui-command.h \
  borg/../ui-term.h borg/../ui-event.h borg/../ui-keymap.h \
  borg/../ui-output.h borg/../z-textblock.h borg/../ui-prefs.h \
- borg/../cave.h borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../datafile.h borg/../parser.h \
- borg/../list-parser-errors.h borg/../ui-keymap.h borg/borg-cave.h \
- borg/borg-flow-kill.h borg/../mon-spell.h borg/../monster.h \
- borg/../target.h borg/../mon-predicate.h borg/../mon-timed.h \
- borg/../list-mon-timed.h borg/../mon-blows.h \
+ borg/../cave.h borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../datafile.h \
+ borg/../parser.h borg/../list-parser-errors.h borg/../ui-keymap.h \
+ borg/borg-cave.h borg/borg-flow-kill.h borg/../mon-spell.h \
+ borg/../monster.h borg/../target.h borg/../mon-predicate.h \
+ borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
  borg/../list-mon-temp-flags.h borg/../list-mon-race-flags.h \
  borg/../list-mon-spells.h borg/borg.h borg/borg-trait.h borg/borg-item.h \
  borg/../init.h borg/../monster.h borg/borg-trait-swap.h borg/borg-flow.h \
@@ -2522,10 +2578,10 @@ depgen:
  borg/../list-options.h borg/../list-player-flags.h borg/borg-item.h \
  borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/../cave.h \
- borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../monster.h borg/../list-mon-temp-flags.h \
+ borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../monster.h borg/../list-mon-temp-flags.h \
  borg/../list-mon-race-flags.h borg/../list-mon-spells.h \
  borg/../obj-desc.h borg/borg.h borg/../obj-ignore.h \
  borg/../list-ignore-types.h borg/borg-trait.h borg/borg-trait-swap.h \
@@ -2545,10 +2601,10 @@ depgen:
  borg/../obj-ignore.h borg/../list-ignore-types.h borg/borg-trait.h \
  borg/borg-item.h borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/../cave.h \
- borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../monster.h borg/../list-mon-temp-flags.h \
+ borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../monster.h borg/../list-mon-temp-flags.h \
  borg/../list-mon-race-flags.h borg/../list-mon-spells.h \
  borg/borg-trait-swap.h
 ./borg/borg-item-activation.o: borg/borg-item-activation.c \
@@ -2577,10 +2633,10 @@ depgen:
  borg/../list-options.h borg/../list-player-flags.h borg/borg-item.h \
  borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/../cave.h \
- borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../monster.h borg/../list-mon-temp-flags.h \
+ borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../monster.h borg/../list-mon-temp-flags.h \
  borg/../list-mon-race-flags.h borg/../list-mon-spells.h \
  borg/../obj-curse.h borg/../obj-knowledge.h borg/../angband.h \
  borg/../obj-power.h borg/../obj-slays.h borg/../obj-util.h \
@@ -2600,10 +2656,10 @@ depgen:
  borg/../z-textblock.h borg/borg-inventory.h borg/borg-item.h \
  borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/../cave.h \
- borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../monster.h borg/../list-mon-temp-flags.h \
+ borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../monster.h borg/../list-mon-temp-flags.h \
  borg/../list-mon-race-flags.h borg/../list-mon-spells.h borg/borg-io.h \
  borg/../ui-event.h borg/borg-item-activation.h borg/borg-item-use.h \
  borg/borg-item-val.h borg/borg-magic.h borg/borg.h borg/../obj-ignore.h \
@@ -2627,10 +2683,10 @@ depgen:
  borg/../list-ignore-types.h borg/borg-trait.h borg/borg-item.h \
  borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/../cave.h \
- borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../monster.h borg/../list-mon-temp-flags.h \
+ borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../monster.h borg/../list-mon-temp-flags.h \
  borg/../list-mon-race-flags.h borg/../list-mon-spells.h \
  borg/borg-trait-swap.h
 ./borg/borg-item-id.o: borg/borg-item-id.c borg/borg-item-id.h borg/../angband.h \
@@ -2646,10 +2702,10 @@ depgen:
  borg/../list-options.h borg/../list-player-flags.h borg/borg-item.h \
  borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/../cave.h \
- borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../monster.h borg/../list-mon-temp-flags.h \
+ borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../monster.h borg/../list-mon-temp-flags.h \
  borg/../list-mon-race-flags.h borg/../list-mon-spells.h \
  borg/../ui-menu.h borg/../ui-output.h borg/../ui-event.h \
  borg/../ui-term.h borg/../z-textblock.h borg/borg.h borg/../obj-ignore.h \
@@ -2667,17 +2723,17 @@ depgen:
  borg/../list-elements.h borg/../list-origins.h borg/../option.h \
  borg/../list-options.h borg/../list-player-flags.h borg/../effects.h \
  borg/../source.h borg/../player-attack.h borg/../cmd-core.h \
- borg/../cmds.h borg/../cave.h borg/../list-square-flags.h \
- borg/../list-terrain-flags.h borg/../list-terrain.h \
- borg/../list-effects.h borg/../ui-menu.h borg/../ui-output.h \
- borg/../ui-event.h borg/../ui-term.h borg/../z-textblock.h \
- borg/borg-inventory.h borg/borg-item.h borg/../init.h borg/../datafile.h \
- borg/../parser.h borg/../list-parser-errors.h borg/../monster.h \
- borg/../target.h borg/../mon-predicate.h borg/../mon-timed.h \
- borg/../list-mon-timed.h borg/../mon-blows.h borg/../monster.h \
- borg/../list-mon-temp-flags.h borg/../list-mon-race-flags.h \
- borg/../list-mon-spells.h borg/borg-io.h borg/../ui-event.h \
- borg/borg-item-activation.h borg/borg-item-analyze.h \
+ borg/../cmds.h borg/../cave.h borg/../objective.h \
+ borg/../list-square-flags.h borg/../list-terrain-flags.h \
+ borg/../list-terrain.h borg/../list-effects.h borg/../ui-menu.h \
+ borg/../ui-output.h borg/../ui-event.h borg/../ui-term.h \
+ borg/../z-textblock.h borg/borg-inventory.h borg/borg-item.h \
+ borg/../init.h borg/../datafile.h borg/../parser.h \
+ borg/../list-parser-errors.h borg/../monster.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../monster.h borg/../list-mon-temp-flags.h \
+ borg/../list-mon-race-flags.h borg/../list-mon-spells.h borg/borg-io.h \
+ borg/../ui-event.h borg/borg-item-activation.h borg/borg-item-analyze.h \
  borg/borg-item-val.h borg/borg-magic.h borg/borg-think-dungeon-util.h \
  borg/borg.h borg/../obj-ignore.h borg/../list-ignore-types.h \
  borg/borg-trait.h borg/borg-trait-swap.h
@@ -2711,10 +2767,10 @@ depgen:
  borg/borg-flow-misc.h borg/borg-init.h borg/borg-inventory.h \
  borg/borg-item.h borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/../cave.h \
- borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../monster.h borg/../list-mon-temp-flags.h \
+ borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../monster.h borg/../list-mon-temp-flags.h \
  borg/../list-mon-race-flags.h borg/../list-mon-spells.h borg/borg-io.h \
  borg/../ui-event.h borg/borg-item-analyze.h borg/borg-item-id.h \
  borg/borg-item-use.h borg/borg-item-val.h borg/borg-magic.h \
@@ -2733,10 +2789,11 @@ depgen:
  borg/../list-elements.h borg/../list-origins.h borg/../option.h \
  borg/../list-options.h borg/../list-player-flags.h borg/../init.h \
  borg/../datafile.h borg/../parser.h borg/../list-parser-errors.h \
- borg/../monster.h borg/../cave.h borg/../list-square-flags.h \
- borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
- borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
- borg/../mon-blows.h borg/../monster.h borg/../list-mon-temp-flags.h \
+ borg/../monster.h borg/../cave.h borg/../objective.h \
+ borg/../list-square-flags.h borg/../list-terrain-flags.h \
+ borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
+ borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
+ borg/../monster.h borg/../list-mon-temp-flags.h \
  borg/../list-mon-race-flags.h borg/../list-mon-spells.h \
  borg/../obj-slays.h borg/../ui-menu.h borg/../ui-output.h \
  borg/../ui-event.h borg/../ui-term.h borg/../z-textblock.h \
@@ -2759,10 +2816,10 @@ depgen:
  borg/../obj-ignore.h borg/../list-ignore-types.h borg/borg-trait.h \
  borg/borg-item.h borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/../cave.h \
- borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../monster.h borg/../list-mon-temp-flags.h \
+ borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../monster.h borg/../list-mon-temp-flags.h \
  borg/../list-mon-race-flags.h borg/../list-mon-spells.h \
  borg/borg-trait-swap.h borg/borg-flow.h borg/borg-inventory.h \
  borg/borg-io.h borg/../ui-event.h borg/borg-item-analyze.h \
@@ -2785,10 +2842,10 @@ depgen:
  borg/borg-cave-view.h borg/borg-inventory.h borg/borg-item.h \
  borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/../cave.h \
- borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../monster.h borg/../list-mon-temp-flags.h \
+ borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../monster.h borg/../list-mon-temp-flags.h \
  borg/../list-mon-race-flags.h borg/../list-mon-spells.h borg/borg-io.h \
  borg/../ui-event.h borg/borg-item-activation.h borg/borg-item-val.h \
  borg/borg-magic.h borg/borg-messages-react.h borg/../ui-input.h \
@@ -2807,22 +2864,22 @@ depgen:
  borg/../list-elements.h borg/../list-origins.h borg/../option.h \
  borg/../list-options.h borg/../list-player-flags.h borg/../game-input.h \
  borg/../cmd-core.h borg/../game-world.h borg/../cave.h \
- borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../init.h borg/../datafile.h \
- borg/../parser.h borg/../list-parser-errors.h borg/../obj-desc.h \
- borg/../obj-util.h borg/../player-timed.h borg/../list-player-timed.h \
- borg/../player-util.h borg/../store.h borg/../ui-menu.h \
- borg/../ui-output.h borg/../ui-event.h borg/../ui-term.h \
- borg/../z-textblock.h borg/borg-cave.h borg/borg-flow-glyph.h \
- borg/borg-flow.h borg/borg-flow-kill.h borg/../mon-spell.h \
- borg/../monster.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../list-mon-temp-flags.h borg/../list-mon-race-flags.h \
- borg/../list-mon-spells.h borg/borg.h borg/../obj-ignore.h \
- borg/../list-ignore-types.h borg/borg-trait.h borg/borg-item.h \
- borg/../monster.h borg/borg-trait-swap.h borg/borg-flow-take.h \
- borg/borg-home-notice.h borg/borg-magic.h borg/borg-prepared.h \
- borg/borg-store.h borg/borg-think-dungeon-util.h
+ borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../init.h \
+ borg/../datafile.h borg/../parser.h borg/../list-parser-errors.h \
+ borg/../obj-desc.h borg/../obj-util.h borg/../player-timed.h \
+ borg/../list-player-timed.h borg/../player-util.h borg/../store.h \
+ borg/../ui-menu.h borg/../ui-output.h borg/../ui-event.h \
+ borg/../ui-term.h borg/../z-textblock.h borg/borg-cave.h \
+ borg/borg-flow-glyph.h borg/borg-flow.h borg/borg-flow-kill.h \
+ borg/../mon-spell.h borg/../monster.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../list-mon-temp-flags.h \
+ borg/../list-mon-race-flags.h borg/../list-mon-spells.h borg/borg.h \
+ borg/../obj-ignore.h borg/../list-ignore-types.h borg/borg-trait.h \
+ borg/borg-item.h borg/../monster.h borg/borg-trait-swap.h \
+ borg/borg-flow-take.h borg/borg-home-notice.h borg/borg-magic.h \
+ borg/borg-prepared.h borg/borg-store.h borg/borg-think-dungeon-util.h
 ./borg/borg-magic-play.o: borg/borg-magic-play.c borg/borg-magic-play.h \
  borg/../angband.h borg/../h-basic.h borg/../z-bitflag.h borg/../z-form.h \
  borg/../z-virt.h borg/../z-color.h borg/../z-util.h borg/../z-rand.h \
@@ -2836,10 +2893,11 @@ depgen:
  borg/../list-options.h borg/../list-player-flags.h \
  borg/../effect-handler.h borg/../effects.h borg/../source.h \
  borg/../player-attack.h borg/../cmd-core.h borg/../cmds.h borg/../cave.h \
- borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../list-effects.h borg/../effects.h \
- borg/../ui-menu.h borg/../ui-output.h borg/../ui-event.h \
- borg/../ui-term.h borg/../z-textblock.h borg/borg.h borg/../obj-ignore.h \
+ borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h \
+ borg/../list-effects.h borg/../effects.h borg/../ui-menu.h \
+ borg/../ui-output.h borg/../ui-event.h borg/../ui-term.h \
+ borg/../z-textblock.h borg/borg.h borg/../obj-ignore.h \
  borg/../list-ignore-types.h borg/borg-trait.h borg/borg-item.h \
  borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/../target.h \
@@ -2861,11 +2919,11 @@ depgen:
  borg/../list-elements.h borg/../list-origins.h borg/../option.h \
  borg/../list-options.h borg/../list-player-flags.h borg/../effects.h \
  borg/../source.h borg/../player-attack.h borg/../cmd-core.h \
- borg/../cmds.h borg/../cave.h borg/../list-square-flags.h \
- borg/../list-terrain-flags.h borg/../list-terrain.h \
- borg/../list-effects.h borg/../player-spell.h borg/../ui-menu.h \
- borg/../ui-output.h borg/../ui-event.h borg/../ui-term.h \
- borg/../z-textblock.h borg/borg.h borg/../obj-ignore.h \
+ borg/../cmds.h borg/../cave.h borg/../objective.h \
+ borg/../list-square-flags.h borg/../list-terrain-flags.h \
+ borg/../list-terrain.h borg/../list-effects.h borg/../player-spell.h \
+ borg/../ui-menu.h borg/../ui-output.h borg/../ui-event.h \
+ borg/../ui-term.h borg/../z-textblock.h borg/borg.h borg/../obj-ignore.h \
  borg/../list-ignore-types.h borg/borg-trait.h borg/borg-item.h \
  borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/../target.h \
@@ -2887,16 +2945,17 @@ depgen:
  borg/../list-origins.h borg/../option.h borg/../list-options.h \
  borg/../list-player-flags.h borg/../ui-input.h borg/../cmd-core.h \
  borg/../ui-event.h borg/../ui-term.h borg/../cmds.h borg/../cave.h \
- borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/borg-io.h borg/../ui-event.h borg/borg-log.h \
- borg/borg-messages.h borg/borg-reincarnate.h borg/borg-think.h \
- borg/borg-trait.h borg/borg-item.h borg/../init.h borg/../datafile.h \
- borg/../parser.h borg/../list-parser-errors.h borg/../monster.h \
- borg/../target.h borg/../mon-predicate.h borg/../mon-timed.h \
- borg/../list-mon-timed.h borg/../mon-blows.h borg/../monster.h \
- borg/../list-mon-temp-flags.h borg/../list-mon-race-flags.h \
- borg/../list-mon-spells.h borg/borg-trait-swap.h borg/borg.h \
- borg/../obj-ignore.h borg/../list-ignore-types.h
+ borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/borg-io.h \
+ borg/../ui-event.h borg/borg-log.h borg/borg-messages.h \
+ borg/borg-reincarnate.h borg/borg-think.h borg/borg-trait.h \
+ borg/borg-item.h borg/../init.h borg/../datafile.h borg/../parser.h \
+ borg/../list-parser-errors.h borg/../monster.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../monster.h borg/../list-mon-temp-flags.h \
+ borg/../list-mon-race-flags.h borg/../list-mon-spells.h \
+ borg/borg-trait-swap.h borg/borg.h borg/../obj-ignore.h \
+ borg/../list-ignore-types.h
 ./borg/borg-messages.o: borg/borg-messages.c borg/borg-messages.h \
  borg/../angband.h borg/../h-basic.h borg/../z-bitflag.h borg/../z-form.h \
  borg/../z-virt.h borg/../z-color.h borg/../z-util.h borg/../z-rand.h \
@@ -2909,7 +2968,7 @@ depgen:
  borg/../list-elements.h borg/../list-origins.h borg/../option.h \
  borg/../list-options.h borg/../list-player-flags.h borg/../ui-input.h \
  borg/../cmd-core.h borg/../ui-event.h borg/../ui-term.h \
- borg/../mon-msg.h borg/../monster.h borg/../cave.h \
+ borg/../mon-msg.h borg/../monster.h borg/../cave.h borg/../objective.h \
  borg/../list-square-flags.h borg/../list-terrain-flags.h \
  borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
  borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
@@ -2937,7 +2996,7 @@ depgen:
  borg/../list-elements.h borg/../list-origins.h borg/../option.h \
  borg/../list-options.h borg/../list-player-flags.h borg/../cmd-core.h \
  borg/../player-calcs.h borg/../player-spell.h borg/borg-flow-kill.h \
- borg/../mon-spell.h borg/../monster.h borg/../cave.h \
+ borg/../mon-spell.h borg/../monster.h borg/../cave.h borg/../objective.h \
  borg/../list-square-flags.h borg/../list-terrain-flags.h \
  borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
  borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
@@ -2961,7 +3020,7 @@ depgen:
  borg/../z-quark.h borg/../z-dice.h borg/../z-expression.h \
  borg/../list-elements.h borg/../list-origins.h borg/../option.h \
  borg/../list-options.h borg/../list-player-flags.h borg/borg-flow-kill.h \
- borg/../mon-spell.h borg/../monster.h borg/../cave.h \
+ borg/../mon-spell.h borg/../monster.h borg/../cave.h borg/../objective.h \
  borg/../list-square-flags.h borg/../list-terrain-flags.h \
  borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
  borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
@@ -2984,10 +3043,10 @@ depgen:
  borg/../z-quark.h borg/../z-dice.h borg/../z-expression.h \
  borg/../list-elements.h borg/../list-origins.h borg/../option.h \
  borg/../list-options.h borg/../list-player-flags.h borg/../z-type.h \
- borg/../cave.h borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/borg.h borg/../obj-ignore.h \
- borg/../list-ignore-types.h borg/borg-trait.h borg/borg-item.h \
- borg/../init.h borg/../datafile.h borg/../parser.h \
+ borg/../cave.h borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/borg.h \
+ borg/../obj-ignore.h borg/../list-ignore-types.h borg/borg-trait.h \
+ borg/borg-item.h borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/../cave.h \
  borg/../target.h borg/../mon-predicate.h borg/../mon-timed.h \
  borg/../list-mon-timed.h borg/../mon-blows.h borg/../monster.h \
@@ -3007,7 +3066,7 @@ depgen:
  borg/../list-elements.h borg/../list-origins.h borg/../option.h \
  borg/../list-options.h borg/../list-player-flags.h borg/../ui-event.h \
  borg/borg-danger.h borg/borg-cave.h borg/borg-flow-kill.h \
- borg/../mon-spell.h borg/../monster.h borg/../cave.h \
+ borg/../mon-spell.h borg/../monster.h borg/../cave.h borg/../objective.h \
  borg/../list-square-flags.h borg/../list-terrain-flags.h \
  borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
  borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
@@ -3035,10 +3094,10 @@ depgen:
  borg/borg-messages-react.h borg/../ui-input.h borg/../cmd-core.h \
  borg/borg-trait.h borg/borg-item.h borg/../init.h borg/../datafile.h \
  borg/../parser.h borg/../list-parser-errors.h borg/../monster.h \
- borg/../cave.h borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../monster.h borg/../list-mon-temp-flags.h \
+ borg/../cave.h borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../monster.h borg/../list-mon-temp-flags.h \
  borg/../list-mon-race-flags.h borg/../list-mon-spells.h \
  borg/borg-trait-swap.h borg/borg.h borg/../obj-ignore.h \
  borg/../list-ignore-types.h
@@ -3054,7 +3113,7 @@ depgen:
  borg/../list-elements.h borg/../list-origins.h borg/../option.h \
  borg/../list-options.h borg/../list-player-flags.h borg/../obj-util.h \
  borg/../player-calcs.h borg/../ui-event.h borg/borg-flow-kill.h \
- borg/../mon-spell.h borg/../monster.h borg/../cave.h \
+ borg/../mon-spell.h borg/../monster.h borg/../cave.h borg/../objective.h \
  borg/../list-square-flags.h borg/../list-terrain-flags.h \
  borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
  borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
@@ -3080,10 +3139,10 @@ depgen:
  borg/../list-options.h borg/../list-player-flags.h borg/borg-item.h \
  borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/../cave.h \
- borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../monster.h borg/../list-mon-temp-flags.h \
+ borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../monster.h borg/../list-mon-temp-flags.h \
  borg/../list-mon-race-flags.h borg/../list-mon-spells.h \
  borg/../obj-util.h borg/../ui-menu.h borg/../ui-output.h \
  borg/../ui-event.h borg/../ui-term.h borg/../z-textblock.h \
@@ -3106,10 +3165,10 @@ depgen:
  borg/../list-options.h borg/../list-player-flags.h borg/borg-item.h \
  borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/../cave.h \
- borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../monster.h borg/../list-mon-temp-flags.h \
+ borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../monster.h borg/../list-mon-temp-flags.h \
  borg/../list-mon-race-flags.h borg/../list-mon-spells.h \
  borg/../obj-desc.h borg/../obj-power.h borg/../obj-tval.h \
  borg/../store.h borg/../cmd-core.h borg/borg-init.h \
@@ -3130,10 +3189,10 @@ depgen:
  borg/../list-ignore-types.h borg/borg-trait.h borg/borg-item.h \
  borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/../cave.h \
- borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../monster.h borg/../list-mon-temp-flags.h \
+ borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../monster.h borg/../list-mon-temp-flags.h \
  borg/../list-mon-race-flags.h borg/../list-mon-spells.h \
  borg/borg-trait-swap.h borg/../cave.h borg/../game-world.h \
  borg/../ui-event.h borg/../ui-term.h borg/../ui-event.h \
@@ -3163,7 +3222,7 @@ depgen:
  borg/borg-escape.h borg/borg-fight-attack.h borg/borg-magic.h \
  borg/borg-fight-defend.h borg/borg-fight-perm.h borg/borg-flow-dark.h \
  borg/borg-flow.h borg/borg-flow-glyph.h borg/borg-flow-kill.h \
- borg/../mon-spell.h borg/../monster.h borg/../cave.h \
+ borg/../mon-spell.h borg/../monster.h borg/../cave.h borg/../objective.h \
  borg/../list-square-flags.h borg/../list-terrain-flags.h \
  borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
  borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
@@ -3190,13 +3249,13 @@ depgen:
  borg/../z-quark.h borg/../z-dice.h borg/../z-expression.h \
  borg/../list-elements.h borg/../list-origins.h borg/../option.h \
  borg/../list-options.h borg/../list-player-flags.h borg/../store.h \
- borg/../cave.h borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../cmd-core.h borg/../datafile.h \
- borg/../parser.h borg/../list-parser-errors.h borg/borg-io.h \
- borg/../ui-event.h borg/borg-item-wear.h borg/borg-item.h borg/../init.h \
- borg/../monster.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../monster.h borg/../list-mon-temp-flags.h \
+ borg/../cave.h borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../cmd-core.h \
+ borg/../datafile.h borg/../parser.h borg/../list-parser-errors.h \
+ borg/borg-io.h borg/../ui-event.h borg/borg-item-wear.h borg/borg-item.h \
+ borg/../init.h borg/../monster.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../monster.h borg/../list-mon-temp-flags.h \
  borg/../list-mon-race-flags.h borg/../list-mon-spells.h \
  borg/borg-store-buy.h borg/borg-store-sell.h borg/borg-store.h \
  borg/borg-think.h borg/borg-think-dungeon-util.h borg/borg.h \
@@ -3217,10 +3276,10 @@ depgen:
  borg/../list-ignore-types.h borg/borg-trait.h borg/borg-item.h \
  borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/../cave.h \
- borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../monster.h borg/../list-mon-temp-flags.h \
+ borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../monster.h borg/../list-mon-temp-flags.h \
  borg/../list-mon-race-flags.h borg/../list-mon-spells.h \
  borg/borg-trait-swap.h borg/borg-io.h borg/../ui-event.h \
  borg/borg-magic.h borg/borg-power.h borg/borg-think-dungeon.h \
@@ -3236,7 +3295,7 @@ depgen:
  borg/../z-quark.h borg/../z-dice.h borg/../z-expression.h \
  borg/../list-elements.h borg/../list-origins.h borg/../option.h \
  borg/../list-options.h borg/../list-player-flags.h borg/borg-flow-kill.h \
- borg/../mon-spell.h borg/../monster.h borg/../cave.h \
+ borg/../mon-spell.h borg/../monster.h borg/../cave.h borg/../objective.h \
  borg/../list-square-flags.h borg/../list-terrain-flags.h \
  borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
  borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
@@ -3259,10 +3318,10 @@ depgen:
  borg/../list-options.h borg/../list-player-flags.h borg/borg-item.h \
  borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/../cave.h \
- borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../monster.h borg/../list-mon-temp-flags.h \
+ borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../monster.h borg/../list-mon-temp-flags.h \
  borg/../list-mon-race-flags.h borg/../list-mon-spells.h \
  borg/borg-trait-swap.h borg/../effects.h borg/../source.h \
  borg/../player-attack.h borg/../cmd-core.h borg/../cmds.h \
@@ -3285,18 +3344,19 @@ depgen:
  borg/../z-quark.h borg/../z-dice.h borg/../z-expression.h \
  borg/../list-elements.h borg/../list-origins.h borg/../option.h \
  borg/../list-options.h borg/../list-player-flags.h borg/../cave.h \
- borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../trap.h borg/../list-trap-flags.h \
- borg/../ui-term.h borg/../ui-event.h borg/borg-cave-light.h \
- borg/borg-cave-util.h borg/borg-cave.h borg/borg-cave-view.h \
- borg/borg-danger.h borg/borg-fight-attack.h borg/borg-magic.h \
- borg/borg-flow-glyph.h borg/borg-flow.h borg/borg-flow-kill.h \
- borg/../mon-spell.h borg/../monster.h borg/../cave.h borg/../target.h \
- borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
- borg/../mon-blows.h borg/../list-mon-temp-flags.h \
- borg/../list-mon-race-flags.h borg/../list-mon-spells.h borg/borg.h \
- borg/../obj-ignore.h borg/../list-ignore-types.h borg/borg-trait.h \
- borg/borg-item.h borg/../init.h borg/../datafile.h borg/../parser.h \
+ borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../trap.h \
+ borg/../list-trap-flags.h borg/../ui-term.h borg/../ui-event.h \
+ borg/borg-cave-light.h borg/borg-cave-util.h borg/borg-cave.h \
+ borg/borg-cave-view.h borg/borg-danger.h borg/borg-fight-attack.h \
+ borg/borg-magic.h borg/borg-flow-glyph.h borg/borg-flow.h \
+ borg/borg-flow-kill.h borg/../mon-spell.h borg/../monster.h \
+ borg/../cave.h borg/../target.h borg/../mon-predicate.h \
+ borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
+ borg/../list-mon-temp-flags.h borg/../list-mon-race-flags.h \
+ borg/../list-mon-spells.h borg/borg.h borg/../obj-ignore.h \
+ borg/../list-ignore-types.h borg/borg-trait.h borg/borg-item.h \
+ borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/borg-trait-swap.h \
  borg/borg-flow-misc.h borg/borg-flow-stairs.h borg/borg-flow-take.h \
  borg/borg-inventory.h borg/borg-io.h borg/../ui-event.h \
@@ -3331,10 +3391,10 @@ depgen:
  borg/../list-ignore-types.h borg/borg-trait.h borg/borg-item.h \
  borg/../init.h borg/../datafile.h borg/../parser.h \
  borg/../list-parser-errors.h borg/../monster.h borg/../cave.h \
- borg/../list-square-flags.h borg/../list-terrain-flags.h \
- borg/../list-terrain.h borg/../target.h borg/../mon-predicate.h \
- borg/../mon-timed.h borg/../list-mon-timed.h borg/../mon-blows.h \
- borg/../monster.h borg/../list-mon-temp-flags.h \
+ borg/../objective.h borg/../list-square-flags.h \
+ borg/../list-terrain-flags.h borg/../list-terrain.h borg/../target.h \
+ borg/../mon-predicate.h borg/../mon-timed.h borg/../list-mon-timed.h \
+ borg/../mon-blows.h borg/../monster.h borg/../list-mon-temp-flags.h \
  borg/../list-mon-race-flags.h borg/../list-mon-spells.h \
  borg/borg-trait-swap.h borg/../ui-input.h borg/../cmd-core.h \
  borg/../ui-event.h borg/../ui-term.h borg/borg-init.h borg/borg-io.h \

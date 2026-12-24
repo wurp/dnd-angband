@@ -11,6 +11,8 @@
 
 struct chunk;
 struct file_parser;
+struct monster_base;
+struct monster_race;
 struct pit_profile;
 
 /**
@@ -51,7 +53,7 @@ struct scene {
 	struct scene_antic *antics;
 	int min_depth;
 	int max_depth;
-	int rarity;
+	int rarity;			/**< Zero to keep it for objectives */
 	int min_guests;
 	int max_guests;
 	int sentries;
@@ -67,6 +69,11 @@ extern struct scene *scenes;
 extern struct file_parser scene_parser;
 
 const struct scene *lookup_scene(const char *name);
+struct monster_race *scene_pick_race(const struct scene *scene,
+	const struct monster_base *base, int depth);
+int scene_grids_needed(const struct scene *scene, int guests);
+void scene_stage(struct chunk *c, const struct scene *scene,
+	struct monster_race *race, int depth, int guests, struct loc centre);
 bool scene_stage_near(struct chunk *c, const struct scene *scene, int depth,
 	struct loc from, struct loc *centre);
 void scene_populate_level(struct chunk *c, struct loc avoid);

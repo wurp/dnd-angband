@@ -153,6 +153,7 @@ static const struct command_info game_cmds[] =
 	{ CMD_WIZ_INCREASE_EXP, "increase experience", do_cmd_wiz_increase_exp, false, false, 0 },
 	{ CMD_WIZ_JUMP_LEVEL, "jump to a level", do_cmd_wiz_jump_level, false, true, 0 },
 	{ CMD_WIZ_STAGE_CLASH, "stage a clash", do_cmd_wiz_stage_clash, false, false, 0 },
+	{ CMD_WIZ_STAGE_OBJECTIVE, "stage an objective", do_cmd_wiz_stage_objective, false, false, 0 },
 	{ CMD_WIZ_STAGE_SCENE, "stage a scene", do_cmd_wiz_stage_scene, false, false, 0 },
 	{ CMD_WIZ_JUMP_REGION, "jump to a region", do_cmd_wiz_jump_region, false, true, 0 },
 	{ CMD_WIZ_LEARN_OBJECT_KINDS, "learn about kinds of objects", do_cmd_wiz_learn_object_kinds, false, false, 0 },

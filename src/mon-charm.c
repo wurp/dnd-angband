@@ -69,7 +69,8 @@ int charm_load(struct chunk *c)
 	for (i = 1; i < cave_monster_max(c); i++) {
 		const struct monster *mon = cave_monster(c, i);
 
-		if (mon->race && monster_is_charmed(mon)) load += charm_weight(mon);
+		if (!mon->race || monster_is_captive(mon)) continue;
+		if (monster_is_charmed(mon)) load += charm_weight(mon);
 	}
 
 	return load;
@@ -80,7 +81,8 @@ int charm_load(struct chunk *c)
  */
 bool monster_is_charmable(const struct monster *mon)
 {
-	return !monster_is_unique(mon) && monster_is_living(mon) &&
+	return !monster_is_unique(mon) && !monster_is_objective(mon) &&
+		monster_is_living(mon) &&
 		!monster_is_stupid(mon) && !monster_is_camouflaged(mon) &&
 		!rf_has(mon->race->flags, RF_EMPTY_MIND);
 }
@@ -152,10 +154,12 @@ enum charm_result monster_try_charm(struct monster *mon, int power)
 }
 
 /**
- * Free a monster from the player's charm
+ * Free a monster from the player's charm.  A captive the player is rescuing
+ * follows for better reasons than that, and forgives accidents.
  */
 void monster_break_charm(struct monster *mon)
 {
+	if (monster_is_captive(mon)) return;
 	if (!mon_clear_timed(mon, MON_TMD_CHARM, MON_TMD_FLG_NOTIFY)) return;
 
 	/* It knows who did this */
@@ -171,6 +175,7 @@ void monster_strain_charm(struct monster *mon)
 {
 	bool chance_due = (mon->m_timed[MON_TMD_CHARM] % CHARM_STRAIN_TURNS) == 1;
 
+	if (monster_is_captive(mon)) return;
 	if (mon->m_timed[MON_TMD_CHARM] <= 1 || (chance_due &&
 			randint0(100) < charm_break_chance(mon, player))) {
 		monster_break_charm(mon);

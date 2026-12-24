@@ -342,6 +342,29 @@ kill, but they leave behind whatever the dead were carrying. Monsters which
 arrived together keep the peace, as do the guards of a vault, and only you can
 finish off a unique.
 
+Things To Do On The Way Down
+============================
+
+On some levels you will hear on arrival of something worth doing. It is always
+optional: ignore it, or leave when you like, and all you lose is the reward. The
+status line shows it while it lasts, and ``Ctrl-f`` repeats what you heard.
+
+A captive
+  Someone is tied up among their captors. Walk into them to cut them loose, and
+  they will follow you, and fight beside you. Get them to any staircase, with
+  you standing on it, and they leave you a gift. Your spells won't turn them
+  against you, but can kill them.
+
+A price on someone's head
+  A band has a leader with a name, who is faster and tougher than others of the
+  same kind. The bounty is yours however they die.
+
+A strongroom
+  Guards sit outside a small locked vault. If they raise the alarm, or once you
+  start on the hoard, a gong rouses them and the status line counts down to help
+  arriving by a staircase. Look in every corner to finish the job, though you can
+  take what you like and run.
+
 Objects Found In The Dungeon
 ============================
 

@@ -207,8 +207,10 @@ void monster_disturb_scene(struct monster *mon)
 static void raise_alarm(struct monster *mon)
 {
 	const struct scene *scene = mon->part.scene;
+	struct loc home = mon->part.home;
 	struct monster *other;
 	int idx = 0, warned = 0;
+
 
 	while ((other = next_companion(mon, &idx)) != NULL) {
 		warned++;
@@ -230,6 +232,7 @@ static void raise_alarm(struct monster *mon)
 		msg("You hear a cry of alarm!");
 		disturb(player);
 	}
+	objective_note_alarm(home);
 }
 
 /**
