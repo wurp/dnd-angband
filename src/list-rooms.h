@@ -13,6 +13,7 @@
 ROOM("staircase room",		0,		0,		staircase)
 ROOM("simple room",			0,		0,		simple)
 ROOM("moria room",			0,		0,		moria)
+ROOM("burrow",				0,		0,		burrow)
 ROOM("large room",			0,		0,		large)
 ROOM("crossed room",		0,		0,		crossed)
 ROOM("circular room",		0,		0,		circular)

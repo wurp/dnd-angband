@@ -51,7 +51,7 @@ Features that do not block line of sight
 ``'``   A broken door              ``6``    Entrance to Magic Shop
 ``<``   A staircase up             ``7``    Entrance to the Black Market
 ``>``   A staircase down           ``8``    Entrance to your Home
-``#``   A pool of lava
+``#``   A pool of lava             ``~``    Shallow water
 ===== =========================    =====  ================================== 
 
 Features that block line of sight
@@ -63,6 +63,21 @@ Features that block line of sight
 ``+``   A locked door              ``*``    A mineral vein with treasure
 ``:``   A pile of rubble           ``:``    A pile of passable rubble
 ===== =========================    =====  ==================================
+
+Terrain and magic
+-----------------
+
+The dungeon reacts to some kinds of magic, whoever casts it:
+
+* Fire burns webs, and the flames race through any webs they touch, hurting
+  whoever is caught in them.  Fire also burns down doors, locked or not.  The
+  hotter the fire, the more likely that is.
+* Water carries lightning.  When a bolt, beam or ball of lightning strikes
+  water, it shocks everyone standing within a few squares in the same water.
+  That includes you, though your own spells only do you a tenth of the damage.
+* Sound, shards, force, gravity and meteors can bring down the roof of a tunnel
+  (but not of a room).  Falling rock hurts whoever is under it and leaves
+  rubble behind, which can block the way or a line of fire.
 
 Objects
 -------

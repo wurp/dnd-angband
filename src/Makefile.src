@@ -187,6 +187,7 @@ ANGFILES0 = \
 	gen-cave.o \
 	gen-chunk.o \
 	gen-monster.o \
+	gen-region.o \
 	gen-room.o \
 	gen-util.o \
 	grafmode.o \
@@ -261,6 +262,7 @@ ANGFILES0 = \
 	source.o \
 	store.o \
 	target.o \
+	terrain-react.o \
 	trap.o \
 	ui-birth.o \
 	ui-command.o \

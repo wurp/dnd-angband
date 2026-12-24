@@ -23,6 +23,7 @@
 #include "cmd-core.h"
 #include "game-event.h"
 #include "game-world.h"
+#include "gen-region.h"
 #include "grafmode.h"
 #include "hint.h"
 #include "init.h"
@@ -1179,6 +1180,21 @@ static int longest_terrain_name(void)
 }
 
 /**
+ * Prints the region the player is in, if any
+ */
+static size_t prt_region(int row, int col)
+{
+	const struct dungeon_region *region = region_at_depth(player->depth);
+	char buf[30];
+
+	if (!region || player->upkeep->arena_level) return 0;
+	my_strcpy(buf, region->name, sizeof(buf));
+	my_strcap(buf);
+	c_put_str(COLOUR_L_UMBER, buf, row, col);
+	return strlen(buf) + 1;
+}
+
+/**
  * Prints trap/glyph/web (if any) or terrain
  */
 static size_t prt_terrain(int row, int col)
@@ -1307,7 +1323,7 @@ static size_t prt_unignore(int row, int col)
 typedef size_t status_f(int row, int col);
 
 static status_f *status_handlers[] =
-{ prt_level_feeling, prt_light, prt_moves, prt_unignore, prt_recall,
+{ prt_level_feeling, prt_region, prt_light, prt_moves, prt_unignore, prt_recall,
   prt_descent, prt_state, prt_study, prt_tmd, prt_dtrap, prt_terrain };
 
 

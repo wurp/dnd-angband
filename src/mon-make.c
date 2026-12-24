@@ -19,6 +19,7 @@
 #include "angband.h"
 #include "alloc.h"
 #include "game-world.h"
+#include "gen-region.h"
 #include "init.h"
 #include "mon-group.h"
 #include "mon-grudge.h"
@@ -209,6 +210,8 @@ static struct monster_race *get_mon_race_aux(long total,
  * "normal" monsters will *never* be created in the town, unless the
  * level is modified, for example, by polymorph or summoning.
  *
+ * Levels in a region lean towards the monsters which the region favors.
+ *
  * There is a small chance (1/25) of boosting the given depth by
  * a small amount (up to four levels), except in the town.
  *
@@ -225,6 +228,7 @@ struct monster_race *get_mon_num(int generated_level, int current_level)
 	long total;
 	struct monster_race *race;
 	alloc_entry *table = alloc_race_table;
+	const struct dungeon_region *region = region_at_depth(current_level);
 	time_t cur_time = time(NULL);
 	struct tm *date = localtime(&cur_time);
 
@@ -263,7 +267,8 @@ struct monster_race *get_mon_num(int generated_level, int current_level)
 			continue;
 
 		/* Accept */
-		table[i].prob3 = table[i].prob2;
+		table[i].prob3 = table[i].prob2
+			* region_monster_weight(region, race);
 
 		/* Total */
 		total += table[i].prob3;

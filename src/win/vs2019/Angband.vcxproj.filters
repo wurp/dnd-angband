@@ -303,6 +303,9 @@
     <ClCompile Include="src\generate.c">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="src\gen-region.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
     <ClCompile Include="src\gen-monster.c">
       <Filter>Source Files</Filter>
     </ClCompile>
@@ -523,6 +526,9 @@
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\target.c">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="src\terrain-react.c">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="src\trap.c">
@@ -935,6 +941,9 @@
     <ClInclude Include="src\game-world.h">
       <Filter>Header Files</Filter>
     </ClInclude>
+    <ClInclude Include="src\gen-region.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
     <ClInclude Include="src\generate.h">
       <Filter>Header Files</Filter>
     </ClInclude>
@@ -1233,6 +1242,9 @@
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\target.h">
+      <Filter>Header Files</Filter>
+    </ClInclude>
+    <ClInclude Include="src\terrain-react.h">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="src\trap.h">
@@ -1715,6 +1727,9 @@
       <Filter>Resource Files\gamedata</Filter>
     </Text>
     <Text Include="lib\gamedata\realm.txt">
+      <Filter>Resource Files\gamedata</Filter>
+    </Text>
+    <Text Include="lib\gamedata\region.txt">
       <Filter>Resource Files\gamedata</Filter>
     </Text>
     <Text Include="lib\gamedata\room_template.txt">

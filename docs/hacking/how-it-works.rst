@@ -306,7 +306,16 @@ uses the profile's builder function pointer to attempt to layout the new level.
 Those function pointers are initialized when list-dun-profiles.h is included
 in generate.c.  The level layout functions all have names with the name of
 the profile followed by *_gen*, classic_gen() for classic levels as an
-example.  Those functions are defined in gen-cave.c.
+example.  Those functions are defined in gen-cave.c.  A level profile can have a
+name of its own and borrow another's function with a builder line.
+
+Some runs of levels belong to a region, like the orc warrens.  Regions are
+configured by lib/gamedata/region.txt and handled by gen-region.c.  A region
+names the level profile to use, strews terrain over the finished level, and
+weights the choices made by get_mon_num() in mon-make.c and make_object() in
+obj-make.c.  Since the weights depend only on the depth, they also apply to
+monsters that arrive later and to what monsters drop.  Where a region lies is
+worked out from the character's seed, so it isn't in the savefile.
 
 Three of the level layout functions, classic_gen(), modified_gen(), and
 moria_gen() follow the same basic procedure.  They divide the level into a

@@ -28,6 +28,7 @@
 #include "player-timed.h"
 #include "project.h"
 #include "source.h"
+#include "terrain-react.h"
 #include "trap.h"
 
 struct projection *projections;
@@ -612,6 +613,15 @@ bool project(struct source origin, int rad, struct loc finish,
 	/* Distance to each of the affected grids. */
 	int distance_to_grid[256];
 
+	/* Damage to each of the affected grids. */
+	int dam_to_grid[256];
+
+	/* Number of grids struck directly, not by way of the terrain */
+	int num_direct;
+
+	/* Flags for the grids reached by way of the terrain */
+	int spread_flg;
+
 	/* Player visibility of each of the affected grids. */
 	bool player_sees_grid[256];
 
@@ -798,8 +808,9 @@ bool project(struct source origin, int rad, struct loc finish,
 				 * a grid visible from the explosion centre - note that as of
 				 * Angband 3.5.0 there are no such explosions - NRM.
 				 * All explosions can affect one layer of terrain which is
-				 * passable but not projectable */
-				if ((flg & (PROJECT_THRU)) || square_ispassable(cave, grid)) {
+				 * passable but not projectable, or that they set on fire */
+				if ((flg & (PROJECT_THRU)) || square_ispassable(cave, grid)
+						|| terrain_ignites(cave, grid, typ)) {
 					/* If this is a wall grid, ... */
 					if (!square_isprojectable(cave, grid)) {
 						bool can_see_one = false;
@@ -909,6 +920,28 @@ bool project(struct source origin, int rad, struct loc finish,
 		}
 	}
 
+	/* Look up the damage to each grid */
+	for (i = 0; i < num_grids; i++) {
+		dam_to_grid[i] = dam_at_dist[distance_to_grid[i]];
+	}
+	mem_free(dam_at_dist);
+
+	/*
+	 * Let the terrain carry the projection further.  Once it has, it's out of
+	 * the control of whoever made it, and may harm anyone (including them).
+	 * Hidden projections stand for touches and the like, so don't spread.
+	 */
+	num_direct = num_grids;
+	spread_flg = flg | PROJECT_KILL | PROJECT_PLAY;
+	if (origin.what == SRC_PLAYER) spread_flg |= PROJECT_SELF;
+	if (!(flg & (PROJECT_HIDE))) {
+		struct struck_grids struck = { blast_grid, distance_to_grid,
+			dam_to_grid, num_grids, (int) N_ELEMENTS(blast_grid) };
+
+		terrain_spread(&struck, typ);
+		num_grids = struck.num;
+	}
+
 	/* Establish which grids are visible - no blast visuals with PROJECT_HIDE */
 	for (i = 0; i < num_grids; i++) {
 		if (panel_contains(blast_grid[i].y, blast_grid[i].x) &&
@@ -929,7 +962,7 @@ bool project(struct source origin, int rad, struct loc finish,
 		for (i = 0; i < num_grids; i++) {
 			if (project_o(origin, centre, distance_to_grid[i],
 					blast_grid[i],
-					dam_at_dist[distance_to_grid[i]], typ,
+					dam_to_grid[i], typ,
 					obj)) {
 				notice = true;
 			}
@@ -937,7 +970,7 @@ bool project(struct source origin, int rad, struct loc finish,
 	}
 
 	/* Check monsters */
-	if (flg & (PROJECT_KILL)) {
+	if (spread_flg & (PROJECT_KILL)) {
 		bool was_obvious = false;
 		bool did_hit = false;
 		int num_hit = 0;
@@ -946,6 +979,9 @@ bool project(struct source origin, int rad, struct loc finish,
 		/* Scan for monsters */
 		for (i = 0; i < num_grids; i++) {
 			struct monster *mon = NULL;
+			int grid_flg = (i < num_direct) ? flg : spread_flg;
+
+			if (!(grid_flg & (PROJECT_KILL))) continue;
 
 			/* Check this monster hasn't been processed already */
 			if (!square_isproject(cave, blast_grid[i]))
@@ -958,8 +994,8 @@ bool project(struct source origin, int rad, struct loc finish,
 
 			/* Affect the monster in the grid */
 			project_m(origin, centre, distance_to_grid[i],
-				blast_grid[i], dam_at_dist[distance_to_grid[i]],
-				typ, flg, &did_hit, &was_obvious);
+				blast_grid[i], dam_to_grid[i],
+				typ, grid_flg, &did_hit, &was_obvious);
 			if (was_obvious) {
 				notice = true;
 			}
@@ -993,7 +1029,7 @@ bool project(struct source origin, int rad, struct loc finish,
 	}
 
 	/* Look for the player, affect them when found */
-	if (flg & (PROJECT_PLAY)) {
+	if (spread_flg & (PROJECT_PLAY)) {
 		/* Set power */
 		int power = 0;
 		if (origin.what == SRC_MONSTER) {
@@ -1005,13 +1041,15 @@ bool project(struct source origin, int rad, struct loc finish,
 				power = MAX(power, 80);
 		}
 		for (i = 0; i < num_grids; i++) {
+			int grid_flg = (i < num_direct) ? flg : spread_flg;
+
+			if (!(grid_flg & (PROJECT_PLAY))) continue;
 			if (project_p(origin, centre, distance_to_grid[i],
 					blast_grid[i],
-					dam_at_dist[distance_to_grid[i]], typ,
-					power, flg & PROJECT_SELF)) {
+					dam_to_grid[i], typ,
+					power, grid_flg & PROJECT_SELF)) {
 				notice = true;
 				if (player->is_dead) {
-					mem_free(dam_at_dist);
 					return notice;
 				}
 				break;
@@ -1019,12 +1057,13 @@ bool project(struct source origin, int rad, struct loc finish,
 		}
 	}
 
-	/* Affect features in every relevant grid */
-	if (flg & (PROJECT_GRID)) {
-		for (i = 0; i < num_grids; i++) {
+	/* Affect features in every relevant grid; fire always burns what it can */
+	for (i = 0; i < num_grids; i++) {
+		if ((flg & (PROJECT_GRID))
+				|| terrain_ignites(cave, blast_grid[i], typ)) {
 			if (project_f(origin, centre, distance_to_grid[i],
 					blast_grid[i],
-					dam_at_dist[distance_to_grid[i]],
+					dam_to_grid[i],
 					typ)) {
 				notice = true;
 			}
@@ -1039,8 +1078,6 @@ bool project(struct source origin, int rad, struct loc finish,
 
 	/* Update stuff if needed */
 	if (player->upkeep->update) update_stuff(player);
-
-	mem_free(dam_at_dist);
 
 	/* Return "something was noticed" */
 	return (notice);

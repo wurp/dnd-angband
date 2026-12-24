@@ -32,6 +32,7 @@
 #include "cave.h"
 #include "datafile.h"
 #include "game-event.h"
+#include "gen-region.h"
 #include "generate.h"
 #include "init.h"
 #include "mon-group.h"
@@ -893,6 +894,59 @@ extern bool generate_starburst_room(struct chunk *c, int y1, int x1, int y2,
 }
 
 /**
+ * Return whether a pit profile's rules allow a monster race.  This says
+ * nothing about uniques, which pits forbid but other users of profiles may not.
+ */
+bool pit_profile_accepts(const struct pit_profile *profile,
+		const struct monster_race *race)
+{
+	bool match_base = true;
+	bool match_color = true;
+	int innate_freq = profile->freq_innate;
+	if (!rf_is_subset(race->flags, profile->flags)) {
+		return false;
+	} else if (rf_is_inter(race->flags, profile->forbidden_flags)) {
+		return false;
+	} else if (!rsf_is_subset(race->spell_flags, profile->spell_flags)) {
+		return false;
+	} else if (rsf_is_inter(race->spell_flags,
+							profile->forbidden_spell_flags)) {
+		return false;
+	} else if (race->freq_innate < innate_freq) {
+		return false;
+	} else if (profile->forbidden_monsters) {
+		struct pit_forbidden_monster *monster;
+		for (monster = profile->forbidden_monsters; monster;
+			 monster = monster->next) {
+			if (race == monster->race)
+				return false;
+		}
+	}
+
+	if (profile->bases) {
+		struct pit_monster_profile *bases;
+		match_base = false;
+
+		for (bases = profile->bases; bases; bases = bases->next) {
+			if (race->base == bases->base)
+				match_base = true;
+		}
+	}
+	
+	if (profile->colors) {
+		struct pit_color_profile *colors;
+		match_color = false;
+
+		for (colors = profile->colors; colors; colors = colors->next) {
+			if (race->d_attr == colors->color)
+				match_color = true;
+		}
+	}
+
+	return (match_base && match_color);
+}
+
+/**
  * Hook for picking monsters appropriate to a nest/pit or region.
  * \param race the race being tested for inclusion
  * \return the race is acceptable
@@ -900,57 +954,11 @@ extern bool generate_starburst_room(struct chunk *c, int y1, int x1, int y2,
  */
 bool mon_pit_hook(struct monster_race *race)
 {
-	bool match_base = true;
-	bool match_color = true;
-	int innate_freq;
-
 	assert(race);
 	assert(dun->pit_type);
 
-	innate_freq = dun->pit_type->freq_innate;
-	if (rf_has(race->flags, RF_UNIQUE)) {
-		return false;
-	} else if (!rf_is_subset(race->flags, dun->pit_type->flags)) {
-		return false;
-	} else if (rf_is_inter(race->flags, dun->pit_type->forbidden_flags)) {
-		return false;
-	} else if (!rsf_is_subset(race->spell_flags, dun->pit_type->spell_flags)) {
-		return false;
-	} else if (rsf_is_inter(race->spell_flags,
-							dun->pit_type->forbidden_spell_flags)) {
-		return false;
-	} else if (race->freq_innate < innate_freq) {
-		return false;
-	} else if (dun->pit_type->forbidden_monsters) {
-		struct pit_forbidden_monster *monster;
-		for (monster = dun->pit_type->forbidden_monsters; monster;
-			 monster = monster->next) {
-			if (race == monster->race)
-				return false;
-		}
-	}
-
-	if (dun->pit_type->bases) {
-		struct pit_monster_profile *bases;
-		match_base = false;
-
-		for (bases = dun->pit_type->bases; bases; bases = bases->next) {
-			if (race->base == bases->base)
-				match_base = true;
-		}
-	}
-	
-	if (dun->pit_type->colors) {
-		struct pit_color_profile *colors;
-		match_color = false;
-
-		for (colors = dun->pit_type->colors; colors; colors = colors->next) {
-			if (race->d_attr == colors->color)
-				match_color = true;
-		}
-	}
-
-	return (match_base && match_color);
+	return !rf_has(race->flags, RF_UNIQUE)
+		&& pit_profile_accepts(dun->pit_type, race);
 }
 
 /**
@@ -972,6 +980,10 @@ void set_pit_type(int depth, int type)
 
 	/* Set initial distance large */
 	int pit_dist = 999;
+
+	/* Regions have their own inhabitants */
+	dun->pit_type = region_pit_type(dun->region, type);
+	if (dun->pit_type) return;
 
 	for (i = 0; i < z_info->pit_max; i++) {
 		int offset, dist;
@@ -1182,6 +1194,11 @@ static bool build_room_template(struct chunk *c, struct loc centre, int ymax,
 			case '#': set_marked_granite(c, grid, SQUARE_WALL_SOLID); break;
 			case '+': place_closed_door(c, grid); break;
 			case '^': if (one_in_(4)) place_trap(c, grid, -1, c->depth); break;
+			case ':': {
+				square_set_feat(c, grid, one_in_(5) ?
+					FEAT_RUBBLE : FEAT_PASS_RUBBLE);
+				break;
+			}
 			case 'x': {
 
 				/* If optional walls are generated, put a wall in this square */
@@ -3214,6 +3231,30 @@ bool build_moria(struct chunk *c, struct loc centre, int rating)
 
 	/* Success */
 	return (true);
+}
+
+/**
+ * Build a burrow:  a small, dark, rough-edged cave.
+ * \param c the chunk the room is being built in
+ * \param centre the room centre; out of chunk centre invokes find_space()
+ * \param rating is not used for this room type
+ * \return success
+ */
+bool build_burrow(struct chunk *c, struct loc centre, int rating)
+{
+	int height = rand_range(6, 9);
+	int width = rand_range(8, 16);
+	int y1, x1;
+
+	event_signal_size(EVENT_GEN_ROOM_CHOOSE_SIZE, height, width);
+	if ((centre.y >= c->height) || (centre.x >= c->width)) {
+		if (!find_space(&centre, height, width)) return false;
+	}
+
+	y1 = centre.y - height / 2;
+	x1 = centre.x - width / 2;
+	return generate_starburst_room(c, y1, x1, y1 + height - 1,
+		x1 + width - 1, false, FEAT_FLOOR, false);
 }
 
 /**

@@ -9,6 +9,8 @@
 
 #include "monster.h"
 
+struct dungeon_region;
+
 #if  __STDC_VERSION__ < 199901L
 #define ROOM_LOG  if (OPT(player, cheat_room)) msg
 #else
@@ -255,6 +257,9 @@ struct dun_data {
 
 	/** Current pit profile in use */
 	struct pit_profile *pit_type;
+
+	/** The region the level is in, or NULL if it is ordinary dungeon */
+	const struct dungeon_region *region;
 
 	/** Info for connecting to persistent levels */
 	struct connector *join;
@@ -591,6 +596,9 @@ bool build_circular(struct chunk *c, struct loc centre, int rating);
 bool build_overlap(struct chunk *c, struct loc centre, int rating);
 bool build_crossed(struct chunk *c, struct loc centre, int rating);
 bool build_large(struct chunk *c, struct loc centre, int rating);
+bool build_burrow(struct chunk *c, struct loc centre, int rating);
+bool pit_profile_accepts(const struct pit_profile *profile,
+	const struct monster_race *race);
 bool mon_pit_hook(struct monster_race *race);
 void set_pit_type(int depth, int type);
 bool build_nest(struct chunk *c, struct loc centre, int rating);
@@ -657,6 +665,7 @@ void dump_level_body(ang_file *fo, const char *title, struct chunk *c,
 void dump_level_footer(ang_file *fo);
 
 /* gen-monster.c */
+struct pit_profile *lookup_pit_profile(const char *name);
 bool mon_restrict(const char *monster_type, int depth,
 	int current_depth, bool unique_ok);
 void spread_monsters(struct chunk *c, const char *type, int depth, int num, 

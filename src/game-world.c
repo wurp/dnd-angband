@@ -20,6 +20,7 @@
 #include "cmds.h"
 #include "effects.h"
 #include "game-world.h"
+#include "gen-region.h"
 #include "generate.h"
 #include "init.h"
 #include "mon-make.h"
@@ -923,6 +924,23 @@ void process_player(void)
 }
 
 /**
+ * Tell the player if they have gone from one region to another
+ */
+static void announce_region(struct player *p)
+{
+	const struct dungeon_region *old = p->upkeep->region;
+	const struct dungeon_region *new = region_at_depth(p->depth);
+
+	if (new == old) return;
+	if (old) msg("You leave the %s.", old->name);
+	if (new) {
+		msg("You enter the %s.", new->name);
+		if (new->text) msg("%s", new->text);
+	}
+	p->upkeep->region = new;
+}
+
+/**
  * Housekeeping on arriving on a new level
  */
 void on_new_level(void)
@@ -969,6 +987,8 @@ void on_new_level(void)
 	if (player->upkeep->arena_level) {
 		return;
 	}
+
+	announce_region(player);
 
 	/* Announce (or repeat) the feeling */
 	if (player->depth)
